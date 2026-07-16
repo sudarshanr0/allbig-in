@@ -334,15 +334,23 @@ def build_verse(v):
 def build_themes_index():
     cards = "".join(f'<a class="themecard" href="/theme/{t["code"]}/"><div class="tn">{esc(t["name"])}</div>'
                     f'<div class="tc">{len(t["verseIds"])} verses</div></a>' for t in themes)
-    seq = "The sequence of the thirty themes is not alphabetical, nor is it based on the chapters of the Gītā. It follows, as closely as a linear sequence can, the soul's own inward pilgrimage as the Gītā describes it. The journey begins with Arjuna's Questions — the voice of the seeker in crisis, the doubting human heart that makes the teaching necessary. It moves through Fools (what the unawakened looks like, so we may recognize these qualities in ourselves), through Yuddha (the outer battle that is also the inner battle), through Ego (the root of the human problem), Svabhāva (the raw material of the path), Dharma (duty as the entry to the path), Adhikārin (who is fit to receive the teaching), Karman and Law of Karma (the mechanics of action and its consequences), Yajña (how action is transformed into offering), Sannyāsa–Tyāga (the inner renunciation that transforms action), Samatva (equanimity as the definition and fruit of yoga), Sādhana (the practical disciplines), Dhyāna (meditation as the central inward practice), Guṇa and Sāṅkhya (the analytical framework of nature's constitution). From this foundation in analysis and practice, the journey rises to the devotional (Bhakti), the knowledge dimension (Jñāna), the experience of the Self (Ātma-Tattva), the portrait of the one who has realized it (Emulative Qualities), the direct encounter with the Divine (the Māṁ-Verses), the Lord as personal sovereign (Īśvara), His glories in the world (Vibhūti), His overwhelming universal presence (Darśana). The final arc moves from the depths of cosmic structure (Cosmology) to the Absolute (Brahman) to the peace of Liberation (Mokṣa), and closes with Samanvaya — the great synthesis that reconciles all paths — and then Itare and Appendix, which hold the context, the narrative, and the frame within which all of this has been spoken."
-    seq_html = esc(seq)
+    flow = f'<span class="pilgrimage-arrow" aria-hidden="true">→</span>'.join(
+        f'<a href="/theme/{t["code"]}/">{esc(t["name"])}</a>' for t in themes)
+    seq_paras = [
+        "The sequence of the thirty themes is not alphabetical, nor is it based on the chapters of the Gītā. It follows, as closely as a linear sequence can, the soul's own inward pilgrimage as the Gītā describes it.",
+        "The journey begins with Arjuna's Questions — the voice of the seeker in crisis, the doubting human heart that makes the teaching necessary. It moves through Fools (what the unawakened looks like, so we may recognize these qualities in ourselves), through Yuddha (the outer battle that is also the inner battle), through Ego (the root of the human problem), Svabhāva (the raw material of the path), Dharma (duty as the entry to the path), Adhikārin (who is fit to receive the teaching), Karman and Law of Karma (the mechanics of action and its consequences), Yajña (how action is transformed into offering), Sannyāsa–Tyāga (the inner renunciation that transforms action), Samatva (equanimity as the definition and fruit of yoga), Sādhana (the practical disciplines), Dhyāna (meditation as the central inward practice), Guṇa and Sāṅkhya (the analytical framework of nature's constitution).",
+        "From this foundation in analysis and practice, the journey rises to the devotional (Bhakti), the knowledge dimension (Jñāna), the experience of the Self (Ātma-Tattva), the portrait of the one who has realized it (Emulative Qualities), the direct encounter with the Divine (the Māṁ-Verses), the Lord as personal sovereign (Īśvara), His glories in the world (Vibhūti), His overwhelming universal presence (Darśana).",
+        "The final arc moves from the depths of cosmic structure (Cosmology) to the Absolute (Brahman) to the peace of Liberation (Mokṣa), and closes with Samanvaya — the great synthesis that reconciles all paths — and then Itare and Appendix, which hold the context, the narrative, and the frame within which all of this has been spoken.",
+    ]
+    seq_html = "".join(f"<p>{esc(p)}</p>" for p in seq_paras)
     body = f"""
     <div class="prose"><h1>Thirty threads through seven hundred verses</h1>
       <p class="empty-note">Ordered not alphabetically but along the soul's inward pilgrimage — from the seeker's crisis to the great synthesis. Many verses live in more than one thread.</p></div>
     <div class="themegrid" style="margin-top:22px">{cards}</div>
     <div class="panel pilgrimage" style="margin-top:32px">
       <div class="panel-head"><h2>The logic of the sequence</h2><span class="from">from <em>The Thematic Companion to the Bhagavad Gītā</em> — preface</span></div>
-      <p>{seq_html}</p>
+      <div class="pilgrimage-flow">{flow}</div>
+      {seq_html}
     </div>"""
     write("themes/index.html", page(path="/themes/", title="Thirty themes of the Bhagavad Gītā — allbig.in",
         desc="All 700 verses of the Gītā arranged into 30 thematic threads following the soul's inward pilgrimage — from Arjuna's questions to mokṣa.",

@@ -59,6 +59,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   background: var(--panel); color: var(--ink);
 }
 .navsearch input:focus { border-color: var(--krishna); }
+.navsearch input::placeholder, .hero .bigsearch input::placeholder { color: var(--muted); opacity: 1; }
 
 /* ---------- layout ---------- */
 main { max-width: var(--max); margin: 0 auto; padding: 36px 20px 80px; }
@@ -76,7 +77,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 36px 20px 80px; }
 .hero .bigsearch input {
   flex: 1; font-family: var(--ui); font-size: 16px;
   padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--panel); color: var(--ink);
 }
 .hero .bigsearch button {
   font-family: var(--ui); font-size: 15px; padding: 12px 20px;
@@ -176,6 +177,21 @@ a.chip:hover { border-color: var(--krishna); text-decoration: none; color: var(-
 .themecard .tn { font-family: var(--ui); font-weight: 600; font-size: 15px; }
 .themecard .tc { font-family: var(--ui); font-size: 13px; color: var(--muted); margin-top: 2px; }
 .essay p { margin-bottom: 14px; }
+
+/* ---------- themes: pilgrimage sequence ---------- */
+.pilgrimage-flow {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px;
+  font-family: var(--ui); font-size: 13px; line-height: 1.9;
+  padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line);
+}
+.pilgrimage-flow a {
+  padding: 3px 10px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--paper); color: var(--ink); white-space: nowrap;
+}
+.pilgrimage-flow a:hover { border-color: var(--krishna); color: var(--krishna); text-decoration: none; }
+.pilgrimage-arrow { color: var(--muted); font-size: 12px; }
+.pilgrimage p { margin-bottom: 14px; line-height: 1.75; }
+.pilgrimage p:last-child { margin-bottom: 0; }
 .verselist { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; margin-top: 10px; }
 .vtile {
   font-family: var(--ui); font-size: 14px; text-align: center;
