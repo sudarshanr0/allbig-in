@@ -1,0 +1,13 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/css/*
+  Cache-Control: public, max-age=604800
+/icons/*
+  Cache-Control: public, max-age=2592000, immutable
+/downloads/*
+  Cache-Control: public, max-age=2592000
+/search-index.json
+  Cache-Control: public, max-age=86400
+/verse/*
+  Cache-Control: public, max-age=3600

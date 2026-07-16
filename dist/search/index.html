@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search — allbig.in</title>
+<meta name="description" content="Search the Bhagavad Gita across IAST transliteration, 30 themes and the Q&A commentary — diacritics optional.">
+<link rel="canonical" href="https://allbig.in/search/">
+<meta property="og:title" content="Search — allbig.in">
+<meta property="og:description" content="Search the Bhagavad Gita across IAST transliteration, 30 themes and the Q&A commentary — diacritics optional.">
+<meta property="og:url" content="https://allbig.in/search/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="allbig.in">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#FBFAF6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+
+</head>
+<body>
+<div id="loadbar" aria-hidden="true"></div>
+<header class="topbar">
+  <a href="/" class="wordmark"><span class="om">ॐ</span> allbig<span class="tld">.in</span></a>
+  <nav class="nav">
+    <a href="/chapters/">Adhyāyas</a>
+    <a href="/themes/">Themes</a>
+    <a href="/qna/">Q&amp;A</a>
+    <a href="/verses-index/">Index</a>
+    <a href="/pronunciation/">Chanting</a>
+    <a href="/buy/">Books</a>
+    <a href="/reading-room/">Reading Room</a>
+    <a href="/help/">Help &amp; FAQ</a>
+    <a href="/about/">About</a>
+  </nav>
+  <form class="navsearch" action="/search/" method="get">
+    <input type="search" name="q" placeholder="Search verse, word, theme…" aria-label="Search">
+  </form>
+</header>
+<main>
+
+    <div class="prose"><h1 id="s-title">Search</h1><p class="empty-note" id="s-note">Type above and press Enter — searching IAST, themes and commentary; diacritics optional. A verse number like 2.47 jumps straight to it.</p></div>
+    <div id="s-results"></div>
+    <script>
+    (async function(){
+      var q=new URLSearchParams(location.search).get("q");if(!q)return;
+      q=q.trim();
+      document.getElementById("s-title").textContent='Search: "'+q+'"';
+      if(/^\d{1,2}\.\d{1,2}$/.test(q)){location.replace("/verse/"+q+"/");return;}
+      var fold=function(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ṁ|ṃ/g,"m").replace(/ś|ṣ/g,"s").replace(/ṇ/g,"n").replace(/ṭ/g,"t").replace(/ḍ/g,"d").replace(/ḥ/g,"h").replace(/ṛ/g,"r");};
+      var fq=fold(q);
+      var d=await fetch("/search-index.json").then(function(r){return r.json();});
+      var out=[];
+      d.themes.forEach(function(t){if(fold(t[1]).includes(fq))out.push('<div class="result"><span class="where">Theme</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+t[2]+' verses</a></div>');});
+      var qh=0;d.qna.forEach(function(x){if(qh<30&&(fold(x[2]).includes(fq)||fold(x[3]).includes(fq))){qh++;out.push('<div class="result"><span class="where">Q&amp;A · '+x[1]+'</span><a class="hit" href="/verse/'+x[0]+'/"><strong>'+x[2]+'</strong></a></div>');}});
+      var vh=0;d.verses.forEach(function(v){if(vh<30&&fold(v[1]).includes(fq)){vh++;out.push('<div class="result"><span class="where">Verse '+v[0]+'</span><a class="hit" href="/verse/'+v[0]+'/">'+v[1]+'</a></div>');}});
+      document.getElementById("s-note").textContent=out.length?out.length+" results":"Nothing found. Try a shorter word, an IAST spelling without diacritics, or a verse number like 2.47.";
+      document.getElementById("s-results").innerHTML=out.join("");
+    })();
+    </script>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <p>Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>The Thematic Companion to the Bhagavad Gītā</em> · <em>Q&amp;A with KnA</em> — by Sudarshan Ravi.</p>
+    <p class="footnote">🔇 Audio recitation is planned for phase two. Verse numbering follows the Gita Press (Gorakhpur) edition. Everything on this site is free. On verse pages, use the ← → arrow keys to move between verses.</p>
+    <p class="footnote" id="footfall" style="display:none"></p>
+    <p class="footnote footlinks"><a href="/chapters/">Adhyāyas</a> · <a href="/themes/">Themes</a> · <a href="/qna/">Q&amp;A</a> · <a href="/pronunciation/">Chanting</a> · <a href="/buy/">Books</a> · <a href="/chandas/">Special chandas</a> · <a href="/reading-room/">Reading Room</a> · <a href="/help/">Help</a> · <a href="/comments/">Comments</a> · <a href="/about/">About</a></p>
+  </div>
+</footer>
+<script>
+(function(){
+  var bar=document.getElementById("loadbar");
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("a");
+    if(!a||a.target==="_blank"||a.href.indexOf("mailto:")===0)return;
+    if(a.origin===location.origin)bar.classList.add("on");
+  });
+  window.addEventListener("pageshow",function(){bar.classList.remove("on");});
+})();
+</script>
+<script data-goatcounter="https://allbig.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+fetch("https://allbig.goatcounter.com/counter//TOTAL.json").then(function(r){return r.json();})
+ .then(function(d){var el=document.getElementById("footfall");if(el&&d.count){el.textContent="🙏 "+d.count.trim()+" visits and counting";el.style.display="block";}})
+ .catch(function(){});
+</script>
+</body>
+</html>

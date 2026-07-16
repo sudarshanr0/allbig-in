@@ -1,0 +1,903 @@
+#!/usr/bin/env python3
+"""
+allbig.in — static site generator (phase 1.5)
+Reads site/data/*.json and writes a fully pre-rendered site to dist/:
+  /                          home
+  /verse/2.47/               one real page per verse (700)
+  /chapter/2/                18 chapter pages
+  /chapters/  /themes/  /theme/j/  /qna/  /pronunciation/  /about/
+  /search/                   client-side search (loads /search-index.json)
+  /sitemap.xml  /robots.txt  /404.html
+Every page has title, meta description, canonical URL, Open Graph tags,
+and JSON-LD structured data. No dependencies — pure Python 3.
+
+Usage:  python3 build.py            (outputs to dist/)
+        SITE_URL=https://allbig.in python3 build.py
+"""
+import json, os, re, shutil, html
+
+DATA = "site/data"
+DIST = os.environ.get("DIST_DIR", "dist")
+SITE = os.environ.get("SITE_URL", "https://allbig.in").rstrip("/")
+
+verses   = json.load(open(f"{DATA}/verses.json"))
+themes   = json.load(open(f"{DATA}/themes.json"))
+qna      = json.load(open(f"{DATA}/qna.json"))
+chapters = json.load(open(f"{DATA}/chapters.json"))
+vmap = {v["id"]: v for v in verses}
+tmap = {t["code"]: t for t in themes}
+qmap = {q["id"]: q for q in qna}
+cmap = {c["n"]: c for c in chapters}
+
+DEV = "०१२३४५६७८९"
+todev = lambda n: "".join(DEV[int(d)] for d in str(n))
+esc = html.escape
+
+def md(s):
+    s = esc(s or "")
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
+    return "".join(f"<p>{p.strip()}</p>" for p in re.split(r"\n\n+", s) if p.strip())
+
+def snippet(v):
+    first = next((l.strip() for l in (v["devanagari"] or "").split("\n")
+                  if l.strip() and "उवाच" not in l), "")
+    return first[:60] + ("…" if len(first) > 60 else "")
+
+def meta_desc(text, limit=158):
+    t = re.sub(r"\s+", " ", re.sub(r"[*#]", "", text or "")).strip()
+    return esc(t[:limit].rsplit(" ", 1)[0] + "…" if len(t) > limit else t)
+
+# ---------------------------------------------------------------- shell
+def page(*, path, title, desc, body, jsonld=None, active=""):
+    url = SITE + path
+    nav = lambda href, label, key: (
+        f'<a href="{href}"{" style=color:var(--krishna)" if key==active else ""}>{label}</a>')
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(title)}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="allbig.in">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#FBFAF6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+{ld}
+</head>
+<body>
+<div id="loadbar" aria-hidden="true"></div>
+<header class="topbar">
+  <a href="/" class="wordmark"><span class="om">ॐ</span> allbig<span class="tld">.in</span></a>
+  <nav class="nav">
+    {nav("/chapters/","Adhyāyas","chapters")}
+    {nav("/themes/","Themes","themes")}
+    {nav("/qna/","Q&amp;A","qna")}
+    {nav("/verses-index/","Index","index")}
+    {nav("/pronunciation/","Chanting","pron")}
+    {nav("/buy/","Books","buy")}
+    {nav("/reading-room/","Reading Room","reading")}
+    {nav("/help/","Help &amp; FAQ","help")}
+    {nav("/about/","About","about")}
+  </nav>
+  <form class="navsearch" action="/search/" method="get">
+    <input type="search" name="q" placeholder="Search verse, word, theme…" aria-label="Search">
+  </form>
+</header>
+<main>
+{body}
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <p>Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>The Thematic Companion to the Bhagavad Gītā</em> · <em>Q&amp;A with KnA</em> — by Sudarshan Ravi.</p>
+    <p class="footnote">🔇 Audio recitation is planned for phase two. Verse numbering follows the Gita Press (Gorakhpur) edition. Everything on this site is free. On verse pages, use the ← → arrow keys to move between verses.</p>
+    <p class="footnote" id="footfall" style="display:none"></p>
+    <p class="footnote footlinks"><a href="/chapters/">Adhyāyas</a> · <a href="/themes/">Themes</a> · <a href="/qna/">Q&amp;A</a> · <a href="/pronunciation/">Chanting</a> · <a href="/buy/">Books</a> · <a href="/chandas/">Special chandas</a> · <a href="/reading-room/">Reading Room</a> · <a href="/help/">Help</a> · <a href="/comments/">Comments</a> · <a href="/about/">About</a></p>
+  </div>
+</footer>
+<script>
+(function(){{
+  var bar=document.getElementById("loadbar");
+  document.addEventListener("click",function(e){{
+    var a=e.target.closest("a");
+    if(!a||a.target==="_blank"||a.href.indexOf("mailto:")===0)return;
+    if(a.origin===location.origin)bar.classList.add("on");
+  }});
+  window.addEventListener("pageshow",function(){{bar.classList.remove("on");}});
+}})();
+</script>
+<script data-goatcounter="https://allbig.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+fetch("https://allbig.goatcounter.com/counter//TOTAL.json").then(function(r){{return r.json();}})
+ .then(function(d){{var el=document.getElementById("footfall");if(el&&d.count){{el.textContent="🙏 "+d.count.trim()+" visits and counting";el.style.display="block";}}}})
+ .catch(function(){{}});
+</script>
+</body>
+</html>"""
+
+def write(path, content):
+    full = os.path.join(DIST, path.lstrip("/"))
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w", encoding="utf-8").write(content)
+
+# ---------------------------------------------------------------- pages
+def build_home():
+    lenses = f"""
+  <div class="lenses">
+    <a class="lens" href="/pronunciation/">
+      <div class="lens-dev">वांशी</div>
+      <h3>Pronunciation — Vaamshii</h3>
+      <p>Every shloka split into chant-ready syllable groups, sandhis resolved, chandas identified. Master this and any anuṣṭubh grantha opens up.</p>
+    </a>
+    <a class="lens" href="/themes/">
+      <div class="lens-dev">सूत्र</div>
+      <h3>Themes — 30 threads</h3>
+      <p>All 700 verses arranged along the soul's inward pilgrimage: from Arjuna's questions to mokṣa and the great synthesis.</p>
+    </a>
+    <a class="lens" href="/qna/">
+      <div class="lens-dev">अर्थ</div>
+      <h3>Meaning — Q&A with KnA</h3>
+      <p>{len(qna)} questions and solutions: apparent contradictions, grammatical puzzles and philosophical tensions, resolved by reasoning.</p>
+    </a>
+  </div>"""
+    grid = "".join(
+        f'<a class="chaptile" href="/chapter/{c["n"]}/"><div class="n">{c["n"]} · {todev(c["n"])}</div>'
+        f'<div class="t">{esc(c["sanskrit"])}</div><div class="te">{esc(c["english"])}</div></a>' for c in chapters)
+    body = f"""
+    <div class="hero">
+      <div class="invocation">ॐ श्री परमात्मने नमः</div>
+      <h1>The Bhagavad Gītā — text, sound, and meaning</h1>
+      <p class="sub">Read every shloka, learn to chant it, and follow the reasoning — 700 verses, three lenses, free.</p>
+      <form class="bigsearch" action="/search/" method="get">
+        <input type="search" name="q" placeholder="Search a verse (2.47), a word, or a theme…" aria-label="Search the Gītā">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    {lenses}
+    <div class="panel purpose">
+      <div class="panel-head"><h2>Why this site exists</h2></div>
+      <p>People from every section of society — every class, background, language and upbringing — are thirsting to learn the Bhagavad Gītā. But Samskṛtam can get messy, with its sandhis, samāsas and chandas, and many refrain from even making the effort for fear of mispronouncing it. And once the sounds are mastered, a second wall appears: verses that seem to contradict one another, grammatical forms that look irregular, philosophical claims that invite counter-questions.</p>
+      <p>This site is one author's answer to both walls, built from three books and offered free. <a href="/pronunciation/"><em>Vaamshii</em></a> dissolves the fear of mispronunciation — every shloka split into chant-ready groups, tested on students from ages 8 to 80, most of whom recited correctly at the very first try. <a href="/themes/">The <em>Thematic Companion</em></a> rearranges all 700 verses into thirty threads, so the Gītā's scattered teachings on any one subject can be read as a single continuous argument. And <a href="/qna/"><em>Q&amp;A with KnA</em></a> refuses to let a single difficulty pass unexamined — wherever a verse seemed to contradict another, the difficulty was written down rather than smoothed over, and an answer sought through grammar, etymology and reasoning.</p>
+      <p>It is offered not as a commentary to compete with the great ācāryas, but as a companion — for the sceptic who cannot pray until he has first understood, and for the believer who wishes his faith to be able to withstand a question.</p>
+    </div>
+    <div class="section-label">Browse by adhyāya</div>
+    <div class="chapgrid">{grid}</div>
+    <script>
+    (function(){{var h=location.hash;if(!h)return;
+      var m=h.match(/^#\\/(verse|chapter|theme)\\/([\\w.]+)/);
+      if(m)location.replace("/"+m[1]+"/"+m[2]+"/");
+      else if(/^#\\/(themes|qna|pronunciation|about|chapters)/.test(h))
+        location.replace("/"+h.slice(2).split("/")[0]+"/");
+      else if(h.indexOf("#/search/")===0)
+        location.replace("/search/?q="+h.slice(9));}})();
+    </script>"""
+    jsonld = {"@context":"https://schema.org","@type":"WebSite","name":"allbig.in",
+              "url":SITE,"description":"The Bhagavad Gītā in three lenses: pronunciation, themes, meaning.",
+              "potentialAction":{"@type":"SearchAction",
+                "target":{"@type":"EntryPoint","urlTemplate":SITE+"/search/?q={search_term_string}"},
+                "query-input":"required name=search_term_string"}}
+    write("index.html", page(path="/", title="allbig.in — The Bhagavad Gītā: text, sound, and meaning",
+        desc="All 700 verses of the Bhagavad Gītā in three lenses: Vaamshii pronunciation splits with chandas, 30 thematic threads, and the Q&A with KnA commentary. Free.",
+        body=body, jsonld=jsonld))
+
+def build_chapters_index():
+    rows = "".join(
+        f'<a class="chaptile" href="/chapter/{c["n"]}/"><div class="n">Adhyāya {c["n"]}</div>'
+        f'<div class="t">{esc(c["sanskrit"])}<br>{esc(c["english"])} · {c["verses"]} verses</div></a>'
+        for c in chapters)
+    body = f'<div class="prose"><h1>The eighteen adhyāyas</h1></div><div class="chapgrid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">{rows}</div>'
+    write("chapters/index.html", page(path="/chapters/", title="The eighteen adhyāyas — allbig.in",
+        desc="Browse all 18 chapters of the Bhagavad Gītā with Sanskrit titles, English titles and verse counts.",
+        body=body, active="chapters"))
+
+def build_chapter(c):
+    n = c["n"]
+    rows = []
+    for v in (x for x in verses if x["chapter"] == n):
+        badges = ""
+        if v["qnaIds"]:
+            badges += '<span class="dot q" title="has commentary"></span>'
+        if v["vaamshii"]["chandas"] != "Anuṣṭubh":
+            badges += f'<span class="chip meter" style="font-size:11px;padding:2px 8px">{esc(v["vaamshii"]["chandas"].split(" ")[0])}</span>'
+        rows.append(f'<a class="chap-verse-row" href="/verse/{v["id"]}/"><span class="vid">{v["id"]}</span>'
+                    f'<span class="dev-snippet">{esc(snippet(v))}</span><span class="row-badges">{badges}</span></a>')
+    prev = f'<a href="/chapter/{n-1}/">← Adhyāya {n-1}</a>' if n > 1 else ""
+    nxt  = f'<a href="/chapter/{n+1}/">Adhyāya {n+1} →</a>' if n < 18 else ""
+    ov = f'<div class="panel" style="margin-top:18px"><div class="panel-head"><h2>Overview</h2><span class="from">from <em>Q&amp;A with KnA</em></span></div>{md(c["overview"])}</div>' if c["overview"] else ""
+    body = f"""
+    <div class="crumbs"><a href="/chapters/">Adhyāyas</a> / {n}
+      <span class="spacer"></span><span class="vnav">{prev}{nxt}</span></div>
+    <div class="prose">
+      <h1>Adhyāya {n} — {esc(c["sanskrit"])}</h1>
+      <p class="empty-note">{esc(c["english"])} · {c["verses"]} verses</p>
+      {ov}
+    </div>
+    <div class="section-label">Verses</div>
+    {''.join(rows)}"""
+    desc = meta_desc(c["overview"] or f'{c["english"]} — all {c["verses"]} verses with pronunciation, themes and commentary.')
+    write(f"chapter/{n}/index.html", page(path=f"/chapter/{n}/",
+        title=f'Adhyāya {n} — {c["sanskrit"]} — allbig.in', desc=desc, body=body, active="chapters"))
+
+def build_verse(v):
+    vid = v["id"]; c = cmap[v["chapter"]]
+    idx = verses.index(v)
+    prev = verses[idx-1] if idx > 0 else None
+    nxt  = verses[idx+1] if idx < len(verses)-1 else None
+    theme_chips = "".join(f'<a class="chip" href="/theme/{t}/">{esc(tmap[t]["name"])}</a>'
+                          for t in v["themes"] if t in tmap)
+    paadas = "".join(
+        '<div class="paada">' + esc(l).replace("(!!)",
+        '<span class="flag" title="prosody or grammar transgression in the original text — not a Vaamshii error">(!!)</span>') + "</div>"
+        for l in v["vaamshii"]["splitLines"])
+    tr = v.get("translation") or {}
+    trans = ""
+    if tr.get("en"):
+        hi = (f'<details class="hi-details"><summary>हिन्दी अनुवाद — Swami Tejomayānanda</summary>'
+              f'<p class="hi-text" lang="hi">{esc(tr["hi"])}</p></details>') if tr.get("hi") else ""
+        trans = f"""
+    <div class="panel">
+      <div class="panel-head"><h2>Translation</h2><span class="from">Swami Gambhīrānanda · follows Śaṅkara-bhāṣya</span></div>
+      <p class="trans-en">{esc(tr["en"])}</p>
+      {hi}
+    </div>"""
+    gloss = ""
+    if v["gloss"]:
+        rows = "".join(f'<div class="gloss-row"><span class="gw">{esc(w)}</span><span class="gm">{esc(m)}</span></div>'
+                       for w, m in v["gloss"])
+        gloss = f"""
+    <div class="panel">
+      <div class="panel-head"><h2>Word by word</h2><span class="from">padārtha</span></div>
+      <div class="gloss">{rows}</div>
+    </div>"""
+    if v["qnaIds"]:
+        qhtml = "".join(
+            f'<div class="qna-entry"><div class="qna-q"><span class="ref">{esc(qmap[q]["refRaw"])}</span>{esc(qmap[q]["question"])}</div>'
+            f'<div class="qna-a">{md(qmap[q]["answer"])}</div></div>' for q in v["qnaIds"])
+    elif v.get("draftQ") and tr.get("en"):
+        qhtml = (f'<div class="qna-entry"><div class="qna-q"><span class="ref">{v["id"]}</span>{esc(v["draftQ"])}</div>'
+                 f'<div class="qna-a"><p>{esc(tr["en"])}</p></div>'
+                 f'<div class="note">The verse itself, in Swami Gambhīrānanda\'s rendering, is the answer. For reasoned solutions to knotty verses, browse <a href="/qna/">the Q&amp;A index</a>.</div></div>')
+    else:
+        qhtml = (f'<p class="empty-note">Browse <a href="/qna/">the full Q&amp;A index</a> or read this adhyāya\'s <a href="/chapter/{v["chapter"]}/">overview</a>.</p>')
+    meter = f'<span class="chip meter">{esc(v["vaamshii"]["chandas"])}</span>'
+    flag = ('<span class="chip flagged" title="The original text itself transgresses prosody or Paninian grammar here">(!!) irregular in source</span>'
+            if v["vaamshii"]["prosodyFlag"] else "")
+    speaker = f'<div class="speaker">{esc(v["vaamshii"]["speaker"])}</div>' if v["vaamshii"]["speaker"] else ""
+    cnote = f'<div class="note">{esc(v["vaamshii"]["chandasNote"])} — I = Indravajrā, u = Upendravajrā, s = Śālinī pāda</div>' if v["vaamshii"]["chandasNote"] else ""
+    body = f"""
+    <div class="crumbs">
+      <a href="/chapters/">Adhyāyas</a> / <a href="/chapter/{v["chapter"]}/">{esc(c["sanskrit"])}</a> / verse {v["verse"]}
+      <span class="spacer"></span>
+      <span class="vnav">
+        {f'<a href="/verse/{prev["id"]}/" rel="prev">← {prev["id"]}</a>' if prev else ''}
+        {f'<a href="/verse/{nxt["id"]}/" rel="next">{nxt["id"]} →</a>' if nxt else ''}
+      </span>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Mūla — the verse</h2><span class="from">Gita Press numbering</span></div>
+      <div class="devanagari-full" lang="sa">{esc(v["devanagari"])}</div>
+      {f'<div class="iast" lang="sa-Latn">{esc(v["iast"])}</div>' if v["iast"] else ''}
+      <div class="chips">{meter}{flag}</div>
+    </div>
+    {trans}
+    <div class="panel">
+      <div class="panel-head"><h2>Pronunciation — Vaamshii</h2><span class="from">from <em>Vaamshii</em></span></div>
+      <div class="vaamshii-block"><div class="vaamshii-rule"></div>
+        <div class="paadas" lang="sa">{speaker}{paadas}
+          <div class="verse-num-dev">॥ {todev(v["verse"])} ॥</div>
+        </div></div>
+      {cnote}
+      <div class="note">Read each split group as one breath-unit; hyphens join pādas kept whole for the meter or a compound word. Symbols: # upadhmānīya (visarga before p/ph), % jihvāmūlīya (visarga before k/kh), ऽ avagraha (an elided a). <a href="/pronunciation/">Full method →</a></div>
+    </div>
+    {gloss}
+    <div class="panel">
+      <div class="panel-head"><h2>Themes</h2><span class="from">from <em>The Thematic Companion to the Bhagavad Gītā</em></span></div>
+      <div class="chips">{theme_chips or '<span class="empty-note">untagged</span>'}</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Meaning — Questions &amp; Solutions</h2><span class="from">from <em>Q&amp;A with KnA</em></span></div>
+      {qhtml}
+    </div>
+    <script>
+    document.addEventListener("keydown",function(e){{
+      if(e.target.tagName==="INPUT"||e.metaKey||e.ctrlKey||e.altKey)return;
+      if(e.key==="ArrowLeft"){{var a=document.querySelector('a[rel="prev"]');if(a)location.href=a.href;}}
+      if(e.key==="ArrowRight"){{var a=document.querySelector('a[rel="next"]');if(a)location.href=a.href;}}
+    }});
+    </script>"""
+    first_q = qmap[v["qnaIds"][0]]["question"] if v["qnaIds"] else ""
+    desc = meta_desc(f'Bhagavad Gītā {vid}: {v["iast"].splitlines()[0] if v["iast"] else ""} — '
+                     f'{v["vaamshii"]["chandas"]} meter, themes: {", ".join(tmap[t]["name"] for t in v["themes"] if t in tmap)}. {first_q}')
+    jsonld = {"@context":"https://schema.org","@type":"Article",
+              "headline":f"Bhagavad Gītā {vid}","inLanguage":["sa","en"],
+              "isPartOf":{"@type":"Book","name":"Bhagavad Gītā"},
+              "url":f"{SITE}/verse/{vid}/"}
+    write(f"verse/{vid}/index.html", page(path=f"/verse/{vid}/",
+        title=f"BG {vid} — {c['sanskrit']} — allbig.in", desc=desc, body=body, jsonld=jsonld))
+
+def build_themes_index():
+    cards = "".join(f'<a class="themecard" href="/theme/{t["code"]}/"><div class="tn">{esc(t["name"])}</div>'
+                    f'<div class="tc">{len(t["verseIds"])} verses</div></a>' for t in themes)
+    seq = "The sequence of the thirty themes is not alphabetical, nor is it based on the chapters of the Gītā. It follows, as closely as a linear sequence can, the soul's own inward pilgrimage as the Gītā describes it. The journey begins with Arjuna's Questions — the voice of the seeker in crisis, the doubting human heart that makes the teaching necessary. It moves through Fools (what the unawakened looks like, so we may recognize these qualities in ourselves), through Yuddha (the outer battle that is also the inner battle), through Ego (the root of the human problem), Svabhāva (the raw material of the path), Dharma (duty as the entry to the path), Adhikārin (who is fit to receive the teaching), Karman and Law of Karma (the mechanics of action and its consequences), Yajña (how action is transformed into offering), Sannyāsa–Tyāga (the inner renunciation that transforms action), Samatva (equanimity as the definition and fruit of yoga), Sādhana (the practical disciplines), Dhyāna (meditation as the central inward practice), Guṇa and Sāṅkhya (the analytical framework of nature's constitution). From this foundation in analysis and practice, the journey rises to the devotional (Bhakti), the knowledge dimension (Jñāna), the experience of the Self (Ātma-Tattva), the portrait of the one who has realized it (Emulative Qualities), the direct encounter with the Divine (the Māṁ-Verses), the Lord as personal sovereign (Īśvara), His glories in the world (Vibhūti), His overwhelming universal presence (Darśana). The final arc moves from the depths of cosmic structure (Cosmology) to the Absolute (Brahman) to the peace of Liberation (Mokṣa), and closes with Samanvaya — the great synthesis that reconciles all paths — and then Itare and Appendix, which hold the context, the narrative, and the frame within which all of this has been spoken."
+    seq_html = esc(seq)
+    body = f"""
+    <div class="prose"><h1>Thirty threads through seven hundred verses</h1>
+      <p class="empty-note">Ordered not alphabetically but along the soul's inward pilgrimage — from the seeker's crisis to the great synthesis. Many verses live in more than one thread.</p></div>
+    <div class="themegrid" style="margin-top:22px">{cards}</div>
+    <div class="panel pilgrimage" style="margin-top:32px">
+      <div class="panel-head"><h2>The logic of the sequence</h2><span class="from">from <em>The Thematic Companion to the Bhagavad Gītā</em> — preface</span></div>
+      <p>{seq_html}</p>
+    </div>"""
+    write("themes/index.html", page(path="/themes/", title="Thirty themes of the Bhagavad Gītā — allbig.in",
+        desc="All 700 verses of the Gītā arranged into 30 thematic threads following the soul's inward pilgrimage — from Arjuna's questions to mokṣa.",
+        body=body, active="themes"))
+
+def build_theme(t, i):
+    prev = themes[i-1] if i > 0 else None
+    nxt  = themes[i+1] if i < len(themes)-1 else None
+    tiles = "".join(f'<a class="vtile" href="/verse/{vid}/">{vid}</a>' for vid in t["verseIds"])
+    body = f"""
+    <div class="crumbs"><a href="/themes/">Themes</a> / {esc(t["name"])}
+      <span class="spacer"></span><span class="vnav">
+      {f'<a href="/theme/{prev["code"]}/">← {esc(prev["name"])}</a>' if prev else ''}
+      {f'<a href="/theme/{nxt["code"]}/">{esc(nxt["name"])} →</a>' if nxt else ''}</span></div>
+    <div class="prose"><h1>{esc(t["name"])}</h1>
+      <p class="empty-note">{len(t["verseIds"])} verses</p>
+      <div class="panel essay" style="margin-top:18px">{md(t["essay"])}</div></div>
+    <div class="section-label">Verses in this thread</div>
+    <div class="verselist">{tiles}</div>"""
+    write(f'theme/{t["code"]}/index.html', page(path=f'/theme/{t["code"]}/',
+        title=f'{t["name"]} — theme — allbig.in', desc=meta_desc(t["essay"]),
+        body=body, active="themes"))
+
+def build_qna_index():
+    by = {}
+    for q in qna: by.setdefault(q["canto"], []).append(q)
+    sections = ""
+    for ch in sorted(by):
+        c = cmap[ch]
+        items = "".join(f'<a class="chap-verse-row" href="/verse/{q["verseIds"][0]}/">'
+                        f'<span class="vid">{esc(q["refRaw"])}</span>'
+                        f'<span style="font-family:var(--lat)">{esc(q["question"])}</span></a>' for q in by[ch])
+        sections += f'<div class="section-label">Canto {ch} — {esc(c["english"])}</div>{items}'
+    body = f"""
+    <div class="prose"><h1>Questions and solutions</h1>
+      <p class="empty-note">{len(qna)} questions across the eighteen cantos — apparent contradictions, grammatical irregularities and philosophical tensions, each resolved through reasoned analysis. Click any question to read the answer on its verse page. For spoken explorations, watch the <a href="https://youtube.com/playlist?list=PL0dc88ntkcreFtdwwYsj8cXLEXHCEBKOn" target="_blank" rel="noopener">Discussions on the BG</a> playlist.</p></div>
+    {sections}"""
+    write("qna/index.html", page(path="/qna/", title="Questions and solutions — Q&A with KnA — allbig.in",
+        desc=f"{len(qna)} questions on the Bhagavad Gītā — contradictions, grammar puzzles and philosophical tensions, resolved through reasoned Advaita analysis.",
+        body=body, active="qna"))
+
+def build_static_pages():
+    pron = """
+    <div class="prose">
+      <h1>Learning to chant with Vaamshii</h1>
+      <p><em>Vaamshii</em> (Sudarshan Ravi, 2024) is an aid to accurate pronunciation of the Bhagavad Gītā. Every shloka is split — deliberately "unnaturally" — into groups optimized for reading aloud, with all sandhis carried out and the chandas identified. Master these 700 and you can chant any anuṣṭubh-metered grantha.</p>
+      <h2>How to read the splits</h2>
+      <ul>
+        <li>Each verse appears as a quartet of pāda lines (the author's <em>maṇisraj</em> style) — recite each line independently, then join them into a congruent whole.</li>
+        <li>A hyphen joins pādas that must be recited together, either to protect the chandas or because they form one compound word (samasta-pada).</li>
+        <li><strong>#</strong> marks the upadhmānīya — a visarga before p/ph, pronounced like "f".</li>
+        <li><strong>%</strong> marks the jihvāmūlīya — a visarga before k/kh, pronounced "hkh" (like the guttural in Persian or Arabic).</li>
+        <li><strong>ऽ</strong> marks the avagraha — a placeholder for an elided "a". (The printed book renders it as $ or s owing to font constraints; the website uses the proper Devanagari sign.)</li>
+        <li><strong>(!!)</strong> marks a place where the original text itself breaks a rule of prosody or Paninian grammar — these are not Vaamshii errors.</li>
+      </ul>
+      <h2>Chandas</h2>
+      <p>About 650 of the 700 shlokas are in anuṣṭubh chandas and can all be sung to one tune. The remaining ~50 are triṣṭubh-family meters — Indravajrā (I), Upendravajrā (u), Upajāti, Śālinī (s) — noted per pāda on each verse page.</p>
+      <h2>Video tutorials</h2>
+      <p>The Samskrta Nandini playlists walk through the method adhyāya by adhyāya:</p>
+      <ul class="yt-list">
+        <li>▶ <a href="https://youtube.com/playlist?list=PL0dc88ntkcreg7MEpxvjZ9LsPPF14wp7-" target="_blank" rel="noopener">Vaamshii tutorial playlist 1</a></li>
+        <li>▶ <a href="https://youtube.com/playlist?list=PL0dc88ntkcrdFomiMs-5lodJ6n39Xotpe" target="_blank" rel="noopener">Vaamshii tutorial playlist 2</a></li>
+        <li>▶ <a href="https://youtube.com/playlist?list=PL0dc88ntkcrfZm5RreuEZH421wuztpMXf" target="_blank" rel="noopener">Vaamshii tutorial playlist 3</a></li>
+        <li>▶ <a href="https://youtube.com/playlist?list=PL0dc88ntkcreFtdwwYsj8cXLEXHCEBKOn" target="_blank" rel="noopener">Discussions on the Bhagavad Gītā</a> — beyond pronunciation, into the meaning</li>
+      </ul>
+      <p>Browse the <a href="/chandas/">special-chandas filter</a> — every non-anuṣṭubh verse, filterable by meter.</p>\n      <p class="empty-note">🔇 Synced audio recitation on each verse page is planned for phase two.</p>
+    </div>"""
+    write("pronunciation/index.html", page(path="/pronunciation/",
+        title="Learning to chant with Vaamshii — allbig.in",
+        desc="How to read Vaamshii syllable splits: sandhi resolution, upadhmānīya, jihvāmūlīya, avagraha, and the chandas of the Gītā — with video tutorials.",
+        body=pron, active="pron"))
+
+    about = """
+    <div class="prose">
+      <h1>About allbig.in</h1>
+      <p><strong>All-BG</strong> — the whole Bhagavad Gītā, in three lenses, on one page per verse. The name says the intention: nothing gated, nothing abridged, all seven hundred shlokas with their sound, their structure and their meaning together.</p>
+
+      <h2>The conviction behind it</h2>
+      <p>The Bhagavad Gītā is one of the three foundations on which the philosophy of Sanātana Dharma stands — the other two being the Brahma-sūtras and the Upaniṣads. It is a Smṛti text derived in the spirit of the Vedas, worthy of securing into memory, magical in its sounds — a simple, eloquent text that marries spiritualism with materialism. Samskṛtam being a phonetic language, its correct pronunciation is held to carry a therapeutic strength of its own; the conviction of these works is that properly recited and properly understood, the Gītā can propel people out of their miseries and enhance their spiritual growth.</p>
+
+      <h2>The three works</h2>
+      <ul>
+        <li><strong>Sound</strong> — <em>Vaamshii: An aid to accurate pronunciation of the Bhagavad Gita</em> (2024). Inspired by the Vedic style of recitation, every shloka is split into chant-ready groups with sandhis resolved and chandas identified. Tested on students aged 8 to 80, most recited correctly at the first attempt. The method generalises: master it here, and any anuṣṭubh-metered grantha opens up.</li>
+        <li><strong>Structure</strong> — <em>The 700 Shlokas Arranged by Theme: A Thematic Companion to the Bhagavad Gītā</em>. Every verse tagged into 30 threads, ordered along the soul's inward pilgrimage — from Arjuna's crisis to the great synthesis.</li>
+        <li><strong>Meaning</strong> — <em>Q&amp;A with KnA</em>. Born of a simple, stubborn habit: refusing to let a difficulty pass unexamined. A literal reading first, then a logical explanation supported by etymology and grammar — in an Advaita framework honouring Ādi Śaṅkarācārya, Jñāneśvara, Swami Chinmayānanda and Swami Tejomayānanda. No interpretation is final; each is at best an indicator to the Truth.</li>
+      </ul>
+
+      <h2>The author</h2>
+      <p>Sudarshan Ravi is a Samskṛta and Veda scholar, educator and researcher — a teacher, YouTube content creator, blogger and volunteer at Samskrita Bharati. A postgraduate from IISc and a faculty for aptitude and critical thinking, he seeks to raise awareness of the salient features of Sanātana Dharma and reach as many people as possible.</p>
+      <ul>
+        <li>LinkedIn — <a href="https://www.linkedin.com/in/sudarshan-ravi" target="_blank" rel="noopener">linkedin.com/in/sudarshan-ravi</a></li>
+        <li>Profile — <a href="https://sudarshanr0.github.io/" target="_blank" rel="noopener">sudarshanr0.github.io</a></li>
+        <li>Blog (philosophy, spirituality, Samskṛta) — <a href="https://mentalmusings6.blogspot.com" target="_blank" rel="noopener">mentalmusings6.blogspot.com</a></li>
+        <li>YouTube — <a href="https://www.youtube.com/@samskrtanandini2679" target="_blank" rel="noopener">Samskrta Nandini</a></li>
+      </ul>
+
+      <h2>Sources and conventions</h2>
+      <p>Verse numbering follows the Gita Press (Gorakhpur) edition. Transliteration uses IAST. English translations on verse pages are Swami Gambhīrānanda's (following Śaṅkara's bhāṣya); Hindi translations are Swami Tejomayānanda's. On verses the Q&amp;A commentary has not yet taken up, a study question is posed by this site, with the translation standing as its answer — clearly marked as such.</p>
+      <p>Everything on this site is free — it is an offering, not a product. All three books can be downloaded free <a href="/buy/">here</a>. No compilation of this kind can claim completeness: if you find an error, a mis-tagged verse, or a question the commentary should take up, the author warmly invites correspondence at <a href="mailto:samskrta.nandini10@gmail.com">samskrta.nandini10@gmail.com</a>.</p>
+      <h2>A note on method</h2>
+      <p>One assumption underlies the thematic arrangement, and it should be stated plainly: <strong>the verses of the Gītā are treated here as independent instructions and statements</strong>, each capable of standing on its own and of being sorted under one or more themes. The idea of a <em>prakaraṇa</em> — a story-arc that threads each shloka to the immediately next — is deliberately not relied upon.</p>
+      <p>The reasoning: many proposed prakaraṇas fail to thread the sequence from one shloka to the next in a logically convincing way; the connective tissue is often supplied by the commentator rather than found in the text. A theme-wise classification — much as the vyākaraṇa sūtras are organised by topic rather than by narrative — proves more useful in practice, and ends up building the storyline and context better than a forced verse-to-verse chain. Readers who prefer the traditional sequential reading lose nothing: the <a href="/chapters/">Adhyāyas</a> pages present every chapter in canonical order.</p>
+      <h2>Credits</h2>
+      <p><strong>Author</strong> — Sudarshan Ravi: the Vaamshii style, the thematic arrangement, and the Q&amp;A commentary are his work across three books.</p>
+      <p><strong>Website</strong> — designed and engineered with Claude (Anthropic AI), as a collaboration between author and machine — the content entirely human, the plumbing entirely grateful.</p>
+      <p><strong>With gratitude</strong> — to Darshana Kamte, who guided and accompanied the Vaamshii project, meticulously typing many adhyāyas, proofreading, and providing expert critical remarks to uphold the integrity of the style; to Dr. Pushpalata, Samskṛta teacher, for allowing the fountain of knowledge to gracefully flow; to Veda Brahma Shri Sampige Srinivasa Murthy, Veda Guru, for the blessing of the Vedic style of recitation; to Deepika, sister and indispensable cheerleader; and above all to the author's dearest parents, Nalinakshi and Ravi, to whom the work is dedicated.</p>
+      <p>This study stands on the shoulders of the long paramparā of teachers, seen and unseen — the great ācāryas, above all Śrī Ādi Śaṅkarācārya, and the modern masters Swami Chinmayānanda and Swami Tejomayānanda — through whom this understanding was received rather than invented. And to every fellow-seeker who pressed a doubt hard enough that it had to be properly answered: a good question, honestly pressed, is its own kind of teaching.</p>
+      <p><strong>Standing on</strong> — Gita Press, Gorakhpur (the mūla text and numbering); <a href="https://ashtadhyayi.com/" target="_blank" rel="noopener">ashtadhyayi.com</a> (the design inspiration for this site); the open <a href="https://github.com/gita/gita" target="_blank" rel="noopener">gita/gita</a> dataset (Devanagari text, IAST, glosses and translations); <a href="https://sanskrit.iitk.ac.in/" target="_blank" rel="noopener">Chandojnanam, IIT Kanpur</a> (chandas verification).</p>
+      <p style="text-align:center;color:var(--muted)"><em>Śrī Kṛṣṇārpaṇam astu.</em></p>
+      <p class="empty-note">Built as a static site — no accounts, no tracking, no paywall. Audio recitation is planned for phase two.</p>
+    </div>"""
+    write("about/index.html", page(path="/about/", title="About — allbig.in",
+        desc="allbig.in presents the Bhagavad Gita through three works by Sudarshan Ravi: Vaamshii pronunciation, 30 thematic threads, and the Q&A with KnA commentary. Free, no accounts.",
+        body=about, active="about"))
+
+def build_buy():
+    body = """
+    <div class="prose">
+      <h1>Books</h1>
+      <p>All three works behind this site are free to download, in full, for anybody. Share them freely.</p>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Free downloads</h2><span class="from">the three works behind this site</span></div>
+        <ul>
+          <li>📗 <a href="/downloads/vaamshii.pdf" download><strong>Vaamshii</strong> — an aid to accurate pronunciation of the Bhagavad Gita</a> (PDF)</li>
+          <li>📕 <a href="/downloads/thematic-companion.pdf" download><strong>The Thematic Companion to the Bhagavad Gītā</strong> — the 700 shlokas arranged by theme</a> (PDF)</li>
+          <li>📘 <a href="/downloads/qna-with-kna.pdf" download><strong>Q&amp;A with KnA</strong> — the Gītā through questions and solutions</a> (PDF)</li>
+        </ul>
+        <p class="empty-note">Prefer <em>Vaamshii</em> on a Kindle or in print? It's on Amazon: <a href="https://amzn.in/d/7sano8X" target="_blank" rel="noopener">get the Kindle / print edition →</a></p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Who are these books for?</h2></div>
+        <ul>
+          <li>Beginners of the Devanagari script and Sanskrit learners</li>
+          <li>Hindi-speaking readers, and children memorising the BG</li>
+          <li>Gītā learners at every stage — including advanced students refining their recitation in a Vedic style with proper intonations</li>
+          <li>Any shloka-learner: the splitting method carries over to other Samskṛtam texts</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>Other works by the author</h2></div>
+        <ul>
+          <li><a href="https://amzn.in/d/05Iu4rnN" target="_blank" rel="noopener"><strong>Nava Vaibhavam</strong></a> — a treasury of rare and unsung Samskṛta words, with modern references and mnemonic cues.</li>
+          <li><a href="https://amzn.in/d/02sQc7gZ" target="_blank" rel="noopener"><strong>Lalleshwari</strong></a> — arcane verses of Kashmir's mystic poetess, with transliteration and meditative commentary.</li>
+          <li><a href="https://sites.google.com/view/panchaashatpeetham/" target="_blank" rel="noopener"><strong>Panchaashat Peetha Rahasyam</strong></a> — the fifty Tantrik goddesses guarding the Samskṛta alphabet; a bilingual Sanskrit–Kannada e-book.</li>
+        </ul>
+        <p class="empty-note">More at <a href="https://sudarshanr0.github.io/books.html" target="_blank" rel="noopener">sudarshanr0.github.io</a>.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>More from the author</h2></div>
+        <ul>
+          <li>LinkedIn — <a href="https://www.linkedin.com/in/sudarshan-ravi" target="_blank" rel="noopener">linkedin.com/in/sudarshan-ravi</a></li>
+          <li>Profile — <a href="https://sudarshanr0.github.io/" target="_blank" rel="noopener">sudarshanr0.github.io</a></li>
+          <li>Blog — <a href="https://mentalmusings6.blogspot.com" target="_blank" rel="noopener">mentalmusings6.blogspot.com</a></li>
+          <li>YouTube — <a href="https://www.youtube.com/@samskrtanandini2679" target="_blank" rel="noopener">Samskrta Nandini</a></li>
+        </ul>
+      </div>
+    </div>"""
+    write("buy/index.html", page(path="/buy/", title="Books — free downloads — allbig.in",
+        desc="Download all three books behind allbig.in free: Vaamshii, the Thematic Companion, and Q&A with KnA. Plus the author's other works on Amazon.",
+        body=body, active="buy"))
+
+def build_search():
+    # compact index the search page fetches
+    idx = {
+        "verses": [[v["id"], v["iast"][:220]] for v in verses],
+        "qna": [[q["verseIds"][0], q["refRaw"], q["question"], q["answer"][:300]] for q in qna],
+        "themes": [[t["code"], t["name"], len(t["verseIds"])] for t in themes],
+    }
+    write("search-index.json", json.dumps(idx, ensure_ascii=False))
+    body = """
+    <div class="prose"><h1 id="s-title">Search</h1><p class="empty-note" id="s-note">Type above and press Enter — searching IAST, themes and commentary; diacritics optional. A verse number like 2.47 jumps straight to it.</p></div>
+    <div id="s-results"></div>
+    <script>
+    (async function(){
+      var q=new URLSearchParams(location.search).get("q");if(!q)return;
+      q=q.trim();
+      document.getElementById("s-title").textContent='Search: "'+q+'"';
+      if(/^\\d{1,2}\\.\\d{1,2}$/.test(q)){location.replace("/verse/"+q+"/");return;}
+      var fold=function(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ṁ|ṃ/g,"m").replace(/ś|ṣ/g,"s").replace(/ṇ/g,"n").replace(/ṭ/g,"t").replace(/ḍ/g,"d").replace(/ḥ/g,"h").replace(/ṛ/g,"r");};
+      var fq=fold(q);
+      var d=await fetch("/search-index.json").then(function(r){return r.json();});
+      var out=[];
+      d.themes.forEach(function(t){if(fold(t[1]).includes(fq))out.push('<div class="result"><span class="where">Theme</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+t[2]+' verses</a></div>');});
+      var qh=0;d.qna.forEach(function(x){if(qh<30&&(fold(x[2]).includes(fq)||fold(x[3]).includes(fq))){qh++;out.push('<div class="result"><span class="where">Q&amp;A · '+x[1]+'</span><a class="hit" href="/verse/'+x[0]+'/"><strong>'+x[2]+'</strong></a></div>');}});
+      var vh=0;d.verses.forEach(function(v){if(vh<30&&fold(v[1]).includes(fq)){vh++;out.push('<div class="result"><span class="where">Verse '+v[0]+'</span><a class="hit" href="/verse/'+v[0]+'/">'+v[1]+'</a></div>');}});
+      document.getElementById("s-note").textContent=out.length?out.length+" results":"Nothing found. Try a shorter word, an IAST spelling without diacritics, or a verse number like 2.47.";
+      document.getElementById("s-results").innerHTML=out.join("");
+    })();
+    </script>"""
+    write("search/index.html", page(path="/search/", title="Search — allbig.in",
+        desc="Search the Bhagavad Gita across IAST transliteration, 30 themes and the Q&A commentary — diacritics optional.",
+        body=body))
+
+def build_verse_index():
+    def sort_text(v):
+        import re
+        lines = [l.strip() for l in (v["devanagari"] or "").split("\n") if l.strip()]
+        # filter and trim speakers same as snippet()
+        verse_lines = [l for l in lines if len(l) > 20 or ("।" in l and "उवाच" not in l and "आह" not in l)]
+        if not verse_lines: verse_lines = lines
+        first = verse_lines[0] if verse_lines else ""
+        # trim speaker prefix from glued lines
+        first = re.sub(r"^(श्री)?\s*(भगवान|अर्जुन|धृतराष्ट्र|सञ्जय)[^।]*?(?=(मय्य|कु|त|एवं|न|य|स|अ))", "", first)
+        return first
+    entries = sorted(verses, key=lambda v: sort_text(v))
+    # ॐ-initial verses lead (auspicious), rest in varnamala order
+    om = [v for v in entries if sort_text(v).startswith("ॐ")]
+    rest = [v for v in entries if not sort_text(v).startswith("ॐ")]
+    entries = om + rest
+    groups, order = {}, []
+    for v in entries:
+        first = sort_text(v)[0]
+        if first not in groups:
+            groups[first] = []; order.append(first)
+        groups[first].append(v)
+    letterbar = "".join(f'<a href="#l-{esc(ch)}">{esc(ch)}</a>' for ch in order)
+    rows = ""
+    for ch in order:
+        rows += f'<div class="section-label" id="l-{esc(ch)}">{esc(ch)}</div>'
+        for v in groups[ch]:
+            first_line = sort_text(v).split("।")[0].strip()[:52]
+            rows += (f'<a class="chap-verse-row" href="/verse/{v["id"]}/">'
+                     f'<span class="dev-snippet" style="flex:1">{esc(first_line)}</span>'
+                     f'<span class="vid" style="min-width:auto">{v["id"]}</span></a>')
+    body = f"""
+    <div class="prose">
+      <h1>Śloka-anukramaṇikā — all 700 verses, alphabetically</h1>
+      <p class="empty-note">The traditional first-line index: every verse sorted by the first letters of the shloka itself — narrations like <em>arjuna uvācha</em> and <em>śrī-bhagavān uvācha</em> are excluded from the sort, as they are not part of the verse. Know a verse's opening words but not its number? Find it here. For canonical order, browse the <a href="/chapters/">Adhyāyas</a>.</p>
+    </div>
+    <div class="letterbar" aria-label="Jump to letter">{letterbar}</div>
+    {rows}"""
+    write("verses-index/index.html", page(path="/verses-index/",
+        title="All 700 verses alphabetically — śloka-anukramaṇikā — allbig.in",
+        desc="Alphabetical first-line index of all 700 Bhagavad Gita verses in Devanagari — find any shloka by its opening words, uvācha narrations excluded.",
+        body=body, active="index"))
+
+def build_chandas():
+    special = [v for v in verses if v["vaamshii"]["chandas"] != "Anuṣṭubh" or v["vaamshii"]["prosodyFlag"]]
+    def kinds(v):
+        k = []
+        note = (v["vaamshii"]["chandasNote"] or "")
+        for name in ["Indravajrā","Upendravajrā","Śālinī"]:
+            if name in note: k.append(name)
+        if v["vaamshii"]["chandas"] != "Anuṣṭubh" and not k: k.append("Triṣṭubh")
+        if v["vaamshii"]["prosodyFlag"]: k.append("flagged")
+        return k
+    rows = ""
+    cur = 0
+    for v in special:
+        if v["chapter"] != cur:
+            cur = v["chapter"]
+            rows += f'<div class="section-label">Adhyāya {cur} — {esc(cmap[cur]["sanskrit"])}</div>'
+        kk = kinds(v)
+        chips = "".join(f'<span class="chip meter" style="font-size:11px;padding:2px 8px">{esc(v["vaamshii"]["chandas"])}</span>' if v["vaamshii"]["chandas"]!="Anuṣṭubh" else "" for _ in [0])
+        flagchip = '<span class="chip flagged" style="font-size:11px;padding:2px 8px">(!!)</span>' if v["vaamshii"]["prosodyFlag"] else ""
+        rows += (f'<a class="chap-verse-row" data-kinds="{esc(",".join(kk))}" href="/verse/{v["id"]}/">'
+                 f'<span class="vid">{v["id"]}</span>'
+                 f'<span class="dev-snippet">{esc(snippet(v))}</span>'
+                 f'<span class="row-badges">{chips}{flagchip}</span></a>')
+    n_meter = sum(1 for v in special if v["vaamshii"]["chandas"]!="Anuṣṭubh")
+    n_flag = sum(1 for v in special if v["vaamshii"]["prosodyFlag"])
+    body = f"""
+    <div class="prose">
+      <h1>Special chandas</h1>
+      <p class="empty-note">About 650 of the 700 shlokas are in anuṣṭubh and can be sung to one tune. Listed here are the exceptions: {n_meter} verses in triṣṭubh-family meters (Indravajrā, Upendravajrā, Śālinī and their upajāti mixtures, noted pāda by pāda), and {n_flag} places marked (!!) where the original text itself transgresses prosody or Pāṇinian grammar.</p>
+    </div>
+    <div class="filterbar" role="group" aria-label="Filter by meter">
+      <button class="fbtn active" data-f="all">All ({len(special)})</button>
+      <button class="fbtn" data-f="Indravajrā">Indravajrā</button>
+      <button class="fbtn" data-f="Upendravajrā">Upendravajrā</button>
+      <button class="fbtn" data-f="Śālinī">Śālinī</button>
+      <button class="fbtn" data-f="flagged">(!!) irregular</button>
+    </div>
+    <div id="chandas-list">{rows}</div>
+    <script>
+    document.querySelectorAll(".fbtn").forEach(function(b){{
+      b.addEventListener("click",function(){{
+        document.querySelectorAll(".fbtn").forEach(function(x){{x.classList.remove("active");}});
+        b.classList.add("active");
+        var f=b.dataset.f;
+        document.querySelectorAll("#chandas-list .chap-verse-row").forEach(function(r){{
+          r.style.display=(f==="all"||r.dataset.kinds.split(",").indexOf(f)>=0)?"":"none";
+        }});
+        document.querySelectorAll("#chandas-list .section-label").forEach(function(s){{
+          var el=s.nextElementSibling, any=false;
+          while(el&&!el.classList.contains("section-label")){{if(el.style.display!=="none")any=true;el=el.nextElementSibling;}}
+          s.style.display=any?"":"none";
+        }});
+      }});
+    }});
+    </script>"""
+    write("chandas/index.html", page(path="/chandas/", title="Special chandas — the non-anuṣṭubh verses — allbig.in",
+        desc="Filterable list of the Bhagavad Gītā verses in triṣṭubh-family meters — Indravajrā, Upendravajrā, Śālinī — and places where the text itself transgresses prosody.",
+        body=body))
+
+def build_help():
+    body = """
+    <div class="prose">
+      <h1>Help &amp; FAQ</h1>
+      <h2>Finding a verse</h2>
+      <ul>
+        <li><strong>By number</strong> — type a verse number like <em>2.47</em> in any search box and press Enter; you will land straight on it.</li>
+        <li><strong>By word</strong> — search any word in IAST, with or without diacritics: <em>krsna</em> finds kṛṣṇa, <em>samatva</em> finds every mention across verses, themes and the commentary.</li>
+        <li><strong>By browsing</strong> — <a href="/chapters/">Adhyāyas</a> lists all 18 chapters; <a href="/themes/">Themes</a> arranges all 700 verses into 30 threads; <a href="/qna/">Q&amp;A</a> indexes every question in the commentary.</li>
+      </ul>
+      <h2>Reading a verse page</h2>
+      <ul>
+        <li><strong>Mūla</strong> — the verse in Devanagari with IAST below, and its meter as a chip.</li>
+        <li><strong>Translation</strong> — Swami Gambhīrānanda's English; tap the toggle beneath it for Swami Tejomayānanda's Hindi.</li>
+        <li><strong>Pronunciation — Vaamshii</strong> — the chant-ready split. Read each group as one breath-unit. Symbols: <strong>#</strong> upadhmānīya, <strong>%</strong> jihvāmūlīya, <strong>ऽ</strong> avagraha, <strong>(!!)</strong> a transgression in the original text itself. Full method on the <a href="/pronunciation/">Chanting</a> page.</li>
+        <li><strong>Word by word</strong> — every word glossed (padārtha).</li>
+        <li><strong>Themes</strong> — tap any chip to see all verses in that thread.</li>
+        <li><strong>Meaning</strong> — a question, and its answer: the author's reasoned solution where one exists, otherwise the verse's own translation standing as the reply.</li>
+      </ul>
+      <h2>Shortcuts and tools</h2>
+      <ul>
+        <li>On any verse page, the <strong>← and → arrow keys</strong> move to the previous and next verse — read an entire adhyāya without touching the mouse.</li>
+        <li>The <a href="/chandas/">Special chandas</a> page filters the ~50 non-anuṣṭubh verses by meter.</li>
+        <li><strong>Printing</strong> a verse page gives a clean chanting sheet — navigation is stripped and the Vaamshii split is enlarged automatically.</li>
+      </ul>
+      <h2>Frequently asked questions</h2>
+      <details class="faq"><summary>Is this site really free? What's the catch?</summary>
+        <p>Really free. No accounts, no paywall, no ads, no tracking beyond an anonymous visit counter. All three books are downloadable in full from the <a href="/buy/">Books</a> page. It is an offering, not a product.</p></details>
+      <details class="faq"><summary>Which edition does the verse numbering follow?</summary>
+        <p>The Gita Press (Gorakhpur) edition throughout. Editions differ slightly — most famously around the disputed opening verse of adhyāya 13, which some editions count and others omit; this site follows Gita Press, and the Q&amp;A commentary discusses the hidden verse on the <a href="/verse/13.1/">13.1 page</a>.</p></details>
+      <details class="faq"><summary>What do the symbols #, %, ऽ and (!!) mean?</summary>
+        <p><strong>#</strong> upadhmānīya — a visarga before p/ph, pronounced like "f". <strong>%</strong> jihvāmūlīya — a visarga before k/kh, pronounced "hkh". <strong>ऽ</strong> avagraha — an elided "a". <strong>(!!)</strong> marks a place where the original text itself transgresses prosody or Pāṇinian grammar — these are features of the received text, not errors of this site. Full method on the <a href="/pronunciation/">Chanting</a> page.</p></details>
+      <details class="faq"><summary>Why is a verse listed under several themes at once?</summary>
+        <p>Because the verses are treated as independent instructions, each sortable under every theme it genuinely touches — the way vyākaraṇa sūtras are organised by topic. The site deliberately does not lean on prakaraṇa story-arcs between consecutive verses; the reasoning is spelled out in <a href="/about/">About → A note on method</a>.</p></details>
+      <details class="faq"><summary>Some verses show a question whose answer is just the translation. Why?</summary>
+        <p>The authored commentary takes up 236 questions covering 356 verses — the knotty ones. For the remaining verses, a study question is posed so that every verse meets the reader as an answer to something; Swami Gambhīrānanda's rendering stands as that answer, and is credited as such on the page.</p></details>
+      <details class="faq"><summary>How do I find a verse when I only remember its opening words?</summary>
+        <p>Use the <a href="/verses-index/">Index</a> — the traditional śloka-anukramaṇikā. All 700 verses sorted by the first letters of the shloka itself, uvācha narrations excluded.</p></details>
+      <details class="faq"><summary>Is there audio? Will there be?</summary>
+        <p>Phase two. Until then, the <a href="/pronunciation/">Chanting</a> page links video playlists that walk through the Vaamshii method adhyāya by adhyāya.</p></details>
+      <details class="faq"><summary>May I use this material in my class, satsang or study circle?</summary>
+        <p>Yes — share freely, print freely, distribute the PDFs freely. A mention of the source (allbig.in / Sudarshan Ravi) is appreciated. For collaborations, write to <a href="mailto:samskrta.nandini10@gmail.com">samskrta.nandini10@gmail.com</a>.</p></details>
+      <details class="faq"><summary>I found a mistake. What do I do?</summary>
+        <p>Please say so — no compilation of this kind can claim completeness. Leave a note on the <a href="/comments/">Comments</a> page or email the author; corrections genuinely shape the next revision.</p></details>
+      <h2>Something else?</h2>
+      <p>Leave a note on the <a href="/comments/">Comments</a> page, or write to the author at <a href="mailto:samskrta.nandini10@gmail.com">samskrta.nandini10@gmail.com</a>.</p>
+    </div>"""
+    write("help/index.html", page(path="/help/", title="Help & FAQ — allbig.in",
+        desc="How to search and read allbig.in: finding verses by number or word, reading the panels, keyboard shortcuts, chandas filter, and printing chanting sheets.",
+        body=body, active="help"))
+
+COMMENTS_FORM_EMBED = ""   # paste a Google Form embed URL here to show the form inline
+
+def build_comments():
+    formblock = (f'<iframe src="{COMMENTS_FORM_EMBED}" width="100%" height="900" frameborder="0" marginheight="0" marginwidth="0" title="Feedback form">Loading…</iframe>'
+                 if COMMENTS_FORM_EMBED else """
+      <div class="panel">
+        <div class="panel-head"><h2>Write to the author</h2></div>
+        <p>Every message is read. Send corrections, questions the commentary should take up, mis-tagged verses, pronunciation doubts, or simply what this text means to you:</p>
+        <p style="font-size:19px"><a href="mailto:samskrta.nandini10@gmail.com?subject=allbig.in%20feedback">samskrta.nandini10@gmail.com</a></p>
+        <p class="empty-note">A public comment wall is on its way. Until then, email reaches the author directly — and no compilation of this kind can claim completeness, so your corrections genuinely shape the next revision.</p>
+      </div>""")
+    body = f"""
+    <div class="prose">
+      <h1>Comments &amp; feedback</h1>
+      <p>This site is an offering, and offerings improve through the hands they pass through. Anyone may write — no account needed.</p>
+    </div>
+    {formblock}"""
+    write("comments/index.html", page(path="/comments/", title="Comments & feedback — allbig.in",
+        desc="Leave feedback on allbig.in — corrections, questions, mis-tagged verses or pronunciation doubts. Anyone may write; every message is read.",
+        body=body))
+
+def build_reading_room():
+    import re as _re, html as _html, json as _json
+    rr = _json.load(open("reading_room_content.json", encoding="utf-8"))
+
+    def p(s, limit=None):
+        # split on double newlines (real paragraph breaks from source)
+        paras = _re.split(r"\n\s*\n", s.strip())
+        paras = [_re.sub(r"[ \t]+", " ", para).strip() for para in paras]
+        paras = [para for para in paras if para and len(para) > 20]
+        if not paras:
+            return f"<p>{_html.escape(s.strip())}</p>"
+        return "\n".join(f"<p>{_html.escape(para)}</p>" for para in paras)
+
+    def gloss(raw):
+        rows = []
+        entries = _re.split(r"(?<=\))\. (?=[A-Z\u0100-\u017F])", raw)
+        for e in entries:
+            e = e.strip().rstrip(".")
+            if " \u2014 " in e:
+                term, rest = e.split(" \u2014 ", 1)
+                defn = _re.sub(r"\s*\([\d.,\s\u2013-]+\)\s*$","",rest).strip()
+                rows.append(f'<div class="gloss-row"><span class="gw" lang="sa-Latn">{_html.escape(term.strip())}</span><span class="gm">{_html.escape(defn)}</span></div>')
+        return "\n".join(rows)
+
+    body = f"""
+    <div class="prose">
+      <h1>Reading Room</h1>
+      <p class="rr-intro">The thinking behind the books — prefaces, introductions, character studies, conclusions — gathered here in one place. Three voices, one text.</p>
+    </div>
+
+    <div class="rr-nav">
+      <div class="rr-book-tab active" onclick="showBook(this,\'v\')">Vaamshii</div>
+      <div class="rr-book-tab" onclick="showBook(this,\'tc\')">Thematic Companion</div>
+      <div class="rr-book-tab" onclick="showBook(this,\'lb\')">Q&amp;A with KnA</div>
+    </div>
+
+    <div class="rr-book" id="rr-v">
+      <div class="rr-section-head">Preface</div>
+      <div class="rr-text">
+        {p(rr["v_preface"])}
+      </div>
+      <div class="rr-section-head" style="margin-top:40px">How the Vaamshii method works</div>
+      <div class="rr-text">
+        <p>The splits follow six core principles, applied consistently across all 700 verses:</p>
+        <ul class="rr-rules">
+          <li><strong>Syllable groups</strong> — up to three syllables per group (rarely four). Each group is chanted as one breath-unit.</li>
+          <li><strong>Sandhis resolved</strong> — parasavarṇa sandhi, visarga ścutva, satva and other sandhis are carried out wherever the original text permits.</li>
+          <li><strong>Quartet (maṇisraj) style</strong> — each verse is presented as four pāda lines, except where chandas must be preserved or a compound must stay whole.</li>
+          <li><strong>Compounds readable</strong> — samāsas are broken at their natural seams (brahmanirvāṇam → brahma nirvāṇam), not at arbitrary syllable counts.</li>
+          <li><strong>Conjuncts taken by the preceding word</strong> — the following consonant cluster belongs to the word before it (asminn → asmin·n).</li>
+          <li><strong>Upadhmānīya (#), jihvāmūlīya (%) and avagraha (ऽ)</strong> — three phonetic signs used where the standard Devanagari alphabet does not make the sound explicit.</li>
+        </ul>
+        <p>The Vaamshii is not a text to be read but a score to be sung. Once the method is absorbed, it transfers to any anuṣṭubh-metered Samskṛta text.</p>
+      </div>
+    </div>
+
+    <div class="rr-book" id="rr-tc" style="display:none">
+      <div class="rr-section-head">Preface</div>
+      <div class="rr-text">
+        {p(rr["tc_preface"], limit=999999)}
+      </div>
+    </div>
+
+    <div class="rr-book" id="rr-lb" style="display:none">
+      <div class="rr-invocation">
+        <p>{esc(rr["lb_invocation"])}</p>
+      </div>
+
+      <div class="rr-section-head">Foreword</div>
+      <div class="rr-text rr-pullquote-wrap">
+        <blockquote class="rr-pullquote">"Refusing to let a difficulty in the Bhagavad Gītā pass unexamined."</blockquote>
+        {p(rr["lb_foreword"])}
+      </div>
+
+      <div class="rr-section-head">Preface — framing the inquiry</div>
+      <div class="rr-text">{p(rr["lb_preface"])}</div>
+
+      <div class="rr-triptych">
+        <div class="rr-card">
+          <h3>On the language</h3>
+          <p>{_html.escape(rr["lb_language"][:420])}…</p>
+        </div>
+        <div class="rr-card">
+          <h3>The domain</h3>
+          <p>{_html.escape(rr["lb_domain"][:420])}…</p>
+        </div>
+        <div class="rr-card">
+          <h3>The matter</h3>
+          <p>{_html.escape(rr["lb_matter"][:420])}…</p>
+        </div>
+      </div>
+
+      <div class="rr-section-head">The benefits of the Gītā</div>
+      <div class="rr-text">{p(rr["lb_benefits"])}</div>
+
+      <div class="rr-portraits">
+        <div class="rr-portrait">
+          <h3>Arjuna</h3>
+          <div class="rr-portrait-body">{p(rr["lb_arjuna"])}</div>
+        </div>
+        <div class="rr-portrait">
+          <h3>Śrī Bhagavān</h3>
+          <div class="rr-portrait-body">{p(rr["lb_krishna"])}</div>
+        </div>
+      </div>
+
+      <div class="rr-section-head">Conclusion</div>
+      <div class="rr-text">{p(rr["lb_conclusion"])}</div>
+
+      <div class="rr-section-head">Closing remarks</div>
+      <div class="rr-text rr-pullquote-wrap">
+        <blockquote class="rr-pullquote">"What is the take-away? Nothing. Do not take away anything — include everything."</blockquote>
+        {p(rr["lb_closing"])}
+      </div>
+
+      <div class="rr-section-head">Glossary of key terms</div>
+      <div class="gloss" style="margin-top:12px">{gloss(rr["lb_glossary"])}</div>
+
+      <div class="rr-section-head" style="margin-top:40px">A note on transliteration (IAST)</div>
+      <div class="rr-text">{p(rr["lb_transliteration"])}</div>
+    </div>
+
+    <script>
+    function showBook(tab, id) {{
+      document.querySelectorAll(".rr-book").forEach(function(b){{b.style.display="none";}});
+      document.querySelectorAll(".rr-book-tab").forEach(function(t){{t.classList.remove("active");}});
+      document.getElementById("rr-"+id).style.display="block";
+      tab.classList.add("active");
+      window.scrollTo({{top:tab.closest(".rr-nav").offsetTop-72, behavior:"smooth"}});
+    }}
+    </script>"""
+    write("reading-room/index.html", page(path="/reading-room/",
+        title="Reading Room — the thinking behind the books — allbig.in",
+        desc="Prefaces, introductions, character portraits and conclusions from all three books by Sudarshan Ravi: Vaamshii, The Thematic Companion, and Q&A with KnA.",
+        body=body, active="reading"))
+
+def build_extras():
+    urls = ["/", "/chapters/", "/themes/", "/qna/", "/pronunciation/", "/about/", "/buy/", "/reading-room/", "/chandas/", "/help/", "/comments/", "/verses-index/"]
+    urls += [f"/chapter/{c['n']}/" for c in chapters]
+    urls += [f"/theme/{t['code']}/" for t in themes]
+    urls += [f"/verse/{v['id']}/" for v in verses]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sm += "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls)
+    sm += "</urlset>\n"
+    write("sitemap.xml", sm)
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    body = '<div class="prose"><h1>Page not found</h1><p>That page doesn\'t exist. Try the <a href="/">home page</a> or the search box above.</p></div>'
+    write("404.html", page(path="/404.html", title="Not found — allbig.in",
+        desc="Page not found.", body=body))
+
+def main():
+    if os.path.exists(DIST): shutil.rmtree(DIST)
+    os.makedirs(DIST)
+    shutil.copytree("site/css", f"{DIST}/css")
+    if os.path.exists("site/downloads"):
+        shutil.copytree("site/downloads", f"{DIST}/downloads")
+    if os.path.exists("site/icons"):
+        shutil.copytree("site/icons", f"{DIST}/icons")
+    open(f"{DIST}/.nojekyll","w").write("")
+    open(f"{DIST}/_headers","w").write(
+"""/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/css/*
+  Cache-Control: public, max-age=604800
+/icons/*
+  Cache-Control: public, max-age=2592000, immutable
+/downloads/*
+  Cache-Control: public, max-age=2592000
+/search-index.json
+  Cache-Control: public, max-age=86400
+/verse/*
+  Cache-Control: public, max-age=3600
+""")
+    json.dump({"headers":[
+      {"source":"/css/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]},
+      {"source":"/icons/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=2592000, immutable"}]},
+      {"source":"/downloads/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=2592000"}]},
+      {"source":"/search-index.json","headers":[{"key":"Cache-Control","value":"public, max-age=86400"}]}
+    ]}, open(f"{DIST}/vercel.json","w"), indent=1)
+    build_home(); build_chapters_index(); build_themes_index()
+    build_qna_index(); build_static_pages(); build_buy(); build_reading_room(); build_verse_index(); build_chandas(); build_help(); build_comments(); build_search(); build_extras()
+    for c in chapters: build_chapter(c)
+    for i, t in enumerate(themes): build_theme(t, i)
+    for v in verses: build_verse(v)
+    n = sum(len(fs) for _, _, fs in os.walk(DIST))
+    print(f"built {n} files -> {DIST}/  (site url: {SITE})")
+
+if __name__ == "__main__":
+    main()
