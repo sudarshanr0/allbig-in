@@ -242,6 +242,9 @@ def parse_sanskrit():
         # handles: "श्री भगवानुवाच" and "श्री भगवानुवाचमय्यावेश्य..."
         speakers = r"(श्री\s*भगवान|अर्जुन|धृतराष्ट्र|सञ्जय|भीम|अर्जुन)\s*(उवाच|आह|अवाचम्|अब्रवीत्|ऊचे?)"
         text = re.sub(speakers + r"(?=\S)", r"\1\n", text)     # speaker + (non-space) → split
+        # भगवान् + उवाच sandhis to भगवानुवाच (न+उ→नु): the sign ु replaces the
+        # independent उ the pattern above needs, so it never matches here — split separately.
+        text = re.sub(r"(श्री\s*भगवानुवाच)(?=\S)", r"\1\n", text)
         text = re.sub(r"।(?![।\s])", "।\n", text)                     # danda mid-text -> line break
         text = re.sub(r"\n\s*\n+", "\n", text)              # collapse blank lines
         translit = v.get("transliteration", "").strip()
