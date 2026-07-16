@@ -523,15 +523,17 @@ def build_buy():
         body=body, active="buy"))
 
 def build_search():
-    # compact index the search page fetches
+    # compact index the search page fetches — full text (not truncated), so a
+    # word anywhere in a translation, gloss or essay is actually findable.
     idx = {
-        "verses": [[v["id"], v["iast"][:220]] for v in verses],
-        "qna": [[q["verseIds"][0], q["refRaw"], q["question"], q["answer"][:300]] for q in qna],
-        "themes": [[t["code"], t["name"], len(t["verseIds"])] for t in themes],
+        "verses": [[v["id"], v["iast"] or "", (v.get("translation") or {}).get("en") or "",
+                    " ".join(f"{w} — {m}" for w, m in (v.get("gloss") or []))] for v in verses],
+        "qna": [[q["verseIds"][0], q["refRaw"], q["question"], q["answer"]] for q in qna],
+        "themes": [[t["code"], t["name"], len(t["verseIds"]), t["essay"]] for t in themes],
     }
     write("search-index.json", json.dumps(idx, ensure_ascii=False))
     body = """
-    <div class="prose"><h1 id="s-title">Search</h1><p class="empty-note" id="s-note">Type above and press Enter — searching IAST, themes and commentary; diacritics optional. A verse number like 2.47 jumps straight to it.</p></div>
+    <div class="prose"><h1 id="s-title">Search</h1><p class="empty-note" id="s-note">Type above and press Enter — searching Sanskrit (IAST), English translations, word glosses, themes and commentary; diacritics optional. Multiple words find results containing all of them, in any order. A verse number like 2.47 jumps straight to it.</p></div>
     <div id="s-results"></div>
     <script>
     (async function(){
@@ -540,18 +542,21 @@ def build_search():
       document.getElementById("s-title").textContent='Search: "'+q+'"';
       if(/^\\d{1,2}\\.\\d{1,2}$/.test(q)){location.replace("/verse/"+q+"/");return;}
       var fold=function(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ṁ|ṃ/g,"m").replace(/ś|ṣ/g,"s").replace(/ṇ/g,"n").replace(/ṭ/g,"t").replace(/ḍ/g,"d").replace(/ḥ/g,"h").replace(/ṛ/g,"r");};
-      var fq=fold(q);
+      var tokens=fold(q).split(/\\s+/).filter(Boolean);
+      var matchAll=function(hay){var fh=fold(hay);return tokens.every(function(t){return fh.indexOf(t)>-1;});};
       var d=await fetch("/search-index.json").then(function(r){return r.json();});
       var out=[];
-      d.themes.forEach(function(t){if(fold(t[1]).includes(fq))out.push('<div class="result"><span class="where">Theme</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+t[2]+' verses</a></div>');});
-      var qh=0;d.qna.forEach(function(x){if(qh<30&&(fold(x[2]).includes(fq)||fold(x[3]).includes(fq))){qh++;out.push('<div class="result"><span class="where">Q&amp;A · '+x[1]+'</span><a class="hit" href="/verse/'+x[0]+'/"><strong>'+x[2]+'</strong></a></div>');}});
-      var vh=0;d.verses.forEach(function(v){if(vh<30&&fold(v[1]).includes(fq)){vh++;out.push('<div class="result"><span class="where">Verse '+v[0]+'</span><a class="hit" href="/verse/'+v[0]+'/">'+v[1]+'</a></div>');}});
-      document.getElementById("s-note").textContent=out.length?out.length+" results":"Nothing found. Try a shorter word, an IAST spelling without diacritics, or a verse number like 2.47.";
+      d.themes.forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">Theme</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+t[2]+' verses</a></div>');});
+      var qh=0;d.qna.forEach(function(x){if(qh<40&&matchAll(x[2]+" "+x[3])){qh++;out.push('<div class="result"><span class="where">Q&amp;A · '+x[1]+'</span><a class="hit" href="/verse/'+x[0]+'/"><strong>'+x[2]+'</strong></a></div>');}});
+      var vh=0;d.verses.forEach(function(v){if(vh<40&&matchAll(v[1]+" "+v[2]+" "+v[3])){vh++;
+        var snippet=v[2]?(v[2].length>140?v[2].slice(0,140)+"…":v[2]):v[1].slice(0,80);
+        out.push('<div class="result"><span class="where">Verse '+v[0]+'</span><a class="hit" href="/verse/'+v[0]+'/">'+snippet+'</a></div>');}});
+      document.getElementById("s-note").textContent=out.length?out.length+" results":"Nothing found. Try fewer words, an IAST spelling without diacritics, or a verse number like 2.47.";
       document.getElementById("s-results").innerHTML=out.join("");
     })();
     </script>"""
     write("search/index.html", page(path="/search/", title="Search — allbig.in",
-        desc="Search the Bhagavad Gita across IAST transliteration, 30 themes and the Q&A commentary — diacritics optional.",
+        desc="Search the Bhagavad Gita across Sanskrit (IAST), English translations, word glosses, 30 themes and the Q&A commentary — diacritics optional.",
         body=body))
 
 def build_verse_index():
