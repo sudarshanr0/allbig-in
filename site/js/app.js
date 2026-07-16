@@ -271,9 +271,9 @@ function pagePronunciation() {
       <h2>Video tutorials</h2>
       <p>The Samskrta Nandini playlists walk through the method adhyāya by adhyāya:</p>
       <ul class="yt-list">
-        <li>▶ <a href="https://youtube.com/playlist?list=PL0dc88ntkcreg7MEpxvjZ9LsPPF14wp7-" target="_blank" rel="noopener">Vaamshii tutorial playlist 1</a></li>
-        <li>▶ <a href="https://youtube.com/playlist?list=PL0dc88ntkcrdFomiMs-5lodJ6n39Xotpe" target="_blank" rel="noopener">Vaamshii tutorial playlist 2</a></li>
-        <li>▶ <a href="https://youtube.com/playlist?list=PL0dc88ntkcrfZm5RreuEZH421wuztpMXf" target="_blank" rel="noopener">Vaamshii tutorial playlist 3</a></li>
+        <li>▶ <a href="https://youtube.com/playlist?list=PL0dc88ntkcreg7MEpxvjZ9LsPPF14wp7-" target="_blank" rel="noopener">All adhyāyas</a></li>
+        <li>▶ <a href="https://youtube.com/playlist?list=PL0dc88ntkcrdFomiMs-5lodJ6n39Xotpe" target="_blank" rel="noopener">Introduction</a></li>
+        <li>▶ <a href="https://youtube.com/playlist?list=PL0dc88ntkcrfZm5RreuEZH421wuztpMXf" target="_blank" rel="noopener">Practice</a></li>
       </ul>
       <p class="empty-note">🔇 Synced audio recitation on each verse page is planned for phase two.</p>
     </div>`, "Chanting");
