@@ -14,11 +14,15 @@ and JSON-LD structured data. No dependencies — pure Python 3.
 Usage:  python3 build.py            (outputs to dist/)
         SITE_URL=https://allbig.in python3 build.py
 """
-import json, os, re, shutil, html
+import json, os, re, shutil, html, hashlib
 
 DATA = "site/data"
 DIST = os.environ.get("DIST_DIR", "dist")
 SITE = os.environ.get("SITE_URL", "https://allbig.in").rstrip("/")
+# content hash for cache-busting: /css/style.css is cached for 7 days (see
+# _headers below), so without a version query the CDN and browsers can keep
+# serving a stale copy for up to a week after a CSS change ships.
+CSS_VER = hashlib.md5(open("site/css/style.css", "rb").read()).hexdigest()[:8]
 
 verses   = json.load(open(f"{DATA}/verses.json"))
 themes   = json.load(open(f"{DATA}/themes.json"))
@@ -62,6 +66,7 @@ def page(*, path, title, desc, body, jsonld=None, active=""):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <title>{esc(title)}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
@@ -73,7 +78,7 @@ def page(*, path, title, desc, body, jsonld=None, active=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/style.css?v={CSS_VER}">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">

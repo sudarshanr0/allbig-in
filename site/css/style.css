@@ -1,5 +1,6 @@
 /* allbig.in — ink on paper, Kṛṣṇa-blue accent */
 :root {
+  color-scheme: light dark;
   --paper: #FBFAF6;
   --panel: #FFFFFF;
   --ink: #1C1B18;
@@ -60,6 +61,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 .navsearch input:focus { border-color: var(--krishna); }
 .navsearch input::placeholder, .hero .bigsearch input::placeholder { color: var(--muted); opacity: 1; }
+input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--panel) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
 
 /* ---------- layout ---------- */
 main { max-width: var(--max); margin: 0 auto; padding: 36px 20px 80px; }
