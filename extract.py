@@ -241,7 +241,7 @@ def parse_sanskrit():
         # pattern: (name/pronoun + speaker-verb) at start, followed by verse text
         # handles: "श्री भगवानुवाच" and "श्री भगवानुवाचमय्यावेश्य..."
         speakers = r"(श्री\s*भगवान|अर्जुन|धृतराष्ट्र|सञ्जय|भीम|अर्जुन)\s*(उवाच|आह|अवाचम्|अब्रवीत्|ऊचे?)"
-        text = re.sub(speakers + r"(?=\S)", r"\1\n", text)     # speaker + (non-space) → split
+        text = re.sub(speakers + r"(?=\S)", r"\1 \2\n", text)   # speaker + (non-space) → split (keep the verb — \2 was previously dropped)
         # भगवान् + उवाच sandhis to भगवानुवाच (न+उ→नु): the sign ु replaces the
         # independent उ the pattern above needs, so it never matches here — split separately.
         text = re.sub(r"(श्री\s*भगवानुवाच)(?=\S)", r"\1\n", text)
