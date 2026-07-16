@@ -39,9 +39,12 @@ def md(s):
     s = re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
     return "".join(f"<p>{p.strip()}</p>" for p in re.split(r"\n\n+", s) if p.strip())
 
+SPEAKER_LINES = {"अर्जुन", "अर्जुन उवाच", "धृतराष्ट्र उवाच", "श्री भगवानुवाच",
+                  "संजय उवाच", "सञ्जय", "सञ्जय उवाच"}
+
 def snippet(v):
     first = next((l.strip() for l in (v["devanagari"] or "").split("\n")
-                  if l.strip() and "उवाच" not in l), "")
+                  if l.strip() and l.strip() not in SPEAKER_LINES), "")
     return first[:60] + ("…" if len(first) > 60 else "")
 
 def meta_desc(text, limit=158):
@@ -417,6 +420,12 @@ def build_static_pages():
       <h1>About allbig.in</h1>
       <p><strong>All-BG</strong> — the whole Bhagavad Gītā, in three lenses, on one page per verse. The name says the intention: nothing gated, nothing abridged, all seven hundred shlokas with their sound, their structure and their meaning together.</p>
 
+      <h2>About the name "allbig"</h2>
+      <p>allbig.in reads first as <strong>All-BG</strong> — all of the Bhagavad Gītā. But the name carries a second, deeper reading, and it is the one the site is really named for.</p>
+      <p><em>Brahman</em>, the Sanskrit word for the Absolute, comes from the root <em>bṛh</em> — to grow, to expand, to become vast. Brahman is, quite literally, <strong>the Big</strong>, the Vast, that which has no boundary beyond which something else begins. The Upaniṣadic declaration <em>sarvaṃ khalvidaṃ brahma</em> — "all this, verily, is Brahman" (Chāndogya Upaniṣad 3.14.1) — is the Vedāntic seed of the name: not that Brahman is somewhere, containing the world, but that everything experienced <em>is</em> that one Vastness, seen through name and form.</p>
+      <p>The Gītā says the same thing twice, in its own voice. In the seventh adhyāya, Śrī Kṛṣṇa describes the rare <em>mahātmā</em> who, after many births, finally understands and surrenders, declaring <em><a href="/verse/7.19/">vāsudevaḥ sarvam iti</a></em> — "Vāsudeva is all this" (7.19). And in the thirteenth, Brahman — the object of true knowledge — is described through its own all-pervading form: <em><a href="/verse/13.13/">sarvataḥ pāṇipādaṃ tat sarvato'kṣiśiromukham</a></em> — "with hands and feet everywhere, eyes and heads and faces everywhere, ears everywhere in the world, it stands pervading all" (13.13).</p>
+      <p><strong>allbig</strong>, then, is a small pun carrying a large claim: all-BG and "all is Big" collapse into the same sentence — <em>sarvam brahma</em>, all is Brahman, all is God. The site's own name is a one-line Advaita; everything on it — the sound, the structure, the reasoning — is offered as commentary on that single line. (More on why the reasoning here works from within Advaita specifically: <a href="/help/">Help &amp; FAQ → Why Advaita?</a>)</p>
+
       <h2>The conviction behind it</h2>
       <p>The Bhagavad Gītā is one of the three foundations on which the philosophy of Sanātana Dharma stands — the other two being the Brahma-sūtras and the Upaniṣads. It is a Smṛti text derived in the spirit of the Vedas, worthy of securing into memory, magical in its sounds — a simple, eloquent text that marries spiritualism with materialism. Samskṛtam being a phonetic language, its correct pronunciation is held to carry a therapeutic strength of its own; the conviction of these works is that properly recited and properly understood, the Gītā can propel people out of their miseries and enhance their spiritual growth.</p>
 
@@ -664,6 +673,19 @@ def build_help():
         <li>The <a href="/chandas/">Special chandas</a> page filters the ~50 non-anuṣṭubh verses by meter.</li>
         <li><strong>Printing</strong> a verse page gives a clean chanting sheet — navigation is stripped and the Vaamshii split is enlarged automatically.</li>
       </ul>
+      <h2>Why Advaita?</h2>
+      <p class="empty-note">The reasoning on this site — in the Q&amp;A commentary especially — works from within one philosophical framework: Advaita Vedānta, the non-dual teaching of Śrī Ādi Śaṅkarācārya. That is a choice, not a neutral default, and it is worth explaining why it was made — and why it need not put off a reader who does not (yet) share it.</p>
+      <h3>To the sceptic</h3>
+      <p>Advaita does not ask for belief before inquiry; it asks the opposite. Its method is <em>vicāra</em> — self-examination — and its evidence is not a scripture to be taken on faith but the one fact no scepticism can dislodge: that <em>something</em> is aware, right now, of these words being read. Doubt everything else — the body, the world, even God as commonly pictured — and that bare awareness is what remains, doing the doubting. Advaita's argument starts there, not from an article of faith the sceptic must first swallow.</p>
+      <h3>To the philosopher</h3>
+      <p>Advaita is one of the most sustained exercises in negative reasoning (<em>neti neti</em> — "not this, not this") in the history of thought: every candidate for "what I truly am" — body, senses, mind, intellect, even the sense of individual agency — is examined and set aside as an object witnessed, not the witness itself. Its classical epistemology — the analysis of waking, dream and deep sleep in the Māṇḍūkya Upaniṣad, worked out further by Gauḍapāda and Śaṅkara — is a genuine argument, open to scrutiny, not a dogma exempted from it. That is why the Q&amp;A commentary treats every verse the same way: state the difficulty plainly, then reason it through.</p>
+      <h3>To the agnostic</h3>
+      <p>Advaita does not require a prior answer to "does God exist?" before it can begin. It asks a smaller, harder-to-dodge question first: what is doing the not-knowing? The agnostic's own "I don't know" presupposes an "I" aware of not knowing — and that awareness, Advaita says, is what the word Brahman ultimately points to, prior to and independent of the doctrinal furniture the agnostic is right to be wary of.</p>
+      <h3>To the materialist</h3>
+      <p>Advaita does not quarrel with the materialist's description of the world — matter, energy, causation, the brain — at the level where that description operates (<em>vyāvahārika</em>, the transactional level, in Advaita's own vocabulary). It asks one further question that description does not itself answer: in what does the world of matter and energy appear? Not as one more object in the room, but as the light in which every object — including the concept "matter" — is known at all. Advaita calls that light consciousness, and identifies it, finally, with Brahman: a move compatible with, not contradictory to, every empirical fact the materialist has established.</p>
+      <h3>To the theist</h3>
+      <p>Advaita does not dissolve the personal God; it grounds Him more deeply. Śrī Kṛṣṇa <em>as</em> Bhagavān — the object of the devotee's love, worship and surrender across the Gītā's <a href="/theme/R/">Īśvara</a> and <a href="/theme/b/">Bhakti</a> verses — is, in Advaita, Brahman <em>with</em> qualities (<em>saguṇa</em>), the same one Reality wearing a face turned lovingly toward the seeker. Nirguṇa Brahman, the Absolute without form discussed in the Gītā's later chapters, is not a rival to that God but His own innermost truth. The Gītā closes the distance in one line: <em>mayi sarvam idaṃ protaṃ sūtre maṇigaṇā iva</em> — "all this is strung on Me, as gems are strung on a thread" (<a href="/verse/7.7/">7.7</a>). The devotee loses nothing; the thread and the gems turn out, at last, to be the same.</p>
+      <p>Each of these is a different door into the same room — which is exactly the logic behind <a href="/theme/n/">Samanvaya</a>, the thirtieth and closing theme of <em>The Thematic Companion</em>: not a forced agreement between schools, but the recognition that every honestly pursued path, followed far enough, arrives at the one Vastness this site's own name is quietly pointing to. See <a href="/about/">About → the name "allbig"</a>.</p>
       <h2>Frequently asked questions</h2>
       <details class="faq"><summary>Is this site really free? What's the catch?</summary>
         <p>Really free. No accounts, no paywall, no ads, no tracking beyond an anonymous visit counter. All three books are downloadable in full from the <a href="/buy/">Books</a> page. It is an offering, not a product.</p></details>
