@@ -26,11 +26,19 @@ CSS_VER = hashlib.md5(open("site/css/style.css", "rb").read()).hexdigest()[:8]
 
 verses   = json.load(open(f"{DATA}/verses.json"))
 themes   = json.load(open(f"{DATA}/themes.json"))
+getreal  = json.load(open(f"{DATA}/getreal.json"))
 qna      = json.load(open(f"{DATA}/qna.json"))
 chapters = json.load(open(f"{DATA}/chapters.json"))
 vmap = {v["id"]: v for v in verses}
 tmap = {t["code"]: t for t in themes}
+gmap = {b["code"]: b for b in getreal}
 qmap = {q["id"]: q for q in qna}
+
+# reverse map: verse id -> list of Get Real bucket codes it appears in
+vgmap = {}
+for _b in getreal:
+    for _vid in _b["verseIds"]:
+        vgmap.setdefault(_vid, []).append(_b["code"])
 cmap = {c["n"]: c for c in chapters}
 
 DEV = "०१२३४५६७८९"
@@ -93,6 +101,7 @@ def page(*, path, title, desc, body, jsonld=None, active=""):
   <nav class="nav">
     {nav("/chapters/","Adhyāyas","chapters")}
     {nav("/themes/","Themes","themes")}
+    {nav("/get-real/","Get Real","getreal")}
     {nav("/qna/","Q&amp;A","qna")}
     {nav("/verses-index/","Index","index")}
     {nav("/pronunciation/","Chanting","pron")}
@@ -113,7 +122,7 @@ def page(*, path, title, desc, body, jsonld=None, active=""):
     <p>Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>The Thematic Companion to the Bhagavad Gītā</em> · <em>Q&amp;A with KnA</em> — by Sudarshan Ravi.</p>
     <p class="footnote">🔇 Audio recitation is planned for phase two. Verse numbering follows the Gita Press (Gorakhpur) edition. Everything on this site is free. On verse pages, use the ← → arrow keys to move between verses.</p>
     <p class="footnote" id="footfall" style="display:none"></p>
-    <p class="footnote footlinks"><a href="/chapters/">Adhyāyas</a> · <a href="/themes/">Themes</a> · <a href="/qna/">Q&amp;A</a> · <a href="/pronunciation/">Chanting</a> · <a href="/buy/">Books</a> · <a href="/chandas/">Special chandas</a> · <a href="/reading-room/">Reading Room</a> · <a href="/help/">Help</a> · <a href="/comments/">Comments</a> · <a href="/about/">About</a></p>
+    <p class="footnote footlinks"><a href="/chapters/">Adhyāyas</a> · <a href="/themes/">Themes</a> · <a href="/get-real/">Get Real</a> · <a href="/qna/">Q&amp;A</a> · <a href="/pronunciation/">Chanting</a> · <a href="/buy/">Books</a> · <a href="/chandas/">Special chandas</a> · <a href="/reading-room/">Reading Room</a> · <a href="/help/">Help</a> · <a href="/comments/">Comments</a> · <a href="/about/">About</a></p>
   </div>
 </footer>
 <script>
@@ -154,6 +163,11 @@ def build_home():
       <div class="lens-dev">सूत्र</div>
       <h3>Themes — 30 threads</h3>
       <p>All 700 verses arranged along the soul's inward pilgrimage: from Arjuna's questions to mokṣa and the great synthesis.</p>
+    </a>
+    <a class="lens" href="/get-real/">
+      <div class="lens-dev">जीवन</div>
+      <h3>Get Real — {len(getreal)} of life's departments</h3>
+      <p>The Gītā on money, work, death, family, sex, fear and the rest — its verses sorted into the plain compartments your actual life is divided into.</p>
     </a>
     <a class="lens" href="/qna/">
       <div class="lens-dev">अर्थ</div>
@@ -246,6 +260,8 @@ def build_verse(v):
     nxt  = verses[idx+1] if idx < len(verses)-1 else None
     theme_chips = "".join(f'<a class="chip" href="/theme/{t}/">{esc(tmap[t]["name"])}</a>'
                           for t in v["themes"] if t in tmap)
+    getreal_chips = "".join(f'<a class="chip" href="/real/{code}/">{esc(gmap[code]["name"])}</a>'
+                            for code in vgmap.get(v["id"], []))
     paadas = "".join(
         '<div class="paada">' + esc(l).replace("(!!)",
         '<span class="flag" title="prosody or grammar transgression in the original text — not a Vaamshii error">(!!)</span>') + "</div>"
@@ -315,6 +331,10 @@ def build_verse(v):
       <div class="panel-head"><h2>Themes</h2><span class="from">from <em>The Thematic Companion to the Bhagavad Gītā</em></span></div>
       <div class="chips">{theme_chips or '<span class="empty-note">untagged</span>'}</div>
     </div>
+    {f'''<div class="panel">
+      <div class="panel-head"><h2>Get Real</h2><span class="from">where this verse touches your life</span></div>
+      <div class="chips">{getreal_chips}</div>
+    </div>''' if getreal_chips else ''}
     <div class="panel">
       <div class="panel-head"><h2>Meaning — Questions &amp; Solutions</h2><span class="from">from <em>Q&amp;A with KnA</em></span></div>
       {qhtml}
@@ -378,6 +398,41 @@ def build_theme(t, i):
     write(f'theme/{t["code"]}/index.html', page(path=f'/theme/{t["code"]}/',
         title=f'{t["name"]} — theme — allbig.in', desc=meta_desc(t["essay"]),
         body=body, active="themes"))
+
+def build_getreal_index():
+    cards = "".join(
+        f'<a class="themecard" href="/real/{b["code"]}/"><div class="tn">{esc(b["name"])}</div>'
+        f'<div class="tc">{esc(b["tag"])}</div></a>' for b in getreal)
+    body = f"""
+    <div class="prose"><h1>Get Real — the Gītā, department by department</h1>
+      <p class="empty-note">The same seven hundred verses, sorted this time not by philosophy but by the plain compartments your life is actually divided into — money, work, death, family, fear, the body. Pick the one that is pressing on you today. Many verses belong to more than one department, because life does not keep its problems apart either.</p></div>
+    <div class="themegrid" style="margin-top:22px">{cards}</div>
+    <div class="panel" style="margin-top:32px">
+      <div class="panel-head"><h2>Why a second arrangement</h2></div>
+      <p>The <a href="/themes/">thirty Themes</a> follow the soul's inward pilgrimage — the long ascent from Arjuna's crisis to the great synthesis. That is the Gītā read as a spiritual journey. But the Gītā is also, relentlessly, a practical book: it was spoken to a working man in the middle of the worst day of his job, and it has something exact to say about money, about your boss, about what to eat, about dying. <em>Get Real</em> is that second reading — the Gītā met exactly where you stand, in the ordinary departments of a life. Nothing here is watered down; each verse links back to its full text, pronunciation and commentary.</p>
+    </div>"""
+    write("get-real/index.html", page(path="/get-real/",
+        title="Get Real — the Bhagavad Gītā on money, work, death & daily life — allbig.in",
+        desc="The Bhagavad Gītā sorted into the plain departments of everyday life — money, career, death, family, fear, the body, pleasure and purpose — verse by verse.",
+        body=body, active="getreal"))
+
+def build_getreal_bucket(b, i):
+    prev = getreal[i-1] if i > 0 else None
+    nxt  = getreal[i+1] if i < len(getreal)-1 else None
+    tiles = "".join(f'<a class="vtile" href="/verse/{vid}/">{vid}</a>' for vid in b["verseIds"])
+    body = f"""
+    <div class="crumbs"><a href="/get-real/">Get Real</a> / {esc(b["name"])}
+      <span class="spacer"></span><span class="vnav">
+      {f'<a href="/real/{prev["code"]}/">← {esc(prev["name"])}</a>' if prev else ''}
+      {f'<a href="/real/{nxt["code"]}/">{esc(nxt["name"])} →</a>' if nxt else ''}</span></div>
+    <div class="prose"><h1>{esc(b["name"])}</h1>
+      <p class="empty-note">{esc(b["tag"])} · {len(b["verseIds"])} verses</p>
+      <div class="panel essay" style="margin-top:18px">{md(b["essay"])}</div></div>
+    <div class="section-label">Verses for this part of life</div>
+    <div class="verselist">{tiles}</div>"""
+    write(f'real/{b["code"]}/index.html', page(path=f'/real/{b["code"]}/',
+        title=f'{b["name"]} — the Gītā on {b["tag"]} — allbig.in', desc=meta_desc(b["essay"]),
+        body=body, active="getreal"))
 
 def build_qna_index():
     by = {}
@@ -535,6 +590,7 @@ def build_search():
                     " ".join(f"{w} — {m}" for w, m in (v.get("gloss") or []))] for v in verses],
         "qna": [[q["verseIds"][0], q["refRaw"], q["question"], q["answer"]] for q in qna],
         "themes": [[t["code"], t["name"], len(t["verseIds"]), t["essay"]] for t in themes],
+        "getreal": [[b["code"], b["name"], len(b["verseIds"]), b["tag"] + " " + b["essay"]] for b in getreal],
     }
     write("search-index.json", json.dumps(idx, ensure_ascii=False))
     body = """
@@ -552,6 +608,7 @@ def build_search():
       var d=await fetch("/search-index.json").then(function(r){return r.json();});
       var out=[];
       d.themes.forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">Theme</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+t[2]+' verses</a></div>');});
+      (d.getreal||[]).forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">Get Real</span><a class="hit" href="/real/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+t[2]+' verses</a></div>');});
       var qh=0;d.qna.forEach(function(x){if(qh<40&&matchAll(x[2]+" "+x[3])){qh++;out.push('<div class="result"><span class="where">Q&amp;A · '+x[1]+'</span><a class="hit" href="/verse/'+x[0]+'/"><strong>'+x[2]+'</strong></a></div>');}});
       var vh=0;d.verses.forEach(function(v){if(vh<40&&matchAll(v[1]+" "+v[2]+" "+v[3])){vh++;
         var snippet=v[2]?(v[2].length>140?v[2].slice(0,140)+"…":v[2]):v[1].slice(0,80);
@@ -674,7 +731,7 @@ def build_help():
       <ul>
         <li><strong>By number</strong> — type a verse number like <em>2.47</em> in any search box and press Enter; you will land straight on it.</li>
         <li><strong>By word</strong> — search any word in IAST, with or without diacritics: <em>krsna</em> finds kṛṣṇa, <em>samatva</em> finds every mention across verses, themes and the commentary.</li>
-        <li><strong>By browsing</strong> — <a href="/chapters/">Adhyāyas</a> lists all 18 chapters; <a href="/themes/">Themes</a> arranges all 700 verses into 30 threads; <a href="/qna/">Q&amp;A</a> indexes every question in the commentary.</li>
+        <li><strong>By browsing</strong> — <a href="/chapters/">Adhyāyas</a> lists all 18 chapters; <a href="/themes/">Themes</a> arranges all 700 verses into 30 threads; <a href="/get-real/">Get Real</a> sorts them into the plain departments of everyday life; <a href="/qna/">Q&amp;A</a> indexes every question in the commentary.</li>
       </ul>
       <h2>Reading a verse page</h2>
       <ul>
@@ -683,6 +740,7 @@ def build_help():
         <li><strong>Pronunciation — Vaamshii</strong> — the chant-ready split. Read each group as one breath-unit. Symbols: <strong>#</strong> upadhmānīya, <strong>%</strong> jihvāmūlīya, <strong>ऽ</strong> avagraha, <strong>(!!)</strong> a transgression in the original text itself. Full method on the <a href="/pronunciation/">Chanting</a> page.</li>
         <li><strong>Word by word</strong> — every word glossed (padārtha).</li>
         <li><strong>Themes</strong> — tap any chip to see all verses in that thread.</li>
+        <li><strong>Get Real</strong> — chips linking the verse to the parts of everyday life it speaks to.</li>
         <li><strong>Meaning</strong> — a question, and its answer: the author's reasoned solution where one exists, otherwise the verse's own translation standing as the reply.</li>
       </ul>
       <h2>Shortcuts and tools</h2>
@@ -888,9 +946,10 @@ def build_reading_room():
         body=body, active="reading"))
 
 def build_extras():
-    urls = ["/", "/chapters/", "/themes/", "/qna/", "/pronunciation/", "/about/", "/buy/", "/reading-room/", "/chandas/", "/help/", "/comments/", "/verses-index/"]
+    urls = ["/", "/chapters/", "/themes/", "/get-real/", "/qna/", "/pronunciation/", "/about/", "/buy/", "/reading-room/", "/chandas/", "/help/", "/comments/", "/verses-index/"]
     urls += [f"/chapter/{c['n']}/" for c in chapters]
     urls += [f"/theme/{t['code']}/" for t in themes]
+    urls += [f"/real/{b['code']}/" for b in getreal]
     urls += [f"/verse/{v['id']}/" for v in verses]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls)
@@ -931,10 +990,11 @@ def main():
       {"source":"/downloads/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=2592000"}]},
       {"source":"/search-index.json","headers":[{"key":"Cache-Control","value":"public, max-age=86400"}]}
     ]}, open(f"{DIST}/vercel.json","w"), indent=1)
-    build_home(); build_chapters_index(); build_themes_index()
+    build_home(); build_chapters_index(); build_themes_index(); build_getreal_index()
     build_qna_index(); build_static_pages(); build_buy(); build_reading_room(); build_verse_index(); build_chandas(); build_help(); build_comments(); build_search(); build_extras()
     for c in chapters: build_chapter(c)
     for i, t in enumerate(themes): build_theme(t, i)
+    for i, b in enumerate(getreal): build_getreal_bucket(b, i)
     for v in verses: build_verse(v)
     n = sum(len(fs) for _, _, fs in os.walk(DIST))
     print(f"built {n} files -> {DIST}/  (site url: {SITE})")
