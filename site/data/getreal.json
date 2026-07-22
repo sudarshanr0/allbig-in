@@ -308,15 +308,20 @@
  },
  {
   "code": "duty",
-  "name": "Duties",
-  "tag": "what is actually yours to do",
-  "essay": "'Duty' is a heavy, slightly grey word — it sounds like obligation, like something pressed on you from outside against your will. The Gītā means very nearly the opposite, and getting that reversal is the whole key. Your duty, in its view, is not a burden imposed by others; it is the work that flows out of *your own nature*, the thing you are actually shaped and placed to do.\n\nIt roots this in a frank picture of how differently people are made. It describes the natural work of the reflective type (learning, restraint, honesty, insight), of the protector type (courage, resolve, leadership, not fleeing the hard thing), of the producer and trader (cultivation, husbandry, exchange), and of the servant and supporter (18.42–18.44). You can quarrel with the ancient social frame, but the underlying observation is undeniable and modern: people are genuinely different in temperament and gift, and the work that fits one would crush another. Your duty is the work that fits *you*.\n\nFrom this comes its famous and dangerous line, stated twice because it matters: 'your own duty, even imperfectly done, is better than another's duty done well' — and, more bluntly, 'better to die in your own duty; another's is full of danger' (3.35, 18.47). This is easy to hear as narrow, but read against modern life it is quietly liberating. In an age that invites you to measure yourself, every scrolling hour, against everyone else's highlight reel, the Gītā gives you permission to stop auditioning for a life that was never yours. Stumbling through your own path beats excelling at a borrowed one.\n\nAnd it will not let you dress up avoidance as wisdom, which is the trap for thoughtful people. Dropping the duty in front of you because it's frightening or unpleasant is not noble renunciation — 'giving up a duty out of delusion' is the lowest kind (18.7), and 'abandoning work merely because it's hard, out of fear of discomfort' brings none of the fruit of real renunciation (18.8). Arjuna is told, flatly, that his elegant reasons for walking away are just fear in a nobler costume, and that to abandon the work in front of him would cost him both his integrity and his good name (2.31, 2.33).\n\nSo the teaching here is not 'obey, submit, resign yourself'. It is sharper and more personal than that: find the specific work that is genuinely yours — the way the wise king Janaka 'reached freedom through action itself', working with an eye to holding the world together (3.20) — and then actually do it. Fully, without endlessly glancing at the life next door, and without letting fear talk you into calling escape 'enlightenment'. And when you genuinely can't tell what's yours to do, the Gītā doesn't leave you to your moods: 'let the scriptures be your measure in deciding what should and should not be done' (16.24) — lean on the tested inheritance, not on whatever you happen to feel like today. What's yours to do is usually standing right in front of you, and it is usually the thing you're tempted to avoid.",
+  "name": "Duty & Morality",
+  "tag": "your own work, and the morals that bind everyone",
+  "essay": "'Duty' is a grey, heavy word — it sounds like an obligation pressed on you from outside, against your will. The Gītā means very nearly the opposite, and getting that reversal is the whole key. There are, in truth, two kinds of duty here, and you need both.\n\nThe first is your *own* duty — svadharma — the work that flows out of your particular nature, the thing you are actually shaped and placed to do (18.41–18.44). From this comes its famous, dangerous line: 'your own duty, even imperfectly done, is better than another's done well' (3.35, 18.47). In an age that invites you to measure yourself, every scrolling hour, against everyone else's highlight reel, that is quietly liberating — permission to stop auditioning for a life that was never yours. And it will not let you dress up avoidance as wisdom: dropping the work in front of you because it's frightening or unpleasant is not noble renunciation but fear in a nobler costume (18.7–18.8), and Arjuna is told plainly that his elegant reasons for walking away would cost him both his integrity and his good name (2.31, 2.33).\n\nBut here is the part that matters for the word 'morality'. Beneath your specific, changing role-duty runs a second layer that never changes and binds everyone alike — what the tradition calls sādhāraṇa dharma, the universal moral floor. When the Gītā lists the marks of a good person, read it again: it is really naming *duties owed by all*. 'Non-injury, truthfulness, freedom from anger, compassion for all creatures, non-covetousness, gentleness, modesty' (16.2). 'Humility, sincerity, non-injury, forbearance, cleanliness, steadiness' (13.7). 'Fearlessness, purity of heart, charity, straightforwardness' (16.1). These are not personality traits you either happen to have or not. They are obligations.\n\nThis second layer is what keeps the first one honest. Your role never licenses cruelty, dishonesty, or greed. A businessman's svadharma does not permit fraud; a soldier's does not permit needless harm; a leader's does not permit the lie. Even truthful speech is put under a moral rule — say what is 'true, and kind, and beneficial, and causes no pain' (17.15) — which quietly forbids the cruelty that hides behind 'I was only being honest.'\n\nSo when the two seem to collide — when the job seems to demand what conscience forbids — the Gītā's structure gives you the answer: the universal moral duty is the deeper one, and where you are genuinely unsure, you lean not on your moods but on the tested inheritance of what has been found right and wrong (16.24), not on whatever you happen to feel like today.\n\nThe whole teaching, then, is not 'obey and submit'. It is sharper and more demanding than that: find the specific work that is truly yours — and do it without ever stepping off the moral floor that holds up everyone's work at once. What's yours to do is usually right in front of you, and doing it *well* means doing it *cleanly*.",
   "verseIds": [
    "2.31",
    "2.33",
    "3.20",
    "3.35",
+   "13.7",
+   "16.1",
+   "16.2",
+   "16.3",
    "16.24",
+   "17.15",
    "18.7",
    "18.8",
    "18.41",
@@ -325,6 +330,49 @@
    "18.44",
    "18.47",
    "18.60"
+  ]
+ },
+ {
+  "code": "govern",
+  "name": "Leadership, Power & Integrity",
+  "tag": "governing well, and the rot of corruption",
+  "essay": "Whether you run a country, a company, a team, or a household, you hold some measure of power over other people — and the Gītā has a clear, demanding theory of it. Strikingly, it does not begin with authority. It begins with example.\n\n'Whatever a great person does, the rest will do; whatever standard they set, the world follows' (3.21). A leader is always teaching, and teaching far more by what they do than by what they announce. This is why the Gītā points to Janaka — a king who ran a kingdom and still reached the highest — as its model: he 'acted through action itself' (3.20), and the enlightened keep working, unattached, precisely so that ordinary people are not led astray (3.25). It even says the Divine keeps working for no personal need at all, simply because 'these worlds would fall to ruin' if the one at the top stopped (3.24). Position is responsibility before it is privilege.\n\nAnd the Gītā does not flinch from power itself, the way softer teachings do. 'Of those who discipline, I am the rod; of those who seek to prevail, I am the just policy' (10.38) — it blesses daṇḍa-nīti, the firm and fair exercise of authority. The natural duty of the one who protects is 'heroism, resolve, capability, not fleeing the field, generosity, and leadership' (18.43). Power is not dirty; *abdicating* it, leaving the field to the predatory, can be the real failure.\n\nIts picture of good governance is, in fact, cosmic. 'Whenever righteousness declines and unrighteousness rises, I manifest Myself — to protect the good, to restrain the wrongdoers, and to re-establish what is right' (4.7–4.8). Strip away the theology and that is a job description for any decent authority: shield the vulnerable, check the predatory, restore fairness when it has collapsed.\n\nThe Gītā is equally precise about how power rots. It describes exactly those who 'strive to amass wealth by foul means' (16.12); who are 'intoxicated by wealth, and perform their duties for show, ignoring the rules' (16.17); who, 'acting under the impulse of appetite and ignoring the law, attain neither perfection nor happiness' (16.23). That is corruption drawn to the letter — the abuse of a position for private appetite, dressed up in the forms of legitimacy.\n\nAgainst the rot it sets integrity, and treats reputation as a real and losable asset: 'to one who is honoured, dishonour is worse than death' (2.34). Truthful, kind, non-injurious speech (17.15) and a settled sense of what is and isn't permitted (16.24) are the guardrails. So the whole counsel to anyone holding power comes to this: lead by example, wield your authority for the whole rather than for yourself, protect those below you as the cosmic order protects the good — and guard your integrity, because it is the one form of capital a leader cannot buy back once it is spent.",
+  "verseIds": [
+   "2.34",
+   "3.20",
+   "3.21",
+   "3.24",
+   "3.25",
+   "4.7",
+   "4.8",
+   "10.38",
+   "16.12",
+   "16.17",
+   "16.23",
+   "16.24",
+   "17.15",
+   "18.43"
+  ]
+ },
+ {
+  "code": "nature",
+  "name": "Nature & the Living World",
+  "tag": "the earth, its creatures, and our debt to both",
+  "essay": "Let's be honest first: the Gītā is not an environmental manifesto. It never mentions carbon, or extinction, or a warming sea. If you go looking for policy here, you'll come away empty. But it hands you something an ecological conscience needs even more than policy — a *posture* toward the living world. And that posture is the exact opposite of treating nature as an inert warehouse to be stripped.\n\nAt its heart is a vision of reciprocity — a wheel of mutual sustenance. 'From food, creatures come to be; food comes from rain; rain from sacrifice; and sacrifice from action' (3.14). The whole world runs on giving and being given to, each part nourishing the others (3.11). And the Gītā draws a sharp, unforgettable line through it: 'he who enjoys what is given without giving anything back is nothing but a thief' (3.12), and 'the one who does not keep this wheel turning lives in vain' (3.16). Read with modern eyes, that is a precise indictment of any economy that takes endlessly from the earth and returns nothing to it.\n\nIt also refuses to see the earth as inert. 'I am the taste in water, the radiance of the sun and moon... the fragrance of the earth, the brilliance in fire, the life in all beings' (7.8–7.9); 'entering the earth, I sustain all beings by My power, and become the very sap that nourishes every plant' (15.13). Nature here is not raw material waiting to be used — it is shot through with the divine. You cannot casually trash what you have learned to see as the body of what you revere.\n\nFrom this flows a circle of moral concern that reaches past humanity. The wise 'look with an equal eye on a scholar, a cow, an elephant, a dog' (5.18); one established in yoga 'sees the Self in all beings and all beings in the Self' (6.29); and seeing the one Reality present alike in everything, such a person 'does not injure' (13.27–13.28). Non-injury, in the Gītā, is not a rule about humans only. It is drawn around every living thing.\n\nAnd the Gītā names the opposite view for what it is. The demoniac, it says, hold that 'the world is without truth, without foundation, without a God — born of mere craving, and nothing more' (16.8). To reduce the living world to a meaningless, ownerless resource is, in its eyes, a spiritual disorder — and one that, left to grow strong, 'brings ruin to the world' (16.9). That is a startlingly current warning.\n\nSo the Gītā will not hand you a climate plan. It gives you the thing no plan can supply and every plan quietly needs: a *reason to care* — the living world as sacred, as given, and as something you are genuinely in debt to rather than entitled to strip. Treat the earth the way this text asks you to treat everything it calls holy: with reverence, with restraint, and with the honest intention of giving back at least as much as you take.",
+  "verseIds": [
+   "3.11",
+   "3.12",
+   "3.14",
+   "3.16",
+   "5.18",
+   "6.29",
+   "7.8",
+   "7.9",
+   "13.27",
+   "13.28",
+   "15.13",
+   "16.8",
+   "16.9"
   ]
  },
  {
