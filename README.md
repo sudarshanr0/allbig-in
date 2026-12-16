@@ -219,6 +219,17 @@ see its docstring). Two places where Word itself mis-drew ಞ್+ಜ್ಞ are r
 (pp. 40, 45). Display-only clean-ups: Latin "O" typed for ಂ, ":" typed for ಃ, and the
 duplicated section number "೩೩" for ಧ (shown as ೩೫).
 
+**Proofreading corrections:** `tools/maatrika/corrections.json` holds 165 author-approved fixes
+of printing errors in the book (written in Devanagari, keyed `section.stanza.line`), applied by
+`extract_maatrika.py` to the website text in both scripts. The full review — including 53
+doubtful readings deliberately left as printed — is `tools/maatrika/review/typo-review.html`.
+
+**Devanagari edition PDF:** `python3 tools/maatrika/make_sanskrit_pdf.py "/path/to/book.pdf"`
+typesets `site/downloads/panchaashat-peetha-rahasyam-devanagari.pdf` with headless Google Chrome
+(Noto Serif Devanagari) and writes `site/data/maatrika_devanagari_pages.json` (section → PDF page,
+used for the per-letter links). Front-matter wording is in `tools/maatrika/devanagari_front.json`.
+Run it after `extract_maatrika.py`, then `build.py`.
+
 ---
 
 ## Phase 2 ideas (deliberately not built yet)

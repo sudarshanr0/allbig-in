@@ -64,6 +64,7 @@ def iast(s):
         elif ch == 'ಃ': out.append('ḥ')
         elif ch == 'ಽ': out.append("'")
         elif ch == '‐': out.append('-')
+        elif ch in '಼ಁ': out.append('' if ch == '಼' else 'm̐')
         elif ch in KN_DIGITS: out.append(str(KN_DIGITS.index(ch)))
         else: out.append(ch)
         i += 1
@@ -75,6 +76,36 @@ def clean(t):
     t = re.sub(r'(?<=[ಕ-ಹಾ-ೌ]):(?=[ಀ-೿\s]|$)', 'ಃ', t)  # colon typed for visarga
     t = t.replace('।।', '॥')
     return ' '.join(t.split())
+
+def to_knda(s):
+    """Devanagari -> Kannada (inverse of the site's letter-for-letter mapping)."""
+    return ''.join(chr(ord(c) + 0x380) if 0x0900 <= ord(c) <= 0x097F and c not in '।॥' else c for c in s)
+
+def apply_corrections(devatas, preface):
+    """Apply author-approved corrections (tools/maatrika/corrections.json, written in Devanagari).
+    Each entry: {"id": "17.1.2", "wrong": "...", "proposed": "..."}; id = section.stanza.line or section.iN."""
+    path = os.path.join(HERE, 'corrections.json')
+    if not os.path.exists(path): return
+    by_n = {d['n']: d for d in devatas}
+    n_done = 0
+    for c in json.load(open(path, encoding='utf-8')):
+        if c.get('apply') is False: continue
+        parts = c['id'].split('.')
+        if parts[0] == 'P':
+            arr, k = preface, int(parts[1]) - 1
+            wrong, new = to_knda(c['wrong']), to_knda(c['proposed'])
+            assert wrong in arr[k], f"correction {c['id']}: '{c['wrong']}' not found in line"
+            arr[k] = arr[k].replace(wrong, new, 1); n_done += 1
+            continue
+        d = by_n[int(parts[0])]
+        if parts[1].startswith('i'):
+            arr, k = d['intro'], int(parts[1][1:]) - 1
+        else:
+            arr, k = d['stanzas'][int(parts[1]) - 1], int(parts[2]) - 1
+        wrong, new = to_knda(c['wrong']), to_knda(c['proposed'])
+        assert wrong in arr[k], f"correction {c['id']}: '{c['wrong']}' not found in line"
+        arr[k] = arr[k].replace(wrong, new, 1); n_done += 1
+    print('applied', n_done, 'corrections')
 
 def run(cmd, **kw):
     return subprocess.run(cmd, check=True, **kw)
@@ -192,6 +223,13 @@ def build(lines, images, pdf, work):
             img=f'{n:02d}.jpg', img_w=w, img_h=h,
             page=head['p'],
         ))
+    apply_corrections(devatas, front['preface'])
+    for d in devatas:   # names follow the (possibly corrected) intro
+        names = re.sub(r'ಮಾತೃಕಾಪೀಠ\s*ರೂಪಿಣೀ', ' ', ' '.join(d['intro']))
+        toks = [t for t in names.split() if not re.fullmatch(r'%s[ಂಃ]?\.?' % re.escape(d['akshara']), t)
+                and not (len(t) <= 3 and t.endswith('ಂ'))]
+        names = ' '.join(' '.join(toks).replace(' ‐ ', ' – ').replace('‐', ' – ').replace('–', ' – ').split())
+        d['names'], d['names_iast'] = names, iast(names)
     # cover art: the (portrait) goddess image on page 1, kept in colour
     if 1 in images:
         b = max(images[1], key=lambda b: (b[3] - b[1]) / max(1, b[2] - b[0]))

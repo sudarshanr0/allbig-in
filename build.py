@@ -41,6 +41,9 @@ for _b in getreal:
         vgmap.setdefault(_vid, []).append(_b["code"])
 cmap = {c["n"]: c for c in chapters}
 maatrika = json.load(open(f"{DATA}/maatrika.json", encoding="utf-8")) if os.path.exists(f"{DATA}/maatrika.json") else None
+if maatrika and os.path.exists(f"{DATA}/maatrika_devanagari_pages.json"):
+    _dp = json.load(open(f"{DATA}/maatrika_devanagari_pages.json"))
+    for _d in maatrika["devatas"]: _d["pdf_dev_page"] = _dp.get(str(_d["n"]))
 
 DEV = "०१२३४५६७८९"
 todev = lambda n: "".join(DEV[int(d)] for d in str(n))
@@ -568,7 +571,7 @@ def build_buy():
         <ul>
           <li><a href="https://amzn.in/d/05Iu4rnN" target="_blank" rel="noopener"><strong>Nava Vaibhavam</strong></a> — a treasury of rare and unsung Samskṛta words, with modern references and mnemonic cues.</li>
           <li><a href="https://amzn.in/d/02sQc7gZ" target="_blank" rel="noopener"><strong>Lalleshwari</strong></a> — arcane verses of Kashmir's mystic poetess, with transliteration and meditative commentary.</li>
-          <li><a href="/maatrika-peetha/"><strong>Panchaashat Peetha Rahasyam</strong></a> — the fifty-one Mātṛkā goddesses guarding the Samskṛta alphabet, in Kannada script for clear pronunciation. <a href="/maatrika-peetha/">Read it here, letter by letter</a>, or <a href="/downloads/panchaashat-peetha-rahasyam.pdf" download>download the PDF</a>.</li>
+          <li><a href="/maatrika-peetha/"><strong>Panchaashat Peetha Rahasyam</strong></a> — the fifty-one Mātṛkā goddesses guarding the Samskṛta alphabet, in Kannada script for clear pronunciation. <a href="/maatrika-peetha/">Read it here, letter by letter</a>, or <a href="/downloads/panchaashat-peetha-rahasyam.pdf" download>download the PDF</a> (Kannada script) or the <a href="/downloads/panchaashat-peetha-rahasyam-devanagari.pdf" download>Saṃskṛta edition in Devanagari</a>.</li>
         </ul>
         <p class="empty-note">More at <a href="https://sudarshanr0.github.io/books.html" target="_blank" rel="noopener">sudarshanr0.github.io</a>.</p>
       </div>
@@ -952,6 +955,7 @@ def build_reading_room():
 
 # ---------------------------------------------------------------- Mātṛkā Pīṭha (Pañcāśat Pīṭha Rahasyam)
 MP_PDF = "/downloads/panchaashat-peetha-rahasyam.pdf"
+MP_PDF_DEV = "/downloads/panchaashat-peetha-rahasyam-devanagari.pdf"
 # Kannada font + set the reader's chosen script before first paint (no flash)
 MP_HEAD = ('<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;600&display=swap" '
            'rel="stylesheet">\n<script>try{if(localStorage.getItem("mpScript")==="dev")'
@@ -993,9 +997,12 @@ def _mp_toggle():
             '<button type="button" data-s="kn" aria-pressed="true" lang="kn">ಕನ್ನಡ</button>'
             '<button type="button" data-s="dev" aria-pressed="false" lang="hi">देवनागरी</button></div>')
 
-def _mp_pdf_size():
-    f = "site" + MP_PDF
+def _mp_pdf_size(path=None):
+    f = "site" + (path or MP_PDF)
     return f"{os.path.getsize(f) / 1048576:.1f} MB" if os.path.exists(f) else "PDF"
+
+def _mp_has_dev():
+    return os.path.exists("site" + MP_PDF_DEV)
 
 def _mp_cap(s):
     return " ".join(w[:1].upper() + w[1:] for w in (s or "").split(" "))
@@ -1033,8 +1040,9 @@ def build_maatrika_index():
         <h1>Pañcāśat Pīṭha Rahasyam</h1>
         <p class="mp-lead"><em>The Secret of the Fifty Seats.</em> The prayers that invoke the <strong>Mātṛkā goddesses</strong> — the akṣara-devatās who preside over each letter of the Saṃskṛta alphabet — transliterated into Kannada script for clearer pronunciation, and readable here in Devanagari too.</p>
         <div class="mp-actions">{_mp_toggle()}</div>
-        <p class="mp-actions"><a class="mp-btn" href="#letters">Read letter by letter ↓</a>
-          <a class="mp-btn ghost" href="{MP_PDF}" download>Download the book (PDF, {_mp_pdf_size()})</a></p>
+        <p class="mp-actions"><a class="mp-btn" href="#letters">Read letter by letter ↓</a></p>
+        <p class="mp-actions mp-dl"><a class="mp-btn ghost" href="{MP_PDF}" download>⬇ <span lang="kn">ಕನ್ನಡ</span> PDF — the original book ({_mp_pdf_size()})</a>
+          {f'<a class="mp-btn ghost" href="{MP_PDF_DEV}" download>⬇ <span lang="hi">देवनागरी</span> PDF — Saṃskṛta edition ({_mp_pdf_size(MP_PDF_DEV)})</a>' if _mp_has_dev() else ''}</p>
       </div>
     </div>
 
@@ -1058,7 +1066,7 @@ def build_maatrika_index():
         <li><strong>Choose your script</strong> with the <span lang="kn" class="kn-inline">ಕನ್ನಡ</span> / <span lang="hi" class="kn-inline">देवनागरी</span> buttons; your choice is remembered on every page. The Kannada is the book's own text; the Devanagari is converted from it letter for letter — the two scripts correspond exactly for Saṃskṛta, so the readings are the same.</li>
         <li><strong>Begin with the sound.</strong> Say the letter and its bīja aloud, then the goddess's names, slowly and syllable by syllable, before moving on to the verses.</li>
         <li><strong>Move through the alphabet</strong> with the ← → buttons (or arrow keys), or jump to any letter from the strip at the foot of each page.</li>
-        <li><strong>For print or study offline</strong>, download the whole book as a PDF; each page here links to the matching page of the book.</li>
+        <li><strong>For print or study offline</strong>, download the whole book as a PDF — the original in Kannada script, or the Saṃskṛta edition typeset in Devanagari; each page here links to the matching page of the Kannada book.</li>
       </ul>
     </div>
 
@@ -1091,7 +1099,7 @@ def build_maatrika_index():
       <details class="mp-preface"><summary>Read the foreword in full (<span lang="sa-Knda" class="kn-t">ಲೇಖಕ ಪ್ರಸ್ತಾವ</span><span lang="sa-Deva" class="dv-t">लेखक प्रस्ताव</span>)</summary>
         {preface}</details>
     </div>
-    <p class="empty-note">The text on these pages was rebuilt directly from the book's font data rather than copied from the PDF, whose own text layer garbles several Kannada vowel signs. If you find a reading that differs from the printed page, please <a href="/comments/">tell us</a>.</p>
+    <p class="empty-note">The text on these pages was rebuilt directly from the book's font data rather than copied from the PDF, whose own text layer garbles several Kannada vowel signs. Every line was then proofread against the printed pages and the Devanagari captions under the drawings, and 165 printing errors in the book (for example श्व printed for श्च, बाम for वाम) are corrected here and in the Devanagari edition; the Kannada PDF remains the book exactly as printed. If you find a reading that still looks wrong, please <a href="/comments/">tell us</a>.</p>
     {MP_TOGGLE_JS}"""
     write("maatrika-peetha/index.html", page(path="/maatrika-peetha/",
         title="Pañcāśat Pīṭha Rahasyam — the 51 Mātṛkā (alphabet) goddesses, in Kannada & Devanagari — allbig.in",
@@ -1135,7 +1143,7 @@ def build_maatrika_devata(d, i):
     <p class="mp-actions" style="justify-content:center">
       {f'<a class="mp-btn ghost" href="/maatrika-peetha/{prev["slug"]}/">← {_dual(prev["akshara"])} · {esc(_mp_cap(prev["iast"]))}kāra</a>' if prev else ''}
       {f'<a class="mp-btn" href="/maatrika-peetha/{nxt["slug"]}/">{_dual(nxt["akshara"])} · {esc(_mp_cap(nxt["iast"]))}kāra →</a>' if nxt else '<a class="mp-btn" href="/maatrika-peetha/">Back to all 51 letters</a>'}</p>
-    <p class="empty-note" style="text-align:center">See this page in the book: <a href="{MP_PDF}#page={d["page"]}">PDF, page {d["page"]}</a> · <span class="dv-t">Devanagari converted letter for letter from the book's Kannada text.</span></p>
+    <p class="empty-note" style="text-align:center">See this page in the book: <a href="{MP_PDF}#page={d["page"]}">Kannada PDF, page {d["page"]}</a>{f' · <a href="{MP_PDF_DEV}#page={d["pdf_dev_page"]}">Devanagari PDF, page {d["pdf_dev_page"]}</a>' if d.get("pdf_dev_page") else ''} · <span class="dv-t">Devanagari converted letter for letter from the book's Kannada text.</span></p>
     <div class="section-label">All fifty-one letters</div>
     <nav class="mp-letterbar" aria-label="Letters">{_mp_letterbar(d["slug"])}</nav>
     {MP_TOGGLE_JS}

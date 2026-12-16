@@ -1,0 +1,1157 @@
+[
+ {
+  "no": "A1",
+  "id": "P.16",
+  "wrong": "चक्रच्छिनाङ्ग",
+  "proposed": "चक्रच्छिन्नाङ्ग",
+  "reason": "\"cut by Viṣṇu's discus\" needs past participle छिन्न; छिन is not a word."
+ },
+ {
+  "no": "A2",
+  "id": "1.1.2",
+  "wrong": "धबलांशुका",
+  "proposed": "धवलांशुका",
+  "reason": "b/v slip; the Devanagari caption under the p.8 drawing prints धवलांशुका"
+ },
+ {
+  "no": "A3",
+  "id": "1.1.4",
+  "wrong": "खरादिकः",
+  "proposed": "स्वरादिकः",
+  "reason": "अ is the first of the vowels; the parallel line 1.3.1 has स्वरादिकः. 'kharādika' makes no sense here"
+ },
+ {
+  "no": "A4",
+  "id": "1.3.3",
+  "wrong": "तदुच्पते",
+  "proposed": "तदुच्यते",
+  "reason": "p/y slip; the same formula (तदुच्यते) appears in 3.5.2 and 4.4.3"
+ },
+ {
+  "no": "A5",
+  "id": "1.4.3",
+  "wrong": "ह्यणिमा दीनां",
+  "proposed": "ह्यणिमादीनां",
+  "reason": "One compound (aṇimādīnāṃ, 'of aṇimā etc.') split by a stray space"
+ },
+ {
+  "no": "A6",
+  "id": "2.5.8",
+  "wrong": "सासिश्व",
+  "proposed": "सासिश्च",
+  "reason": "श्व printed for श्च. 'sā 'siś ca varuṇābhavat': the two streams became the Asi and the Varuṇā"
+ },
+ {
+  "no": "A7",
+  "id": "2.6.2",
+  "wrong": "पुरश्वरणमात्रतः",
+  "proposed": "पुरश्चरणमात्रतः",
+  "reason": "श्व printed for श्च; 13.5.4 has पुरश्चरणमात्रेण"
+ },
+ {
+  "no": "A8",
+  "id": "2.7.4",
+  "wrong": "तच्चो पपीठं",
+  "proposed": "तच्चोपपीठं",
+  "reason": "Word split by a stray space (tac ca upapīṭhaṃ → taccopapīṭhaṃ)"
+ },
+ {
+  "no": "A9",
+  "id": "3.1.3",
+  "wrong": "इ‐कारी",
+  "proposed": "इ‐कारो",
+  "reason": "Every other section opens this way with X-कारो/कारः (अ‐कारः, ए‐कारो, ऐ‐कारो); 'ikārī' does not fit 'mādhavaḥ sūkṣmo'"
+ },
+ {
+  "no": "A10",
+  "id": "3.6.3",
+  "wrong": "पीठान्यष्ठौ",
+  "proposed": "पीठान्यष्टौ",
+  "reason": "ष्ठ printed for ष्ट; the numeral is aṣṭau, 'eight'"
+ },
+ {
+  "no": "A11",
+  "id": "4.1.2",
+  "wrong": "धर्तंकुशाभयौ",
+  "proposed": "धत्तेंकुशाभयौ",
+  "reason": "The Devanagari caption under the drawing (p.14) prints धत्तेंकुशाभयौ (dhatte 'ṅkuśābhayau)"
+ },
+ {
+  "no": "A12",
+  "id": "4.3.5",
+  "wrong": "कीर्त्तिम्र्म्मोहिनी",
+  "proposed": "कीर्त्तिर्म्मोहिनी",
+  "reason": "The conjunct is garbled in the book itself. The intended reading is kīrttir mohinī, with the usual doubling after r"
+ },
+ {
+  "no": "A13",
+  "id": "6.1.2",
+  "wrong": "बराऽभयान्",
+  "proposed": "वराऽभयान्",
+  "reason": "b/v slip; the drawing's caption on p.17 prints वराऽभयान्"
+ },
+ {
+  "no": "A14",
+  "id": "6.1.9",
+  "wrong": "अर्धीशो",
+  "proposed": "अर्घीशो",
+  "reason": "The Rudra of ऊ is Arghīśa; this section spells it अर्घीशो in 6.1.3 and 6.1.6"
+ },
+ {
+  "no": "A15",
+  "id": "6.2.2",
+  "wrong": "उकारस्य",
+  "proposed": "ऊकारस्य",
+  "reason": "This is the ऊ section; the short उ repeats the opening of 5.2.9"
+ },
+ {
+  "no": "A16",
+  "id": "7.1.2",
+  "wrong": "बामेंकुशाभयौ",
+  "proposed": "वामेंकुशाभयौ",
+  "reason": "b/v slip; the caption under the drawing has the same slip (बामें)"
+ },
+ {
+  "no": "A17",
+  "id": "7.1.3",
+  "wrong": "भावभूति",
+  "proposed": "भारभूति",
+  "reason": "The Rudra of ऋ is Bhārabhūti; the book has भारभूतिस्त्रिविक्रमः in 7.3.1"
+ },
+ {
+  "no": "A18",
+  "id": "7.2.2",
+  "wrong": "भावभूतिः",
+  "proposed": "भारभूतिः",
+  "reason": "Same as 7.1.3: Bhārabhūti (see 7.3.1)"
+ },
+ {
+  "no": "A19",
+  "id": "7.2.5",
+  "wrong": "पूर्णगिरि श्च",
+  "proposed": "पूर्णगिरिश्च",
+  "reason": "Word split by a stray space"
+ },
+ {
+  "no": "A20",
+  "id": "7.4.2",
+  "wrong": "ऋकारोऽभू‐ त्पूर्णगिरौ",
+  "proposed": "ऋकारोऽभूत्पूर्णगिरौ",
+  "reason": "A mid-line hyphen and space split the verb अभूत्"
+ },
+ {
+  "no": "A21",
+  "id": "8.1.2",
+  "wrong": "बामे",
+  "proposed": "वामे",
+  "reason": "b/v slip (the caption under the drawing on p.21 has वामे)"
+ },
+ {
+  "no": "A22",
+  "id": "8.2.1",
+  "wrong": "ऋः",
+  "proposed": "ॠः",
+  "reason": "This is the ॠ section; the short ऋ is printed in error"
+ },
+ {
+  "no": "A23",
+  "id": "8.2.1",
+  "wrong": "श्रीश्र",
+  "proposed": "श्रीश्च",
+  "reason": "श्र printed for श्च ('śrīś ca')"
+ },
+ {
+  "no": "A24",
+  "id": "8.3.4",
+  "wrong": "ऋ‐कारस्त्रिपुरान्तकः",
+  "proposed": "ॠ‐कारस्त्रिपुरान्तकः",
+  "reason": "This is the ॠ section; the long vowel is needed"
+ },
+ {
+  "no": "A25",
+  "id": "8.5.2",
+  "wrong": "दिव्यखीणां",
+  "proposed": "दिव्यस्त्रीणां",
+  "reason": "'khīṇāṃ' is not a word; divyastrīṇāṃ ('of the divine women') fits the sense and the 8-syllable metre"
+ },
+ {
+  "no": "A26",
+  "id": "9.1.3",
+  "wrong": "नाम करै स्तथा",
+  "proposed": "वाम करैस्तथा",
+  "reason": "The caption on p.22 prints 'वाम करै स्तथा' ('with the left hands'), which is the sense needed here. There is also a stray space in करैस्तथा, which the caption shares"
+ },
+ {
+  "no": "A27",
+  "id": "9.1.3",
+  "wrong": "बरान्",
+  "proposed": "वरान्",
+  "reason": "b/v slip; the caption on p.22 has वरान्"
+ },
+ {
+  "no": "A28",
+  "id": "9.2.5",
+  "wrong": "कान्तिरावातकेश्वरः",
+  "proposed": "कान्तिराम्रातकेश्वरः",
+  "reason": "The pīṭha of लृ is Āmrātakeśvara (चाम्रातकेश्वरः in 9.3.2)"
+ },
+ {
+  "no": "A29",
+  "id": "9.2.6",
+  "wrong": "काशश्व",
+  "proposed": "काशश्च",
+  "reason": "श्व printed for श्च"
+ },
+ {
+  "no": "A30",
+  "id": "9.3.2",
+  "wrong": "ॡकारस्य",
+  "proposed": "लृकारस्य",
+  "reason": "This is the लृ section; the long ॡ belongs to section 10"
+ },
+ {
+  "no": "A31",
+  "id": "10.1.3",
+  "wrong": "बरान्",
+  "proposed": "वरान्",
+  "reason": "b/v slip; the caption on p.24 has 'बरान्' too, but varān (boons) is the intended word"
+ },
+ {
+  "no": "A32",
+  "id": "10.2.1",
+  "wrong": "खड्गस्खेट",
+  "proposed": "खड्गखेट",
+  "reason": "A stray स्; the caption on p.24 prints खड्गखेट"
+ },
+ {
+  "no": "A33",
+  "id": "10.5.3",
+  "wrong": "वहु",
+  "proposed": "बहु",
+  "reason": "v/b slip: bahu, 'much' (taptaṃ vidyādharair bahu)"
+ },
+ {
+  "no": "A34",
+  "id": "11.1.3",
+  "wrong": "करैर्धते",
+  "proposed": "करैर्धत्ते",
+  "reason": "The caption on p.25 prints करैर्धत्ते; 'dhate' is not a form"
+ },
+ {
+  "no": "A35",
+  "id": "12.1.2",
+  "wrong": "केशैव",
+  "proposed": "केशैश्च",
+  "reason": "The caption on p.27 prints 'रक्त केशैश्च संवृता'"
+ },
+ {
+  "no": "A36",
+  "id": "12.1.3",
+  "wrong": "अर्धेर्धत्ते",
+  "proposed": "अर्धैर्धत्ते",
+  "reason": "The caption on p.27 prints अर्धैर्धत्ते (instrumental plural: 'with half [of the hands]', cf. भुजार्धेन in 10.1.2)"
+ },
+ {
+  "no": "A37",
+  "id": "12.1.4",
+  "wrong": "करैर्घत्तेऽभयं",
+  "proposed": "करैर्धत्तेऽभयं",
+  "reason": "घ printed for ध; the caption on p.27 prints करैर्धत्तेऽभयं"
+ },
+ {
+  "no": "A38",
+  "id": "12.3.6",
+  "wrong": "विमलश्व",
+  "proposed": "विमलश्च",
+  "reason": "श्व printed for श्च"
+ },
+ {
+  "no": "A39",
+  "id": "12.5.1",
+  "wrong": "भौतिकश्व",
+  "proposed": "भौतिकश्च",
+  "reason": "श्व printed for श्च"
+ },
+ {
+  "no": "A40",
+  "id": "13.1.2",
+  "wrong": "धत्तेंकुशं शरम्",
+  "proposed": "धत्ते दक्षेंकुशं शरम्",
+  "reason": "The word दक्षे was left out: the caption on p.28 prints 'धत्ते दक्षेंकुशं शरम्', and without it the pāda has only 6 syllables"
+ },
+ {
+  "no": "A41",
+  "id": "13.2.1",
+  "wrong": "ओ‐कारश्वोर्ध्वदन्तश्व",
+  "proposed": "ओ‐कारश्चोर्ध्वदन्तश्च",
+  "reason": "श्व printed for श्च (twice)"
+ },
+ {
+  "no": "A42",
+  "id": "13.3.2",
+  "wrong": "कैलासश्र",
+  "proposed": "कैलासश्च",
+  "reason": "श्र printed for श्च"
+ },
+ {
+  "no": "A43",
+  "id": "13.5.3",
+  "wrong": "जपेद्विजः",
+  "proposed": "जपेद्द्विजः",
+  "reason": "japet + dvijaḥ gives जपेद्द्विजः; the द् was lost in the sandhi"
+ },
+ {
+  "no": "A44",
+  "id": "14.1.1",
+  "wrong": "जि ह्वि का",
+  "proposed": "जिह्विका",
+  "reason": "Word split by stray spaces; 'dīrghajihvikā' (long-tongued). Caption prints it unbroken."
+ },
+ {
+  "no": "A45",
+  "id": "14.1.4",
+  "wrong": "षड्भुजार्घकरैः",
+  "proposed": "षड्भुजार्धकरैः",
+  "reason": "'With half of her six hands' (ardha); argha makes no sense. Caption has र्ध."
+ },
+ {
+  "no": "A46",
+  "id": "14.2.1",
+  "wrong": "गर्दा",
+  "proposed": "गदां",
+  "reason": "Accusative of gadā (mace), held in the left hands; caption reads गदां."
+ },
+ {
+  "no": "A47",
+  "id": "14.2.1",
+  "wrong": "खेटाभान्",
+  "proposed": "खेटाभयान्",
+  "reason": "Shield + abhaya; खेटाभान् leaves the pāda one syllable short (7). Caption reads खेटाभयान्."
+ },
+ {
+  "no": "A48",
+  "id": "14.2.3",
+  "wrong": "सङ्घर्षणोऽपि",
+  "proposed": "सङ्कर्षणोऽपि",
+  "reason": "The name is Saṅkarṣaṇa, spelled correctly in 14.4.3 (सङ्कर्षणोऽनुग्रहेशो)."
+ },
+ {
+  "no": "A49",
+  "id": "14.3.3",
+  "wrong": "सङ्घर्षणः",
+  "proposed": "सङ्कर्षणः",
+  "reason": "Same as 14.2.3: Saṅkarṣaṇa."
+ },
+ {
+  "no": "A50",
+  "id": "15.1.2",
+  "wrong": "बर वाहन",
+  "proposed": "वर वाहन",
+  "reason": "vara-vāhana ('excellent mount'); the caption has व."
+ },
+ {
+  "no": "A51",
+  "id": "15.2.2",
+  "wrong": "प्रद्युम्नश्वाक्रूरश्वापि",
+  "proposed": "प्रद्युम्नश्चाक्रूरश्चापि",
+  "reason": "'ca' particle: Pradyumnaś cākrūraś cāpi. श्व for श्च recurs in this book."
+ },
+ {
+  "no": "A52",
+  "id": "15.3.1",
+  "wrong": "अङ्कारश्वक्षुषी",
+  "proposed": "अङ्कारश्चक्षुषी",
+  "reason": "aṅkāraś cakṣuṣī ('eyes', a name of the letter); श्व for श्च."
+ },
+ {
+  "no": "A53",
+  "id": "15.4.4",
+  "wrong": "रात्रिनाथश्व",
+  "proposed": "रात्रिनाथश्च",
+  "reason": "rātrināthaś ca; श्व for श्च."
+ },
+ {
+  "no": "A54",
+  "id": "16.2.1",
+  "wrong": "क्रूरतरघुवरवाहना",
+  "proposed": "क्रूरतरक्षुवरवाहना",
+  "reason": "Her mount is a fierce tarakṣu (hyena), and the drawing shows a hyena. The caption reads तरक्षु."
+ },
+ {
+  "no": "A55",
+  "id": "16.4.1",
+  "wrong": "घत्ते",
+  "proposed": "धत्ते",
+  "reason": "dhatte, 'she holds'."
+ },
+ {
+  "no": "A56",
+  "id": "16.11.2",
+  "wrong": "कारोभूचन्द्रपुरे",
+  "proposed": "कारोऽभूच्चन्द्रपुरे",
+  "reason": "abhūt + candra- gives abhūc-candra- (cf. 'ककारो भून्मस्तकं', 'खकारोभूत्'); one च was dropped."
+ },
+ {
+  "no": "A57",
+  "id": "16.11.3",
+  "wrong": "मन वस्सिद्ध्यन्त्यत्र",
+  "proposed": "मनवस्सिद्ध्यन्त्यत्र",
+  "reason": "manavaḥ (mantras) is split by a stray space: 'sarve'pi manavas siddhyanti'."
+ },
+ {
+  "no": "A58",
+  "id": "17.1.2",
+  "wrong": "नामें कुशमथाऽभयम्",
+  "proposed": "वामेंकुशमथाऽभयम्",
+  "reason": "vāme 'ṅkuśam: a goad in the left hand (cf. 16.4.1 वामेंकुश). The caption has वामें."
+ },
+ {
+  "no": "A59",
+  "id": "17.3.5",
+  "wrong": "वर्गाद्यश्व",
+  "proposed": "वर्गाद्यश्च",
+  "reason": "vargādyaś ca; श्व for श्च."
+ },
+ {
+  "no": "A60",
+  "id": "17.5.2",
+  "wrong": "तंत्र",
+  "proposed": "तत्र",
+  "reason": "'brāhmī tatra sthitā śaktiḥ'. The parallel lines use तत्र (17.5.4, 17.6.2)."
+ },
+ {
+  "no": "A61",
+  "id": "17.7.2",
+  "wrong": "वाराचधिष्ठितं",
+  "proposed": "वाराह्यधिष्ठितं",
+  "reason": "The sequence of upapīṭha śaktis is Brāhmī, Māheśvarī, Kaumārī, Vaiṣṇavī, [Vārāhī], Cāmuṇḍā, Mahālakṣmī, so Vārāhyadhiṣṭhitam (cf. वैष्णव्यावस्थितं, चामुण्डाधिष्ठितं)."
+ },
+ {
+  "no": "A62",
+  "id": "17.7.3",
+  "wrong": "मस्त काभरणं",
+  "proposed": "मस्तकाभरणं",
+  "reason": "mastaka-ābharaṇa (head ornament) is split by a stray space."
+ },
+ {
+  "no": "A63",
+  "id": "18.1.2",
+  "wrong": "स्वाख्या",
+  "proposed": "खाख्या",
+  "reason": "'Called kha', matching गाख्या, चाख्या, ञाख्या in other sections. The caption has खाख्या."
+ },
+ {
+  "no": "A64",
+  "id": "18.1.3",
+  "wrong": "खश्वण्डो",
+  "proposed": "खश्चण्डो",
+  "reason": "khaś caṇḍo (names: caṇḍa, caṇḍeśa); श्व for श्च."
+ },
+ {
+  "no": "A65",
+  "id": "18.4.2",
+  "wrong": "त्वद्वाहुपतनात्",
+  "proposed": "त्वद्बाहुपतनात्",
+  "reason": "bāhu (arm); व/ब confusion."
+ },
+ {
+  "no": "A66",
+  "id": "19.2.1",
+  "wrong": "बामे",
+  "proposed": "वामे",
+  "reason": "vāme ('in the left'). The book prints ब in both witnesses, but वामे is the standard form, used elsewhere in the book."
+ },
+ {
+  "no": "A67",
+  "id": "19.6.1",
+  "wrong": "गजकुम्भश्व",
+  "proposed": "गजकुम्भश्च",
+  "reason": "gajakumbhaś ca; श्व for श्च."
+ },
+ {
+  "no": "A68",
+  "id": "19.6.3",
+  "wrong": "तनृणां",
+  "proposed": "तन्नृणां",
+  "reason": "tat + nṛṇām gives tan-nṛṇām ('for men there'); one न was dropped."
+ },
+ {
+  "no": "A69",
+  "id": "20.2.2",
+  "wrong": "खड्गौ",
+  "proposed": "खड्गी",
+  "reason": "The letter-name is Khaḍgī (20.3.1 घः खड्गी; 20.4.1 खड्गी शिवोत्तमो); a dual form makes no sense here."
+ },
+ {
+  "no": "A70",
+  "id": "21.2.1",
+  "wrong": "ङ‐कारश्चेव",
+  "proposed": "ङ‐कारश्चैव",
+  "reason": "caiva; the same line later has चैव correctly."
+ },
+ {
+  "no": "A71",
+  "id": "21.2.1",
+  "wrong": "रुद्रश्व",
+  "proposed": "रुद्रश्च",
+  "reason": "rudraś ca; श्व for श्च."
+ },
+ {
+  "no": "A72",
+  "id": "21.2.2",
+  "wrong": "भैरवश्वण्डो",
+  "proposed": "भैरवश्चण्डो",
+  "reason": "bhairavaś caṇḍo; श्व for श्च."
+ },
+ {
+  "no": "A73",
+  "id": "21.6.2",
+  "wrong": "डकरोभूत्",
+  "proposed": "ङकारोऽभूत्",
+  "reason": "This is the ṅa section, so the line should be 'kulāntake ṅakāro 'bhūt'. ड is wrong and the ā of kāra is missing (the pāda is one syllable short)."
+ },
+ {
+  "no": "A74",
+  "id": "22.4.1",
+  "wrong": "बामवाहुर्",
+  "proposed": "वामबाहुर्",
+  "reason": "vāma-bāhu (left arm). The ब and व are swapped; 22.5.2 spells it correctly (वामबाहुर्)."
+ },
+ {
+  "no": "A75",
+  "id": "22.4.3",
+  "wrong": "वुधः",
+  "proposed": "बुधः",
+  "reason": "budhaḥ (Mercury/the wise); व/ब confusion. 22.5.3 has बुधैः."
+ },
+ {
+  "no": "A76",
+  "id": "22.5.1",
+  "wrong": "वायुम्र्मेदिनी",
+  "proposed": "वायुर्मेदिनी",
+  "reason": "vāyur medinī: a stray म्+र conjunct before र्मे. The printed cluster is unpronounceable."
+ },
+ {
+  "no": "A77",
+  "id": "22.5.4",
+  "wrong": "चकारोभृद्वामकक्षः",
+  "proposed": "चकारोऽभूद्वामकक्षः",
+  "reason": "abhūt ('arose'), as in the parallel lines (कारोभूत्); ृ for ू."
+ },
+ {
+  "no": "A78",
+  "id": "23.1.2",
+  "wrong": "धुरिकां",
+  "proposed": "क्षुरिकां",
+  "reason": "kṣurikā (knife); the drawing shows a curved blade. The caption reads क्षुरिकां."
+ },
+ {
+  "no": "A79",
+  "id": "23.2.2",
+  "wrong": "छ‐ श्छन्दनं",
+  "proposed": "छश्छन्दनं",
+  "reason": "chaḥ + chandanam gives chaś-chandanam (pattern 'चः पुष्करो', 'जः शवो'). The hyphen and space wrongly split the sandhi."
+ },
+ {
+  "no": "A80",
+  "id": "23.3.3",
+  "wrong": "एक नेत्रश्च",
+  "proposed": "एकनेत्रश्च",
+  "reason": "The name Ekanetra is split by a stray space; 23.2.1 has एकनेत्रश्च."
+ },
+ {
+  "no": "A81",
+  "id": "23.3.3",
+  "wrong": "बामकूर्पर",
+  "proposed": "वामकूर्पर",
+  "reason": "vāma-kūrpara (left elbow); 23.2.4 has वामकूर्परः."
+ },
+ {
+  "no": "A82",
+  "id": "23.3.4",
+  "wrong": "त्रिविन्दुकस्",
+  "proposed": "त्रिबिन्दुकस्",
+  "reason": "tri-bindu; व/ब confusion."
+ },
+ {
+  "no": "A83",
+  "id": "25.1.3",
+  "wrong": "स्यादजेशश्व",
+  "proposed": "स्यादजेशश्च",
+  "reason": "ajeśaś ca; श्व for श्च."
+ },
+ {
+  "no": "A84",
+  "id": "25.7.1",
+  "wrong": "खण्डसंज्ञश्व",
+  "proposed": "खण्डसंज्ञश्च",
+  "reason": "khaṇḍasaṃjñaś ca; श्व for श्च."
+ },
+ {
+  "no": "A85",
+  "id": "26.1.1",
+  "wrong": "त्राख्या",
+  "proposed": "ञाख्या",
+  "reason": "'Called ña' (cf. गाख्या, चाख्या). The caption has ञाख्या; the Kannada typesetter misread ञ as त्र."
+ },
+ {
+  "no": "A86",
+  "id": "26.2.1",
+  "wrong": "त्र‐कारो",
+  "proposed": "ञ‐कारो",
+  "reason": "The ña section (26.4.2 has ञ‐कारश्च); the same ञ→त्र misreading as in 26.1.1."
+ },
+ {
+  "no": "A87",
+  "id": "27.1.3",
+  "wrong": "मुकुन्दव",
+  "proposed": "मुकुन्दश्च",
+  "reason": "\"va\" makes no sense here; the list joins two names with ca (Mukunda is one of ṭa's names, cf. 27.1.5, 27.2.4). Metre is the same with -daśca."
+ },
+ {
+  "no": "A88",
+  "id": "27.2.3",
+  "wrong": "महाधनुर्प्राणात्मा",
+  "proposed": "महाधनुः प्राणात्मा",
+  "reason": "Visarga cannot become r before voiceless p-. Read mahādhanuḥ prāṇātmā. Metre is unaffected."
+ },
+ {
+  "no": "A89",
+  "id": "27.4.3",
+  "wrong": "तद्धण्टिकाभिधं",
+  "proposed": "तद्घण्टिकाभिधं",
+  "reason": "The upapīṭha is named after the kṣudraghaṇṭā in the line above, so the word is ghaṇṭikā (घ), not dh."
+ },
+ {
+  "no": "A90",
+  "id": "28.1.2",
+  "wrong": "बरारूढा",
+  "proposed": "वरारूढा",
+  "reason": "siṃha-vara-ārūḍhā, \"riding an excellent lion\". The caption has va."
+ },
+ {
+  "no": "A91",
+  "id": "28.1.4",
+  "wrong": "मअरी",
+  "proposed": "मञ्जरी",
+  "reason": "A conjunct glyph is missing in the print. mañjarī restores the 8-syllable pāda (ṭhaḥ śūnyaṃ mañjarī bījaṃ)."
+ },
+ {
+  "no": "A92",
+  "id": "28.1.7",
+  "wrong": "बृहद्धनिः",
+  "proposed": "बृहद्ध्वनिः",
+  "reason": "bṛhad-dhvani, \"great sound\"; the v-subscript is missing. Cf. dhvaniḥ in the ṭa, ḍa and ḍha lists."
+ },
+ {
+  "no": "A93",
+  "id": "28.2.1",
+  "wrong": "विभूतिश्व",
+  "proposed": "विभूतिश्च",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A94",
+  "id": "28.4.1",
+  "wrong": "नदशश्व",
+  "proposed": "नदशश्च",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A95",
+  "id": "28.5.2",
+  "wrong": "ठकांरोभूनितम्बः",
+  "proposed": "ठकारोभून्नितम्बः",
+  "reason": "Stray anusvāra on -kāṃ-, and abhūt + nitambaḥ gives -bhūn-ni-. Cf. 31.5.2 णकारोभूद्वामोरुः. Add the avagraha (ठकारोऽभून्नितम्बः) only if the edition does so elsewhere."
+ },
+ {
+  "no": "A96",
+  "id": "29.3.2",
+  "wrong": "शङ्करस्रासस्त्रिवक्त्री",
+  "proposed": "शङ्करस्त्रासस्त्रिवक्त्री",
+  "reason": "srāsa is not a word. Read śaṅkaraḥ trāsaḥ, which in sandhi is śaṅkarastrāsas-."
+ },
+ {
+  "no": "A97",
+  "id": "29.4.1",
+  "wrong": "द्धारकच",
+  "proposed": "द्धारकश्च",
+  "reason": "A bare \"-kaca\" is not a word. Read dhārakaḥ ca → dhārakaśca. Metre is unchanged."
+ },
+ {
+  "no": "A98",
+  "id": "30.2.2",
+  "wrong": "नवश्व",
+  "proposed": "नवश्च",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A99",
+  "id": "30.2.2",
+  "wrong": "ढ‐कारवार्द्धनारीशो",
+  "proposed": "ढ‐कारश्चार्द्धनारीशो",
+  "reason": "The formula used in every section is \"X-kāraśca …\". Here ca + ardhanārīśa → -śc-ārddha-. \"-kāravā-\" is meaningless."
+ },
+ {
+  "no": "A100",
+  "id": "30.2.3",
+  "wrong": "यक्षेशश्व",
+  "proposed": "यक्षेशश्च",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A101",
+  "id": "30.3.3",
+  "wrong": "ईश्वरश्वार्द्धनारीशो",
+  "proposed": "ईश्वरश्चार्द्धनारीशो",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A102",
+  "id": "30.3.4",
+  "wrong": "ढ‐श्व",
+  "proposed": "ढ‐श्च",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A103",
+  "id": "31.2.1",
+  "wrong": "ण‐कारश्वाप्युमाकान्तो",
+  "proposed": "ण‐कारश्चाप्युमाकान्तो",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A104",
+  "id": "31.3.2",
+  "wrong": "योगिंनी",
+  "proposed": "योगिनी",
+  "reason": "A stray anusvāra."
+ },
+ {
+  "no": "A105",
+  "id": "31.3.3",
+  "wrong": "समृद्धिब्बोंधिनी",
+  "proposed": "समृद्धिर्ब्बोधिनी",
+  "reason": "samṛddhiḥ bodhinī: the repha is printed as a doubled b plus a stray anusvāra."
+ },
+ {
+  "no": "A106",
+  "id": "31.5.3",
+  "wrong": "सिद्धयन्ति",
+  "proposed": "सिद्ध्यन्ति",
+  "reason": "The verb is sidhyanti. \"siddhayanti\" breaks the metre (9 syllables in the pāda). Cf. सिद्ध्यन्ति in 34.5.3 and 36.6.4."
+ },
+ {
+  "no": "A107",
+  "id": "32.1.2",
+  "wrong": "धते",
+  "proposed": "धत्ते",
+  "reason": "The verb is dhatte. The caption confirms it."
+ },
+ {
+  "no": "A108",
+  "id": "32.1.3",
+  "wrong": "त‐कारी",
+  "proposed": "त‐कारो",
+  "reason": "Every section reads X-kāro (nom. masc.), e.g. ठ‐कारो, थ‐कारो."
+ },
+ {
+  "no": "A109",
+  "id": "32.3.2",
+  "wrong": "मरुच्छत्रश्वानुराधा",
+  "proposed": "मरुच्छत्रश्चानुराधा",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A110",
+  "id": "32.4.3",
+  "wrong": "सिद्धयेद्धनुर्वेदो",
+  "proposed": "सिद्ध्येद्धनुर्वेदो",
+  "reason": "sidhyet: the extra -ya- breaks the 8-syllable pāda."
+ },
+ {
+  "no": "A111",
+  "id": "33.1.2",
+  "wrong": "बराऽभयौ",
+  "proposed": "वराऽभयौ",
+  "reason": "vara-abhaya mudrās. The caption confirms va."
+ },
+ {
+  "no": "A112",
+  "id": "33.1.2",
+  "wrong": "डमरूं",
+  "proposed": "डमरुं",
+  "reason": "ḍamaru is a u-stem, so the accusative is ḍamarum. Cf. 38.1.3 डमरुं. Both witnesses have the long ū, so this may be the original's error."
+ },
+ {
+  "no": "A113",
+  "id": "33.4.1",
+  "wrong": "सौरिश्वापि",
+  "proposed": "सौरिश्चापि",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A114",
+  "id": "34.i3",
+  "wrong": "दं.",
+  "proposed": "दं",
+  "reason": "A stray full stop after the bīja. No other section has one."
+ },
+ {
+  "no": "A115",
+  "id": "34.1.2",
+  "wrong": "बराऽभयान्",
+  "proposed": "वराऽभयान्",
+  "reason": "The caption confirms va."
+ },
+ {
+  "no": "A116",
+  "id": "34.2.1",
+  "wrong": "स्यादद्रिश्व",
+  "proposed": "स्यादद्रिश्च",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A117",
+  "id": "34.4.2",
+  "wrong": "वामदेवश्व",
+  "proposed": "वामदेवश्च",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A118",
+  "id": "35.1.1",
+  "wrong": "होकवक्त्रा",
+  "proposed": "ह्येकवक्त्रा",
+  "reason": "hi + eka → hyeka. The caption confirms it."
+ },
+ {
+  "no": "A119",
+  "id": "35.1.2",
+  "wrong": "करै र्धत्ते",
+  "proposed": "करैर्धत्ते",
+  "reason": "A stray space before the repha splits karair dhatte."
+ },
+ {
+  "no": "A120",
+  "id": "35.1.3",
+  "wrong": "ध‐कार महेशानि",
+  "proposed": "ध‐कारश्च महेशानि",
+  "reason": "The pāda has 7 syllables. The parallel 29.2.1 reads ड‐कारश्च महेशानि."
+ },
+ {
+  "no": "A121",
+  "id": "36.2.1",
+  "wrong": "सौरिश्व",
+  "proposed": "सौरिश्च",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A122",
+  "id": "37.4.1",
+  "wrong": "दक्षपार्श्वश्व",
+  "proposed": "दक्षपार्श्वश्च",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A123",
+  "id": "37.5.2",
+  "wrong": "उडीशाख्यं",
+  "proposed": "उड्डीशाख्यं",
+  "reason": "Spelled उड्डीश in 37.4.2 and 37.5.4 (Uḍḍīśa pīṭha)."
+ },
+ {
+  "no": "A124",
+  "id": "37.5.3",
+  "wrong": "कृतसाध कसिद्धिदम्",
+  "proposed": "कृतसाधकसिद्धिदम्",
+  "reason": "A word split by a stray space: sādhaka."
+ },
+ {
+  "no": "A125",
+  "id": "38.2.1",
+  "wrong": "फ‐कार महेशानि",
+  "proposed": "फ‐कारश्च महेशानि",
+  "reason": "The pāda has 7 syllables. Same slip as 35.1.3; cf. 29.2.1."
+ },
+ {
+  "no": "A126",
+  "id": "38.4.1",
+  "wrong": "फुत्कारों",
+  "proposed": "फुत्कारो",
+  "reason": "A stray anusvāra."
+ },
+ {
+  "no": "A127",
+  "id": "38.4.2",
+  "wrong": "बागहङ्कारः",
+  "proposed": "वागहङ्कारः",
+  "reason": "vāk + ahaṅkāraḥ; b/v slip."
+ },
+ {
+  "no": "A128",
+  "id": "39.1.3",
+  "wrong": "भूधरचैव",
+  "proposed": "भूधरश्चैव",
+  "reason": "bhūdharaḥ + ca + eva → bhūdharaścaiva. Same formula as \"X-kāraśca\"."
+ },
+ {
+  "no": "A129",
+  "id": "39.1.3",
+  "wrong": "बरानने",
+  "proposed": "वरानने",
+  "reason": "The vocative varānane (cf. 32.1.3 वरानने)."
+ },
+ {
+  "no": "A130",
+  "id": "39.4.1",
+  "wrong": "भूधरश्राभया",
+  "proposed": "भूधरश्चाभया",
+  "reason": "bhūdharaḥ ca abhayā → bhūdharaścābhayā (cf. 39.1.3). The print has the wrong subscript."
+ },
+ {
+  "no": "A131",
+  "id": "39.4.2",
+  "wrong": "वज्रमुष्टिश्व",
+  "proposed": "वज्रमुष्टिश्च",
+  "reason": "The particle ca (śca) is meant. The book prints ಶ್ವ for ಶ್ಚ in many places, and the decode is faithful. Recurring, so a global śva→śca check is worthwhile (but not inside ईश्वर/विश्व/पार्श्व etc.)."
+ },
+ {
+  "no": "A132",
+  "id": "40.2.1",
+  "wrong": "विश्वमूर्त्तिश्व",
+  "proposed": "विश्वमूर्त्तिश्च",
+  "reason": "Conjunction च needed (विश्वमूर्तिश्च कीर्तितः); ಶ್ವ/ಶ್ಚ confusion recurs throughout the book."
+ },
+ {
+  "no": "A133",
+  "id": "40.2.6",
+  "wrong": "बज्रा",
+  "proposed": "वज्रा",
+  "reason": "b/v confusion; वज्र- is the word."
+ },
+ {
+  "no": "A134",
+  "id": "41.1.1",
+  "wrong": "हवास्या",
+  "proposed": "हयास्या",
+  "reason": "Horse-faced (हयास्या) — the caption reads हयास्या and the drawing shows an animal face; हवास्या is meaningless."
+ },
+ {
+  "no": "A135",
+  "id": "41.1.3",
+  "wrong": "बैकुण्ठोऽपि",
+  "proposed": "वैकुण्ठोऽपि",
+  "reason": "b/v confusion; the book itself prints वैकुण्ठश्च at 41.3.1."
+ },
+ {
+  "no": "A136",
+  "id": "41.1.5",
+  "wrong": "बैकुण्ठो",
+  "proposed": "वैकुण्ठो",
+  "reason": "b/v confusion; cf. वैकुण्ठश्च at 41.3.1."
+ },
+ {
+  "no": "A137",
+  "id": "42.1.2",
+  "wrong": "दानाऽभया न्विता",
+  "proposed": "दानाऽभयान्विता",
+  "reason": "Stray space splits the compound …अभयान्विता; cf. 44.1.2 दानाभयान्विता."
+ },
+ {
+  "no": "A138",
+  "id": "42.4.1",
+  "wrong": "आग्रेयो",
+  "proposed": "आग्नेयो",
+  "reason": "आग्रेय is not a word; आग्नेय (fiery/south-east) fits a name-list; र/न subscript confusion."
+ },
+ {
+  "no": "A139",
+  "id": "42.4.5",
+  "wrong": "प्राणसंक्षकः",
+  "proposed": "प्राणसंज्ञकः",
+  "reason": "The formula is always -संज्ञकः (cf. मांससंज्ञकः, मेदसंज्ञकः); क्ष for ज्ञ."
+ },
+ {
+  "no": "A140",
+  "id": "42.5.1",
+  "wrong": "वायुस्त्वगृहद्गतः",
+  "proposed": "वायुस्त्वग्घृद्गतः (त्वग्हृद्गतः)",
+  "reason": "त्वक् (skin) + हृद्गतः: ya is the tvak-dhātu in nyāsa (la māṃsa, va medas, śa asthi, ṣa majjā follow). As printed the second pāda has 9 syllables; with त्वग्हृद् both pādas are 8."
+ },
+ {
+  "no": "A141",
+  "id": "43.1.2",
+  "wrong": "घत्ते",
+  "proposed": "धत्ते",
+  "reason": "धत्ते \"holds\"; the caption has धत्ते."
+ },
+ {
+  "no": "A142",
+  "id": "43.1.2",
+  "wrong": "बाम",
+  "proposed": "वाम",
+  "reason": "दक्षवामक्रमेण; the caption has वाम."
+ },
+ {
+  "no": "A143",
+  "id": "43.4.4",
+  "wrong": "उष्मा",
+  "proposed": "ऊष्मा",
+  "reason": "The word is ऊष्मन् (long ū); the book has सुश्रीरूष्मा at 47.2.4."
+ },
+ {
+  "no": "A144",
+  "id": "44.1.3",
+  "wrong": "पिणाकीश",
+  "proposed": "पिनाकीश",
+  "reason": "पिनाकिन् has dental न; the book prints पिनाकीशो (44.2.1) and पिनाकी (44.4.3)."
+ },
+ {
+  "no": "A145",
+  "id": "44.3.1",
+  "wrong": "खङ्गी",
+  "proposed": "खड्गी",
+  "reason": "खड्गी \"sword-bearer\"; खङ्ग is a common misspelling. Cf. खड्गीश्वरः (45.1.3)."
+ },
+ {
+  "no": "A146",
+  "id": "44.4.1",
+  "wrong": "प्रयुनः",
+  "proposed": "प्रद्युम्नः",
+  "reason": "प्रयुन is not a word; Pradyumna fits the Vaiṣṇava names of la (बलानुज, माधव, हरि); same syllable count."
+ },
+ {
+  "no": "A147",
+  "id": "44.4.4",
+  "wrong": "शक्रसंज्ञश्व",
+  "proposed": "शक्रसंज्ञश्च",
+  "reason": "Conjunction च needed (नयश्च … संज्ञश्च)."
+ },
+ {
+  "no": "A148",
+  "id": "46.2.1",
+  "wrong": "करैर्धते",
+  "proposed": "करैर्धत्ते",
+  "reason": "धत्ते; the caption has करैर्धत्ते."
+ },
+ {
+  "no": "A149",
+  "id": "46.3.2",
+  "wrong": "सव्यश्व",
+  "proposed": "सव्यश्च",
+  "reason": "Conjunction च needed."
+ },
+ {
+  "no": "A150",
+  "id": "46.7.3",
+  "wrong": "मन्त्रिपु",
+  "proposed": "मन्त्रिषु",
+  "reason": "The locative plural is मन्त्रिषु; प for ष."
+ },
+ {
+  "no": "A151",
+  "id": "47.1.1",
+  "wrong": "बरस्थिता",
+  "proposed": "वरस्थिता",
+  "reason": "The caption has राजहंसवरस्थिता."
+ },
+ {
+  "no": "A152",
+  "id": "47.2.1",
+  "wrong": "वासुदेवश्व",
+  "proposed": "वासुदेवश्च",
+  "reason": "Conjunction च needed."
+ },
+ {
+  "no": "A153",
+  "id": "47.4.3",
+  "wrong": "सस्भूतः",
+  "proposed": "सम्भूतः",
+  "reason": "हिरण्यपुरसम्भूतः \"arisen at Hiraṇyapura\"; सस्भूत is not a word."
+ },
+ {
+  "no": "A154",
+  "id": "48.i3",
+  "wrong": "स",
+  "proposed": "सं",
+  "reason": "Every other section has the bīja with anusvāra (भं, मं, यं …); the drawing shows सं."
+ },
+ {
+  "no": "A155",
+  "id": "48.2.1",
+  "wrong": "करै र्धत्ते",
+  "proposed": "करैर्धत्ते",
+  "reason": "A stray space splits करैर्धत्ते."
+ },
+ {
+  "no": "A156",
+  "id": "48.4.4",
+  "wrong": "प्राणाद्यस्त्रि पुरादेवी",
+  "proposed": "प्राणाद्यस्त्रिपुरा देवी",
+  "reason": "The space falls inside त्रिपुरा; it belongs after it (or nowhere)."
+ },
+ {
+  "no": "A157",
+  "id": "49.1.2",
+  "wrong": "घत्ते",
+  "proposed": "धत्ते",
+  "reason": "धत्ते; the caption has it."
+ },
+ {
+  "no": "A158",
+  "id": "49.1.2",
+  "wrong": "चिदं बुज",
+  "proposed": "चिदंबुज",
+  "reason": "The compound चिदम्बुज is split by a stray space; cf. 48.2.1 चिदंबुज."
+ },
+ {
+  "no": "A159",
+  "id": "49.2.4",
+  "wrong": "स्याणुः",
+  "proposed": "स्थाणुः",
+  "reason": "स्थाणु (a name of Śiva); स्याणु is not a word."
+ },
+ {
+  "no": "A160",
+  "id": "50.5.1",
+  "wrong": "लघुप्रयत्नश्वोपान्त्यो",
+  "proposed": "लघुप्रयत्नश्चोपान्त्यो",
+  "reason": "Should be च + उपान्त्यः (penultimate letter), i.e. श्चोपान्त्यो."
+ },
+ {
+  "no": "A161",
+  "id": "51.1.2",
+  "wrong": "घत्ते",
+  "proposed": "धत्ते",
+  "reason": "The caption has धत्ते."
+ },
+ {
+  "no": "A162",
+  "id": "51.1.2",
+  "wrong": "बराऽभयान्",
+  "proposed": "वराऽभयान्",
+  "reason": "The caption has वराऽभयान्."
+ },
+ {
+  "no": "A163",
+  "id": "51.1.3",
+  "wrong": "नरसिंहश्य",
+  "proposed": "नरसिंहश्च",
+  "reason": "Conjunction च (…सम्बर्त्तकोऽपि च)."
+ },
+ {
+  "no": "A164",
+  "id": "51.3.2",
+  "wrong": "सर्व्वङ्गं",
+  "proposed": "सर्व्वाङ्गं",
+  "reason": "सर्वाङ्ग; the book prints सर्व्वाङ्गं at 41.2.2. Metre is the same."
+ },
+ {
+  "no": "A165",
+  "id": "51.5.1",
+  "wrong": "हदयान्मुखसंस्थितः",
+  "proposed": "हृदयान्मुखसंस्थितः",
+  "reason": "Missing ṛ-vowel sign: हृदयात् (cf. 50.4.1 हृदयान्नाभिसंस्थानः)."
+ }
+]
