@@ -1020,6 +1020,100 @@ def _mp_verses(stanzas):
     return "".join('<div class="mp-stanza">' + "".join(f'<span>{esc(l)}</span>' for l in st) + '</div>'
                    for st in stanzas)
 
+# ---- helpers for the "Why read" and "Sources" sections (inserted into build.py)
+def _knda(dev):
+    """Devanagari -> Kannada (letter for letter), for showing quotations in the reader's chosen script."""
+    return "".join(chr(ord(c) + 0x380) if 0x0900 <= ord(c) <= 0x097F and c not in "।॥" else c for c in dev)
+
+def _q(dev, ref, gloss):
+    """A Saṃskṛta quotation block, shown in the selected script, with its reference and translation."""
+    return (f'<blockquote class="mp-q"><p class="kn-t" lang="sa-Knda">{esc(_knda(dev))}</p>'
+            f'<p class="dv-t" lang="sa-Deva">{esc(dev)}</p><footer>{gloss} <cite>— {ref}</cite></footer></blockquote>')
+
+_MP_CAKRAS = [  # (cakra, petals, governing yoginī, LS nāma for the group, first..last section numbers)
+    ("Ājñā", "between the brows", 2, "Hākinī", "haṃsavatī-mukhya-śakti-samanvitā (525)", [49, 51]),
+    ("Viśuddhi", "throat", 16, "Ḍākinī", "amṛtādi-mahāśakti-saṃvṛtā (483)", list(range(1, 17))),
+    ("Anāhata", "heart", 12, "Rākiṇī", "kālarātryādi-śaktyaugha-vṛtā (491)", list(range(17, 29))),
+    ("Maṇipūra", "navel", 10, "Lākinī", "ḍāmaryādibhir āvṛtā (498)", list(range(29, 39))),
+    ("Svādhiṣṭhāna", "above the base", 6, "Kākinī", "bandhinyādi-samanvitā (511)", list(range(39, 45))),
+    ("Mūlādhāra", "base of the spine", 4, "Sākinī", "varadādi-niṣevitā (518)", list(range(45, 49))),
+]
+
+def _mp_cakra_table():
+    ds = {d["n"]: d for d in maatrika["devatas"]}
+    rows = ""
+    for name, where, k, yog, ls, ns in _MP_CAKRAS:
+        letters = " ".join(f'<a href="/maatrika-peetha/{ds[n]["slug"]}/" title="{esc(_mp_cap(ds[n]["names_iast"]))}">{_dual(ds[n]["akshara"])}</a>' for n in ns)
+        first, last = ds[ns[0]], ds[ns[-1]]
+        nm = lambda d: _mp_cap(re.sub(r"devī$", "", d["names_iast"].split()[0]))
+        rows += (f'<tr><th>{name}<span class="sub">{where}</span></th><td class="num">{k}</td>'
+                 f'<td class="mp-cl">{letters}</td><td>{esc(nm(first))} … {esc(nm(last))}'
+                 f'<span class="sub">{yog} · <i>{ls}</i></span></td></tr>')
+    return (f'<div class="mp-tablewrap"><table class="mp-cakras"><thead><tr><th>Cakra</th><th class="num">Petals</th>'
+            f'<th>Letters (each links to its goddess)</th><th>Goddesses in this book · Lalitā Sahasranāma</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
+def _mp_why():
+    return f"""
+    <section class="mp-why" id="why">
+      <h2>Why read and recite these verses</h2>
+
+      <h3>The Mother and her guardian yoginīs</h3>
+      <p>This book brings together the goddesses of the letters — one for every letter of the Saṃskṛta alphabet, from <span class="kn-inline kn-t" lang="sa-Knda">ಅ</span><span class="kn-inline dv-t" lang="sa-Deva">अ</span> to <span class="kn-inline kn-t" lang="sa-Knda">ಕ್ಷ</span><span class="kn-inline dv-t" lang="sa-Deva">क्ष</span>. The great hymns of the Divine Mother picture her surrounded by just such powers. The <em>Lalitā Sahasranāma</em> calls her <em>mahācatuḥṣaṣṭikoṭiyoginīgaṇasevitā</em>, "served by the great hosts of sixty-four crore yoginīs" (nāma 237), and <em>mātṛkāvarṇarūpiṇī</em>, "she whose very form is the letters of the alphabet" (577). In the <em>Devī Māhātmya</em> the Mothers — Brahmāṇī, Māheśvarī, Kaumārī, Vaiṣṇavī, Vārāhī, Nārasiṃhī and Aindrī — come forth to fight at her side (8.13–21); several of the same Mothers guard the upapīṭhas described in this book. And Śaṅkara's <em>Annapūrṇā Stotram</em> hails her as</p>
+      {_q("आदिक्षान्तसमस्तवर्णनकरी", "Annapūrṇā Stotram", "“she who brings forth every letter, from a to kṣa.”")}
+
+      <h3>The letters on the lotuses of the body — Kuṇḍalinī</h3>
+      <p>In the yoga of the cakras, the fifty letters sit on the petals of the six lotuses along the spine: four at the Mūlādhāra, six at the Svādhiṣṭhāna, ten at the Maṇipūra, twelve at the Anāhata, sixteen at the Viśuddhi and two at the Ājñā (<em>Ṣaṭcakranirūpaṇa</em> 4–32). Each petal has its guardian yoginī — and the goddesses of this book are exactly those petal-śaktis. The <em>Lalitā Sahasranāma</em> names them group by group (nāmas 475–527), and Umānandanātha's <em>Nityotsava</em> lists all fifty by name in its yoginī-nyāsa:</p>
+      {_mp_cakra_table()}
+      <p class="mp-small">Only <span class="kn-inline kn-t" lang="sa-Knda">ಳ</span><span class="kn-inline dv-t" lang="sa-Deva">ळ</span> (Bandhamocinī), the fifty-first letter of this book, stands outside the fifty petals.</p>
+      <p>To recite these letters and their goddesses correctly is therefore to touch, petal by petal, the whole path that the Kuṇḍalinī travels from the base of the spine upward. Tradition holds that such recitation grants mastery of speech — eloquence and power in oratory — and helps to rouse that energy from below; and that the goddesses, when pleased, bestow blessings both material and spiritual. The book's own verses promise as much. Of the pīṭha of <span class="kn-inline kn-t" lang="sa-Knda">ಕ್ಷ</span><span class="kn-inline dv-t" lang="sa-Deva">क्ष</span> it says:</p>
+      {_q("यत्र ते पतितो देवि तत्र सिद्धिरदूरतः", "§51", "“Where [your hair] fell, O Devī, there siddhi is not far off.”")}
+      <p>and around the pīṭha of <span class="kn-inline kn-t" lang="sa-Knda">ಕ</span><span class="kn-inline dv-t" lang="sa-Deva">क</span> its upapīṭhas are said to grant the light of Brahma-vidyā (Brāhmī), victory (Kaumārī) and the crushing of enemies (Vārāhī) (<a href="/maatrika-peetha/ka/">§17</a>).</p>
+
+      <h3>Getting the sound right — what the Śikṣā teaches</h3>
+      <p><em>Śikṣā</em>, the science of pronunciation, is the first of the six Vedāṅgas, the limbs of the Veda; the <em>Pāṇinīya Śikṣā</em> calls it the Veda's nose (<em>śikṣā ghrāṇaṃ tu vedasya</em>, v. 42). The <em>Taittirīya Upaniṣad</em> opens its teaching with it:</p>
+      {_q("शीक्षां व्याख्यास्यामः । वर्णः स्वरः । मात्रा बलम् । साम सन्तानः ।", "Taittirīya Upaniṣad 1.2.1", "“We shall explain pronunciation: the letter, the pitch, the length, the force, the evenness, the joining.”")}
+      <p>The <em>Pāṇinīya Śikṣā</em> warns what a careless utterance does:</p>
+      {_q("मन्त्रो हीनः स्वरतो वर्णतो वा मिथ्याप्रयुक्तो न तमर्थमाह । स वाग्वज्रो यजमानं हिनस्ति यथेन्द्रशत्रुः स्वरतोऽपराधात् ॥", "Pāṇinīya Śikṣā 52", "“A mantra uttered wrongly — wanting in pitch or in letter — does not convey its meaning. It becomes a thunderbolt of speech that strikes the one who offers it, as ‘Indraśatru’ did through a fault of accent.”")}
+      <p>and it names the six virtues of a good reciter — <em>mādhuryam akṣaravyaktiḥ padacchedas tu susvaraḥ | dhairyaṃ layasamarthaṃ ca</em>: sweetness, distinct letters, clear division of words, good tone, composure and steady rhythm (v. 33). That is the purpose of this book: a script you can read with ease, so that every letter is spoken exactly as it should be.</p>
+
+      <h3>Śabda-brahmopāsanā — worshipping Brahman as sound</h3>
+      <p>The word <em>akṣara</em> means both "letter" and "the imperishable". Bhartṛhari begins the <em>Vākyapadīya</em>:</p>
+      {_q("अनादिनिधनं ब्रह्म शब्दतत्त्वं यदक्षरम् । विवर्ततेऽर्थभावेन प्रक्रिया जगतो यतः ॥", "Vākyapadīya 1.1", "“Brahman, without beginning or end, whose essence is the Word, the imperishable — it unfolds as the world of meanings, and from it the world proceeds.”")}
+      {_q("द्वे ब्रह्मणी वेदितव्ये शब्दब्रह्म परं च यत् । शब्दब्रह्मणि निष्णातः परं ब्रह्माधिगच्छति ॥", "Maitrāyaṇī Upaniṣad 6.22; cf. Brahmabindu Upaniṣad 17", "“Two Brahmans are to be known: Brahman as sound, and the Supreme. One who is steeped in the sound-Brahman attains the Supreme Brahman.”")}
+      <p>The <em>Śiva Sūtras</em> say simply <em>jñānādhiṣṭhānaṃ mātṛkā</em> — "the mātṛkā, the matrix of letters, is the ground of knowledge" (1.4). To recite the fifty letters as fifty goddesses, each sound given its full and correct form, is thus a way of worshipping Brahman in its form as sound: <em>śabda-brahmopāsanā</em>.</p>
+    </section>"""
+
+def _mp_sources():
+    A = lambda url, t: f'<a href="{url}" target="_blank" rel="noopener">{t}</a>'
+    return f"""
+    <div class="panel mp-sources" id="sources">
+      <div class="panel-head"><h2>Sources of the verses — references</h2></div>
+      <p><strong>What the book says.</strong> The foreword names no individual texts; it says only that the passages were gathered from mantra and tantra texts and from the Purāṇas (<em>mantra-tantra-grantha-gatān paurāṇikāṃś ca bhāgān</em>). As identified by the Kannada transliterator, Sudarshan Ravi, they come from tantras such as the <strong>Rudrayāmala</strong> and the <strong>Siddha-Śābara Tantra</strong>, and others of that class.</p>
+      <p><strong>What we have traced so far</strong> in printed editions (December 2026):</p>
+      <ol class="mp-refs">
+        <li><strong>The lists of the letters' tantric names</strong> are drawn, often word for word, from three lexicons printed together in the <em>Tantrābhidhāna</em>: the <em>Mantrābhidhāna</em>, the <em>Prakārāntara-mantrābhidhāna</em> and Mahīdāsa's <em>Mātṛkānighaṇṭu</em>. For example, Mantrābhidhāna v. 1 — <em>a-kāraḥ keśavo viṣṇuḥ śrīkaṇṭho'pi svarādikaḥ | mastakañ ca lalāṭañ ca hastaś ca varavarṇini</em> — is the opening of <a href="/maatrika-peetha/a/">§1</a>.</li>
+        <li><strong>The fifty pīṭhas in alphabetical order</strong> — Kāmarūpa for <em>a</em>, Vārāṇasī for <em>ā</em>, Nepāla for <em>i</em> … Chāyācchatra for <em>kṣa</em> — follow the mātṛkā-pīṭha-nyāsa of the <em>Jñānārṇava Tantra</em> (14.111–124): <em>kāmarūpaṃ mahāpīṭhaṃ pīṭhaṃ vārāṇasī tataḥ … pañcāśat-pīṭha-vinyāsaṃ mātṛkāvan nyaset sadā</em>. The same scheme appears in the <em>Bṛhannīla Tantra</em> (paṭala 5) and Kṛṣṇānanda's <em>Tantrasāra</em>, as D. C. Sircar documents.</li>
+        <li><strong>Rudrayāmala.</strong> The <em>Uttaratantra</em> of the Rudrayāmala invokes, in a kavaca of paṭala 74, <em>kāmarūpākhya-pīṭhādi pañcāśat pīṭha-devatāḥ</em> — "the fifty pīṭha-deities beginning with Kāmarūpa" (v. 47); and, as Sircar notes, the Rudrayāmala places Kāmarūpa at the yoni, as this book does for <em>a</em>.</li>
+        <li><strong>The fifty letter-goddesses</strong> (Amṛtā … Kṣamāvatī) are the yoginīs of the Śrīvidyā tradition: listed in the <em>Brahmāṇḍa Purāṇa</em> (Lalitopākhyāna 44), named group by group in the <em>Lalitā Sahasranāma</em> (475–527), and given in full in Umānandanātha's <em>Nityotsava</em>.</li>
+        <li><strong>Not yet traced in any printed edition:</strong> the dhyāna verses, the second names of the goddesses (Ajāmukhī, Atharviṇī …), and the verses on each pīṭha and its upapīṭhas. These most likely come from tantras that survive mainly in manuscripts or in living lineages — no critical edition of the Siddha-Śābara Tantra is accessible — or from the Tamil booklet on which the book is based. If you can identify a source, please <a href="/comments/">tell us</a>.</li>
+      </ol>
+      <details class="mp-bib"><summary>Editions and works consulted</summary>
+        <ul>
+          <li><em>Tantrābhidhāna</em> (Mantrābhidhāna, Prakārāntara-mantrābhidhāna, Bījanighaṇṭu, Mātṛkānighaṇṭu of Mahīdāsa, Mudrānighaṇṭu), ed. Tārānātha Vidyāratna, Tantrik Texts vol. I, ed. Arthur Avalon. London: Luzac; Calcutta: Sanskrit Press Depository, 1913; 2nd ed. Pañcānana Bhaṭṭācārya, 1937. {A("https://archive.org/details/ksu.ai108.tantriktextsvol10000.vol-1", "archive.org")}</li>
+          <li><em>Jñānārṇava Tantra</em>, Ānandāśrama Sanskrit Series 69, Poona: Ānandāśrama, 2nd ed. 1952; paṭala 14. {A("https://archive.org/details/jnanarnava-tantra", "archive.org")}</li>
+          <li><em>Rudrayāmalam (Uttaratantram)</em>, ed. Rāmaprasāda Tripāṭhī, Vārāṇasī: Sampūrṇānanda Saṃskṛta Viśvavidyālaya, vol. 2; paṭala 74. {A("https://archive.org/details/rudrayamalauttaratantraramaprasadtriparthivol2sampoornanaduniversity_202003_330_N", "archive.org")}</li>
+          <li><em>Bṛhannīlatantra</em>, ed. Madhusūdan Kaul, Srinagar 1941; paṭala 5.</li>
+          <li>D. C. Sircar, <em>The Śākta Pīṭhas</em>, rev. ed., Delhi: Motilal Banarsidass, 1973 (first publ. JRASB Letters XIV, 1948), pp. 17–23. {A("https://archive.org/details/TheSaktaPithasDCSirkar", "archive.org")}</li>
+          <li><em>Brahmāṇḍa Purāṇa</em>, Lalitopākhyāna ch. 44 (Veṅkaṭeśvara Press ed.). {A("https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_brahmANDapurANa.txt", "GRETIL")}</li>
+          <li><em>Lalitā Sahasranāma</em> with Bhāskararāya's <em>Saubhāgyabhāskara</em>; Umānandanātha, <em>Nityotsava</em>, Gaekwad's Oriental Series 23, Baroda 1948, pp. 81–82.</li>
+          <li>Pūrṇānanda, <em>Ṣaṭcakranirūpaṇa</em>, in Arthur Avalon, <em>The Serpent Power</em>, London: Luzac, 1919.</li>
+          <li><em>Pāṇinīya Śikṣā</em>, ed. Manomohan Ghosh, Calcutta 1938 (Ṛk recension, vv. 32–33, 41–42, 52); <em>Taittirīya Upaniṣad</em> 1.2; <em>Maitrāyaṇī Upaniṣad</em> 6.22; Bhartṛhari, <em>Vākyapadīya</em> 1.1; <em>Śiva Sūtra</em> 1.4; <em>Devī Māhātmya</em> 8.13–21; Śaṅkara (attr.), <em>Annapūrṇā Stotram</em>.</li>
+        </ul>
+      </details>
+    </div>"""
+
+
 def build_maatrika_index():
     ds = maatrika["devatas"]
     card = lambda d: (f'<a class="mp-card" href="/maatrika-peetha/{d["slug"]}/">'
@@ -1040,7 +1134,7 @@ def build_maatrika_index():
         <h1>Pañcāśat Pīṭha Rahasyam</h1>
         <p class="mp-lead"><em>The Secret of the Fifty Seats.</em> The prayers that invoke the <strong>Mātṛkā goddesses</strong> — the akṣara-devatās who preside over each letter of the Saṃskṛta alphabet — transliterated into Kannada script for clearer pronunciation, and readable here in Devanagari too.</p>
         <div class="mp-actions">{_mp_toggle()}</div>
-        <p class="mp-actions"><a class="mp-btn" href="#letters">Read letter by letter ↓</a></p>
+        <p class="mp-actions"><a class="mp-btn" href="#letters">Read letter by letter ↓</a> <a class="mp-btn ghost" href="#why">Why read this?</a> <a class="mp-btn ghost" href="#sources">Sources</a></p>
         <p class="mp-actions mp-dl"><a class="mp-btn ghost" href="{MP_PDF}" download>⬇ <span lang="kn">ಕನ್ನಡ</span> PDF — the original book ({_mp_pdf_size()})</a>
           {f'<a class="mp-btn ghost" href="{MP_PDF_DEV}" download>⬇ <span lang="hi">देवनागरी</span> PDF — Saṃskṛta edition ({_mp_pdf_size(MP_PDF_DEV)})</a>' if _mp_has_dev() else ''}</p>
       </div>
@@ -1053,6 +1147,9 @@ def build_maatrika_index():
       <h2>The fifty seats</h2>
       <p>The pīṭhas come from the story of Satī. When she gave up her body at her father Dakṣa's sacrifice, Śiva wandered the worlds carrying it; Viṣṇu's discus cut the body apart, and wherever a part of it fell a pīṭha arose. The verses of this book tie the letters to these seats. <span lang="sa-Knda" class="kn-inline kn-t">ಅ</span><span lang="sa-Deva" class="kn-inline dv-t">अ</span> arises at Kāmarūpa, called the first pīṭha; <span lang="sa-Knda" class="kn-inline kn-t">ಋ</span><span lang="sa-Deva" class="kn-inline dv-t">ऋ</span> at Pūrṇagiri, where her nose fell; <span lang="sa-Knda" class="kn-inline kn-t">ೠ</span><span lang="sa-Deva" class="kn-inline dv-t">ॠ</span> at Arbudācala; <span lang="sa-Knda" class="kn-inline kn-t">ಕ</span><span lang="sa-Deva" class="kn-inline dv-t">क</span> at Śrīpīṭha, where her head fell; and the last letter, <span lang="sa-Knda" class="kn-inline kn-t">ಕ್ಷ</span><span lang="sa-Deva" class="kn-inline dv-t">क्ष</span>, at Chatrapīṭha, where her braided hair fell. The title speaks of <em>fifty</em> — pañcāśat, the traditional count of the mātṛkā letters; the book's sequence runs to fifty-one, from <span lang="sa-Knda" class="kn-inline kn-t">ಅ</span><span lang="sa-Deva" class="kn-inline dv-t">अ</span> to <span lang="sa-Knda" class="kn-inline kn-t">ಕ್ಷ</span><span lang="sa-Deva" class="kn-inline dv-t">क्ष</span>, and includes <span lang="sa-Knda" class="kn-inline kn-t">ಳ</span><span lang="sa-Deva" class="kn-inline dv-t">ळ</span>.</p>
 
+    </div>
+    {_mp_why()}
+    <div class="prose mp-intro">
       <h2>What each letter's page holds</h2>
       <ol class="mp-what">
         <li><strong>Her names and bīja.</strong> Every section opens with the formula <em>mātṛkā-pīṭha-rūpiṇī</em> — "she who has the form of the letter's seat" — then the goddess's names (often two, such as Amṛtā and Ajāmukhī for <span lang="sa-Knda" class="kn-inline kn-t">ಅ</span><span lang="sa-Deva" class="kn-inline dv-t">अ</span>) and her seed-syllable, the <em>bīja</em>: <span lang="sa-Knda" class="kn-inline kn-t">ಅಂ, ಕಂ, ಹಂ</span><span lang="sa-Deva" class="kn-inline dv-t">अं, कं, हं</span>…</li>
@@ -1080,12 +1177,13 @@ def build_maatrika_index():
       <div class="panel-head"><h2>Reading Saṃskṛta in either script</h2></div>
       <ul class="mp-notes">
         <li>The verses are Saṃskṛta; only the script changes. Read every syllable exactly as written — nothing is silent, and every vowel has its full length.</li>
-        <li>{D("ಙ ಞ ಣ ನ ಮ")} are the five nasals. Before a consonant the book often writes the nasal of that consonant's own class ({D("ಪಞ್ಚ")}, {D("ಶಙ್ಕರ")}) where an anusvāra ({D("ಂ")}) could also be written — both are pronounced the same way.</li>
+        <li>{D("ಙ ಞ ಣ ನ ಮ")} are the five nasals. As Saṃskṛta orthography requires, a nasal before a stop is written here as that stop's own class nasal ({D("ಪಞ್ಚಾಶತ್")}, {D("ಶಙ್ಕರ")}, {D("ಜಗದಮ್ಬಾ")}), and a word-final {D("ಂ")} before a vowel as {D("ಮ್")} ({D("ಜಗದಮ್ಬಾರ್ಪಣಮ್ ಅಸ್ತು")}). The printed Kannada book often uses the anusvāra {D("ಂ")} in such places; bīja syllables such as {D("ಅಂ ಓಂ ಹ್ರೀಂ")} keep it.</li>
         <li>{D("ಂ")} is the anusvāra, {D("ಃ")} the visarga (a soft breath echoing the vowel before it), and {D("ಽ")} the avagraha, marking an elided "a".</li>
         <li>{D("।")} ends a half-verse, {D("॥")} a full verse.</li>
       </ul>
     </div>
 
+    {_mp_sources()}
     <div class="panel">
       <div class="panel-head"><h2>About the book</h2></div>
       <p>The book grew from a Tamil booklet on the Śrī Mātṛkā Pīṭhas published by the Śrī Kāñcī Kāmakoṭi Sevā Trust, Ahmedabad. The Śaṅkarācāryas of the Kāñcī Kāmakoṭi Pīṭha — Śrī Jayendra Sarasvatī and Śrī Śaṅkara Vijayendra Sarasvatī — asked that the passages on the fifty pīṭhas, scattered through the mantra and tantra texts and the Purāṇas, be gathered in one place and published.</p>

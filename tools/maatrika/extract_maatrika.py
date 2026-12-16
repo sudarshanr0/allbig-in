@@ -107,6 +107,45 @@ def apply_corrections(devatas, preface):
         arr[k] = arr[k].replace(wrong, new, 1); n_done += 1
     print('applied', n_done, 'corrections')
 
+# ------------------------------------------------------------------ Saṃskṛta nasal orthography
+_CLASS_NASAL = {c: n for grp, n in (('ಕಖಗಘಙ', 'ಙ'), ('ಚಛಜಝಞ', 'ಞ'), ('ಟಠಡಢಣ', 'ಣ'), ('ತಥದಧನ', 'ನ'), ('ಪಫಬಭಮ', 'ಮ'))
+                for c in grp}
+
+def _syllables(w):
+    return sum(1 for i, c in enumerate(w) if ('\u0c95' <= c <= '\u0cb9' or '\u0c85' <= c <= '\u0c94' or c in 'ೠೡ')
+               and not (i + 1 < len(w) and w[i + 1] == '್'))
+
+def class_nasals(t, next_line=''):
+    """Author's rule (2026-12-16): inside a word, anusvāra before a stop is written as that stop's
+    own class nasal (ಪಂಚಾಶತ್ → ಪಞ್ಚಾಶತ್, ಜಗದಂಬಾ → ಜಗದಮ್ಬಾ); a word-final anusvāra before a vowel is
+    written ಮ್ (ಜಗದಮ್ಬಾರ್ಪಣಮ್ ಅಸ್ತು). Untouched: one-syllable bījas (ಅಂ ಓಂ ಹ್ರೀಂ ಕಂ …), anusvāra before
+    ಯ ರ ಲ ವ ಶ ಷ ಸ ಹ, anusvāra across a space before a consonant, and ಅಂಕಾರ (the name of the letter aṃ)."""
+    t = re.sub(r'(?<!ಅ)ಂ(?=([ಕ-ನಪ-ಮ]))', lambda m: _CLASS_NASAL[m.group(1)] + '್', t)
+    t = re.sub(r'ಅಂ(?=([ಕ-ನಪ-ಮ]))(?!ಕಾರ)', lambda m: 'ಅ' + _CLASS_NASAL[m.group(1)] + '್', t)
+    fin = lambda w: w[:-1] + 'ಮ್' if _syllables(w) >= 2 else w
+    t = re.sub(r'(\S+ಂ)(\s+)(?=[ಅ-ಔೠೡ])', lambda m: fin(m.group(1)) + m.group(2), t)
+    if t.endswith('ಂ') and re.match(r'[ಅ-ಔೠೡ]', next_line or ''):
+        head, _, last = t.rpartition(' ')
+        t = (head + ' ' if head else '') + fin(last)
+    return t
+
+def apply_class_nasals(devatas, preface):
+    n = 0
+    def fix(arr):
+        nonlocal n
+        for k in range(len(arr)):
+            new = class_nasals(arr[k], arr[k + 1] if k + 1 < len(arr) else '')
+            if new != arr[k]: arr[k] = new; n += 1
+    for d in devatas:
+        fix(d['intro'])
+        flat = [(si, li) for si, st in enumerate(d['stanzas']) for li in range(len(st))]
+        for j, (si, li) in enumerate(flat):        # the next line may begin the next stanza
+            nxt = d['stanzas'][flat[j + 1][0]][flat[j + 1][1]] if j + 1 < len(flat) else ''
+            new = class_nasals(d['stanzas'][si][li], nxt)
+            if new != d['stanzas'][si][li]: d['stanzas'][si][li] = new; n += 1
+    fix(preface)
+    print('class nasals: changed', n, 'lines')
+
 def run(cmd, **kw):
     return subprocess.run(cmd, check=True, **kw)
 
@@ -224,6 +263,7 @@ def build(lines, images, pdf, work):
             page=head['p'],
         ))
     apply_corrections(devatas, front['preface'])
+    apply_class_nasals(devatas, front['preface'])
     for d in devatas:   # names follow the (possibly corrected) intro
         names = re.sub(r'ಮಾತೃಕಾಪೀಠ\s*ರೂಪಿಣೀ', ' ', ' '.join(d['intro']))
         toks = [t for t in names.split() if not re.fullmatch(r'%s[ಂಃ]?\.?' % re.escape(d['akshara']), t)

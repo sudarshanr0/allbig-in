@@ -79,7 +79,7 @@ h2 { text-align: center; font-size: 17pt; margin: 0 0 14pt; font-weight: 700; co
 .note { font-size: 9.5pt; color: #555; text-align: center; line-height: 1.5; margin-top: 18pt; }
 """
 
-COLOPHON_START = 'ಇತಿ ಶ್ರೀ ಪಂಚಾಶತ್ ಪೀಠ ರಹಸ್ಯಮ್ ಸಮಾಪ್ತಮ್'
+COLOPHON_START = 'ಇತಿ ಶ್ರೀ ಪ'   # ಇತಿ ಶ್ರೀ ಪಞ್ಚಾಶತ್ ಪೀಠ ರಹಸ್ಯಮ್ ಸಮಾಪ್ತಮ್
 
 def section_html(x):
     intro = x['intro']
@@ -88,9 +88,11 @@ def section_html(x):
     tail = []
     if x['n'] == 51:   # the colophon is printed on its own page
         flat = [l for st in stanzas for l in st]
-        if COLOPHON_START in flat:
-            k = flat.index(COLOPHON_START)
+        k = next((i for i, l in enumerate(flat) if l.startswith(COLOPHON_START)), None)
+        if k is not None:
             tail = flat[k:]
+            if len(tail) >= 2 and tail[-1] == 'ಅಸ್ತು':   # "ಜಗದಮ್ಬಾರ್ಪಣಮ್ ಅಸ್ತು" reads as one line
+                tail = tail[:-2] + [tail[-2] + ' ' + tail[-1]]
             # rebuild stanzas without the colophon lines
             keep, cnt = [], 0
             for st in stanzas:
