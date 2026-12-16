@@ -1174,5 +1174,26 @@
   "wrong": "भारभूतित्रिविक्रमः",
   "proposed": "भारभूतिस्त्रिविक्रमः",
   "reason": "Final pass (2026-12-16): the book drops स्; Mantrābhidhāna v.5 and the book's own 7.3.1 read भारभूतिस्त्रिविक्रमः."
+ },
+ {
+  "no": "U4",
+  "id": "9.i2",
+  "wrong": "लृकारदेवी",
+  "proposed": "लृकारादेवी",
+  "reason": "Author (2026-12-16): feminine -ā, as ॠकारा/ॡकारा."
+ },
+ {
+  "no": "U5",
+  "id": "14.i2",
+  "wrong": "अघोरदेवी",
+  "proposed": "अघोरादेवी",
+  "reason": "Author (2026-12-16): अघोरा देवी (feminine)."
+ },
+ {
+  "no": "U6",
+  "id": "33.i2",
+  "wrong": "नीलकण्ठ सरस्वती",
+  "proposed": "नीलकण्ठा सरस्वती",
+  "reason": "Feminine -ā per the author's rule; the book's own dhyāna verse reads नील कण्ठा सरस्वती."
  }
 ]

@@ -297,6 +297,7 @@ def build(lines, images, pdf, work):
                 names = ' '.join(w[:k] + ['–'] + w[k:])
             elif len(w) == 2 and w[1] != 'ದೇವೀ':
                 names = f'{w[0]} – {w[1]}'
+        names = re.sub(r'(?<=\S)ದೇವೀ', ' ದೇವೀ', names)   # author's style: ಚಣ್ಡಾ ದೇವೀ, not ಚಣ್ಡಾದೇವೀ
         d['names'], d['names_iast'] = names, iast(names)
     # cover art: the (portrait) goddess image on page 1, kept in colour
     if 1 in images:

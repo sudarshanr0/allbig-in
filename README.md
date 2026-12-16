@@ -234,7 +234,7 @@ the book's line-break hyphens in verse lines joined (`tidy_verse`), and goddess-
 `TB()` in build.py; switched by `<html data-lang>`), independent of the verse-script switch
 (`data-script`). Both are remembered in localStorage (`mpLang`, `mpScript`).
 
-**Devanagari edition PDF:** `python3 tools/maatrika/make_sanskrit_pdf.py "/path/to/book.pdf"`
+**Typeset PDF editions:** `python3 tools/maatrika/make_sanskrit_pdf.py "/path/to/book.pdf" dev` (Devanagari) and `… kn` (our Kannada edition, `site/downloads/panchaashat-peetha-rahasyam-kannada.pdf`, front matter in `tools/maatrika/kannada_front.json`)
 typesets `site/downloads/panchaashat-peetha-rahasyam-devanagari.pdf` with headless Google Chrome
 (Noto Serif Devanagari) and writes `site/data/maatrika_devanagari_pages.json` (section → PDF page,
 used for the per-letter links). Front-matter wording is in `tools/maatrika/devanagari_front.json`.

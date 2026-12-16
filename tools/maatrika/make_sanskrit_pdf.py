@@ -1,25 +1,33 @@
 #!/usr/bin/env python3
-"""Typeset the Devanagari (Saṃskṛta) edition of Pañcāśat Pīṭha Rahasyam as a PDF.
+"""Typeset our editions of Pañcāśat Pīṭha Rahasyam as PDFs: Devanagari (Saṃskṛta) and Kannada.
 
 Usage (repo root):
-    python3 tools/maatrika/make_sanskrit_pdf.py "/path/to/original kannada book.pdf"
+    python3 tools/maatrika/make_sanskrit_pdf.py "/path/to/original kannada book.pdf" [dev|kn]
 
 Reads site/data/maatrika.json (already decoded + corrected by extract_maatrika.py), converts the
 Kannada text letter for letter to Devanagari, lays it out like the Kannada book (same 7.25 × 10.5 in
 page, ornamental border, one section per letter with its dhyāna drawing) and prints it with headless
 Google Chrome. Two passes: the second fills in the contents page numbers found in the first.
-Writes site/downloads/panchaashat-peetha-rahasyam-devanagari.pdf.
+Writes site/downloads/panchaashat-peetha-rahasyam-devanagari.pdf (dev, default) or
+site/downloads/panchaashat-peetha-rahasyam-kannada.pdf (kn), plus a section -> page map for each.
 """
 import os, re, sys, html, json, shutil, subprocess, tempfile, unicodedata
 from PIL import Image
 
-OUT = 'site/downloads/panchaashat-peetha-rahasyam-devanagari.pdf'
 DATA = 'site/data/maatrika.json'
 IMG = os.path.abspath('site/maatrika/img')
 CHROME = shutil.which('google-chrome') or shutil.which('google-chrome-stable') or shutil.which('chromium')
 esc = html.escape
-DEV_DIGITS = '०१२३४५६७८९'
-dnum = lambda n: ''.join(DEV_DIGITS[int(c)] for c in str(n))
+EDITIONS = {
+    'dev': dict(out='site/downloads/panchaashat-peetha-rahasyam-devanagari.pdf',
+                pages='site/data/maatrika_devanagari_pages.json', front='devanagari_front.json',
+                font='Noto Serif Devanagari', counter='devanagari', digits='०१२३४५६७८९', lang='sa-Deva'),
+    'kn': dict(out='site/downloads/panchaashat-peetha-rahasyam-kannada.pdf',
+               pages='site/data/maatrika_kannada_pages.json', front='kannada_front.json',
+               font='Noto Serif Kannada', counter='kannada', digits='೦೧೨೩೪೫೬೭೮೯', lang='sa-Knda'),
+}
+ED = EDITIONS['dev']
+dnum = lambda n: ''.join(ED['digits'][int(c)] for c in str(n))
 
 def to_deva(s):
     out = []
@@ -31,15 +39,18 @@ def to_deva(s):
         else: out.append(ch)
     return unicodedata.normalize('NFC', ''.join(out))
 
-# Front-matter text for this edition (Devanagari). Kept here so it can be edited directly.
-CREDITS = json.load(open(os.path.join(os.path.dirname(__file__), 'devanagari_front.json'), encoding='utf-8'))
+def conv(s):
+    """The edition's script: Devanagari (letter-for-letter from the Kannada) or the Kannada itself."""
+    return to_deva(s) if ED['lang'] == 'sa-Deva' else unicodedata.normalize('NFC', s or '')
+
+CREDITS = None   # front matter of the chosen edition, loaded in main()
 
 CSS = r"""
 @page { size: 7.25in 10.5in; margin: 0.42in 0.4in 0.5in 0.4in;
-  @bottom-center { content: counter(page, devanagari); font-family: 'Noto Serif Devanagari'; font-size: 10pt; color: #555; } }
+  @bottom-center { content: counter(page, COUNTER); font-family: 'FONT'; font-size: 10pt; color: #555; } }
 @page cover { @bottom-center { content: none; } }
 @page blank { @bottom-center { content: none; } }
-html { font-family: 'Noto Serif Devanagari', serif; color: #1a1a1a; }
+html { font-family: 'FONT', serif; color: #1a1a1a; }
 body { margin: 0; font-size: 13pt; line-height: 1.75; }
 .frame { position: fixed; inset: 1pt; border: 2.2pt solid #7a5a1c;
   outline: 0.6pt solid #7a5a1c; outline-offset: -5pt; pointer-events: none; }
@@ -97,19 +108,19 @@ def section_html(x):
                 tail = tail[:-2] + [tail[-2] + ' ' + tail[-1]]
             continue
         if v['kind'] == 'mantra':
-            parts.append('<div class="mantra">' + ''.join(f'<span>{esc(to_deva(l))}</span>' for l in v['lines']) + '</div>')
+            parts.append('<div class="mantra">' + ''.join(f'<span>{esc(conv(l))}</span>' for l in v['lines']) + '</div>')
             continue
-        lines = [re.sub(r'\s*[।॥]+\s*$', '', to_deva(l)) for l in v['lines']]
+        lines = [re.sub(r'\s*[।॥]+\s*$', '', conv(l)) for l in v['lines']]
         spans = ''.join(f'<span class="l">{esc(l)}' + ('&nbsp;।' if i < len(lines) - 1 else
                         f'&nbsp;<span class="vn">॥&nbsp;{dnum(v["n"])}&nbsp;॥</span>') + '</span>'
                         for i, l in enumerate(lines))
         parts.append(f'<div class="sl">{spans}</div>')
     sts = '<div class="verses">' + ''.join(parts) + '</div>'
     h = (f'<section class="sec" id="s{x["n"]}">'
-         f'<div class="hd">{esc(to_deva(x["heading"]))}</div>'
-         f'<p class="rp">मातृकापीठ रूपिणी</p>'
-         f'<p class="nm">{esc(to_deva(x["names"]))}</p>'
-         + (f'<div class="bija">{esc(to_deva(bija))}</div>' if bija else '') +
+         f'<div class="hd">{esc(conv(x["heading"]))}</div>'
+         f'<p class="rp">{esc(conv("ಮಾತೃಕಾಪೀಠ ರೂಪಿಣೀ"))}</p>'
+         f'<p class="nm">{esc(conv(x["names"]))}</p>'
+         + (f'<div class="bija">{esc(conv(bija))}</div>' if bija else '') +
          f'<figure><img src="file://{IMG}/{x["img"]}"></figure>{sts}</section>')
     return h, tail
 
@@ -121,9 +132,9 @@ def build_html(d, pages=None, art=None):
         secs.append(h)
         if tail: colophon = tail
     toc = ''.join(
-        f'<div><span class="t">{esc(to_deva(x["heading"]))}</span><span class="dots"></span>'
-        f'<span>{dnum(pages[x["n"]]) if pages else "००"}</span></div>' for x in d['devatas'])
-    pre = ''.join(f'<p>{esc(to_deva(l))}</p>' for l in front['preface'][2:])   # [0]=invocation, [1]=heading
+        f'<div><span class="t">{esc(conv(x["heading"]))}</span><span class="dots"></span>'
+        f'<span>{dnum(pages[x["n"]]) if pages else dnum(0)}</span></div>' for x in d['devatas'])
+    pre = ''.join(f'<p>{esc(conv(l))}</p>' for l in front['preface'][2:])   # [0]=invocation, [1]=heading
     C = CREDITS
     def blk(b):
         img = f'<img src="file://{art[b["photo"]]}"><br>' if b.get('photo') and art and art.get(b['photo']) else ''
@@ -132,8 +143,9 @@ def build_html(d, pages=None, art=None):
     credits = ''.join(blk(b) for b in C['credits'])
     om = f'<img class="om" src="file://{art["om"]}">' if art and art.get('om') else ''
     cover_img = f'<img class="dev" src="file://{IMG}/cover.jpg">'
-    return f"""<!DOCTYPE html><html lang="sa"><head><meta charset="utf-8"><title>पञ्चाशत् पीठ रहस्यम्</title>
-<style>{CSS}</style></head><body>
+    css = CSS.replace('FONT', ED['font']).replace('COUNTER', ED['counter'])
+    return f"""<!DOCTYPE html><html lang="{ED['lang']}"><head><meta charset="utf-8"><title>{esc(C['title'])}</title>
+<style>{css}</style></head><body>
 <div class="wrap">
 <div class="frame"><i class="tl">✻</i><i class="tr">✻</i><i class="bl">✻</i><i class="br">✻</i></div>
 <div class="cover">
@@ -141,13 +153,13 @@ def build_html(d, pages=None, art=None):
   <div class="art">{om}{cover_img}</div>
   <div><div class="by">{esc(C['authors'])}</div><div class="ed">{esc(C['edition'])}</div></div>
 </div>
-<div class="page preface"><div class="invoc">{esc(to_deva(front['preface'][0]))}</div>
-  <h2>{esc(to_deva(front['preface'][1]))}</h2>{pre}</div>
+<div class="page preface"><div class="invoc">{esc(conv(front['preface'][0]))}</div>
+  <h2>{esc(conv(front['preface'][1]))}</h2>{pre}</div>
 <div class="page credits">{credits}</div>
 <div class="page"><h2>{esc(C['toc_title'])}</h2><div class="toc">{toc}</div>
   <div class="note">{esc(C['note'])}</div></div>
 {''.join(secs)}
-<div class="colophon">{'<br>'.join(esc(to_deva(l)) for l in colophon)}</div>
+<div class="colophon">{'<br>'.join(esc(conv(l)) for l in colophon)}</div>
 </div></body></html>"""
 
 def chrome_pdf(html_path, pdf_path):
@@ -160,9 +172,9 @@ def find_pages(pdf_path, d):
     txt = subprocess.run(['pdftotext', '-layout', pdf_path, '-'], capture_output=True, text=True).stdout
     pages = txt.split('\f')
     found = {}
-    toc = next(i for i, pg in enumerate(pages, 1) if 'विषयसूची' in pg)
+    toc = next(i for i, pg in enumerate(pages, 1) if CREDITS['toc_title'].replace(' ', '') in pg.replace(' ', ''))
     for x in d['devatas']:
-        head = to_deva(x['heading']).replace(' ', '')
+        head = conv(x['heading']).replace(' ', '')
         for i, pg in enumerate(pages, 1):
             if i <= toc: continue
             if head in pg.replace(' ', ''):
@@ -176,7 +188,11 @@ def crop(pdf, page, box, out, dpi=200):
     im.crop(tuple(int(v * k) for v in box)).save(out); os.remove(tmp + '.png')
     return out
 
-def main(src_pdf):
+def main(src_pdf, edition='dev'):
+    global ED, CREDITS
+    ED = EDITIONS[edition]
+    CREDITS = json.load(open(os.path.join(os.path.dirname(__file__), ED['front']), encoding='utf-8'))
+    OUT = ED['out']
     d = json.load(open(DATA, encoding='utf-8'))
     work = tempfile.mkdtemp(prefix='mp-deva-')
     try:
@@ -191,13 +207,12 @@ def main(src_pdf):
         if missing: print('WARNING: headings not found for', missing)
         open(h, 'w', encoding='utf-8').write(build_html(d, pages, art))
         chrome_pdf(h, os.path.abspath(OUT))
-        shutil.copy(h, os.path.join(os.path.dirname(OUT), '..', '..', 'tools', 'maatrika', 'last_devanagari_build.html')) if os.environ.get('KEEP_HTML') else None
         final = find_pages(os.path.abspath(OUT), d)
-        json.dump({str(k): v for k, v in sorted(final.items())}, open('site/data/maatrika_devanagari_pages.json', 'w'), indent=0)
+        json.dump({str(k): v for k, v in sorted(final.items())}, open(ED['pages'], 'w'), indent=0)
         n = subprocess.run(['pdfinfo', OUT], capture_output=True, text=True).stdout
         print('wrote', OUT, re.search(r'Pages:\s+(\d+)', n).group(1), 'pages,', f'{os.path.getsize(OUT)/1048576:.1f} MB')
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'dev')
