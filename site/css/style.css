@@ -473,3 +473,23 @@ h1.mp-names { font-family: var(--kn); font-size: clamp(22px, 4.4vw, 30px); line-
   .mp-btn { color: #141311; }
   .mp-btn.ghost { color: var(--krishna); }
 }
+
+/* Mātṛkā Pīṭha — Kannada / Devanagari toggle */
+[lang="sa-Deva"] { font-family: var(--dev) !important; }
+html:not([data-script="dev"]) .dv-t { display: none !important; }
+html[data-script="dev"] .kn-t { display: none !important; }
+.kn-inline { font-size: 1.08em; }
+.mp-script { display: inline-flex; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--panel); }
+.mp-script button { font-size: 14px; padding: 5px 14px; border: 0; background: transparent; color: var(--muted); cursor: pointer; line-height: 1.5; }
+.mp-script button[lang="kn"] { font-family: var(--kn); }
+.mp-script button[lang="hi"] { font-family: var(--dev); }
+.mp-script button[aria-pressed="true"] { background: var(--krishna); color: #fff; }
+.mp-script-bar { display: flex; justify-content: flex-end; margin-top: 30px; }
+.crumbs .mp-script button { font-size: 13px; padding: 3px 11px; }
+.mp-intro { margin-top: 10px; }
+.mp-intro h2 { margin-top: 28px; }
+.mp-what { margin: 0 0 14px 22px; }
+.mp-what li { margin-bottom: 10px; }
+.mp-preface p { margin-top: 12px; font-size: 17px; line-height: 1.9; }
+@media (prefers-color-scheme: dark) { .mp-script button[aria-pressed="true"] { color: #141311; } }
+@media (max-width: 600px) { .mp-script-bar { justify-content: center; } }

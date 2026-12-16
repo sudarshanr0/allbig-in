@@ -14,7 +14,7 @@ and JSON-LD structured data. No dependencies — pure Python 3.
 Usage:  python3 build.py            (outputs to dist/)
         SITE_URL=https://allbig.in python3 build.py
 """
-import json, os, re, shutil, html, hashlib
+import json, os, re, shutil, html, hashlib, unicodedata
 
 DATA = "site/data"
 DIST = os.environ.get("DIST_DIR", "dist")
@@ -107,6 +107,7 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra=""):
     {nav("/qna/","Q&amp;A","qna")}
     {nav("/verses-index/","Index","index")}
     {nav("/pronunciation/","Chanting","pron")}
+    {nav("/maatrika-peetha/","Mātṛkā Pīṭha","maatrika")}
     {nav("/buy/","Books","buy")}
     {nav("/reading-room/","Reading Room","reading")}
     {nav("/help/","Help &amp; FAQ","help")}
@@ -951,8 +952,46 @@ def build_reading_room():
 
 # ---------------------------------------------------------------- Mātṛkā Pīṭha (Pañcāśat Pīṭha Rahasyam)
 MP_PDF = "/downloads/panchaashat-peetha-rahasyam.pdf"
-MP_FONT = ('<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;600&display=swap" '
-           'rel="stylesheet">')
+# Kannada font + set the reader's chosen script before first paint (no flash)
+MP_HEAD = ('<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;600&display=swap" '
+           'rel="stylesheet">\n<script>try{if(localStorage.getItem("mpScript")==="dev")'
+           'document.documentElement.setAttribute("data-script","dev")}catch(e){}</script>')
+MP_TOGGLE_JS = """<script>(function(){
+  var root=document.documentElement;
+  function sync(){var dev=root.getAttribute("data-script")==="dev";
+    document.querySelectorAll(".mp-script button").forEach(function(b){
+      b.setAttribute("aria-pressed", String((b.dataset.s==="dev")===dev));});}
+  document.querySelectorAll(".mp-script button").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(b.dataset.s==="dev")root.setAttribute("data-script","dev");else root.removeAttribute("data-script");
+      try{localStorage.setItem("mpScript",b.dataset.s);}catch(e){}
+      sync();});});
+  sync();})();</script>"""
+
+def to_deva(s):
+    """Kannada -> Devanagari. For Saṃskṛta the two Unicode blocks correspond letter for letter
+    (Kannada = Devanagari + 0x380). The book's Sanskrit uses only long ಏ/ಓ/ೇ/ೋ, so no short-e/o
+    ambiguity arises (checked: none occur in the verses)."""
+    out = []
+    for ch in s or "":
+        o = ord(ch)
+        if ch == 'ೆ': out.append('े')
+        elif ch == 'ೊ': out.append('ो')
+        elif ch == 'ಎ': out.append('ए')
+        elif ch == 'ಒ': out.append('ओ')
+        elif 0x0C80 <= o <= 0x0CFF: out.append(chr(o - 0x380))
+        else: out.append(ch)
+    return unicodedata.normalize("NFC", "".join(out))
+
+def _dual(s, cls="", tag="span"):
+    c = f" {cls}" if cls else ""
+    return (f'<{tag} class="kn-t{c}" lang="sa-Knda">{esc(s)}</{tag}>'
+            f'<{tag} class="dv-t{c}" lang="sa-Deva">{esc(to_deva(s))}</{tag}>')
+
+def _mp_toggle():
+    return ('<div class="mp-script" role="group" aria-label="Script for the Saṃskṛta text">'
+            '<button type="button" data-s="kn" aria-pressed="true" lang="kn">ಕನ್ನಡ</button>'
+            '<button type="button" data-s="dev" aria-pressed="false" lang="hi">देवनागरी</button></div>')
 
 def _mp_pdf_size():
     f = "site" + MP_PDF
@@ -968,46 +1007,74 @@ def _mp_bija(d):
 def _mp_letterbar(cur=None):
     return "".join(
         f'<a href="/maatrika-peetha/{d["slug"]}/"{" aria-current=page" if d["slug"] == cur else ""} '
-        f'title="{esc(_mp_cap(d["names_iast"]))}">{esc(d["akshara"])}</a>' for d in maatrika["devatas"])
+        f'title="{esc(_mp_cap(d["names_iast"]))}">{_dual(d["akshara"])}</a>' for d in maatrika["devatas"])
+
+def _mp_verses(stanzas):
+    return "".join('<div class="mp-stanza">' + "".join(f'<span>{esc(l)}</span>' for l in st) + '</div>'
+                   for st in stanzas)
 
 def build_maatrika_index():
     ds = maatrika["devatas"]
     card = lambda d: (f'<a class="mp-card" href="/maatrika-peetha/{d["slug"]}/">'
-                      f'<span class="mp-n">{d["n"]}</span><span class="mp-ak" lang="sa-Knda">{esc(d["akshara"])}</span>'
-                      f'<span class="mp-nm" lang="sa-Knda">{esc(d["names"])}</span>'
+                      f'<span class="mp-n">{d["n"]}</span>{_dual(d["akshara"], "mp-ak")}'
+                      f'{_dual(d["names"], "mp-nm")}'
                       f'<span class="mp-ia">{esc(d["names_iast"])}</span></a>')
     vowels = "".join(card(d) for d in ds[:16])
     cons = "".join(card(d) for d in ds[16:])
-    front = maatrika["front"]
-    preface = "<br>".join(esc(l) for l in front["preface"])
+    pre = maatrika["front"]["preface"]
+    preface = (f'<p class="kn-t" lang="sa-Knda">{"<br>".join(esc(l) for l in pre)}</p>'
+               f'<p class="dv-t" lang="sa-Deva">{"<br>".join(esc(to_deva(l)) for l in pre)}</p>')
+    D = lambda s: _dual(s, "kn-inline")        # inline Saṃskṛta example in either script
     body = f"""
     <div class="mp-hero">
       <img class="mp-cover" src="/maatrika-peetha/img/cover.jpg" width="401" height="496" alt="The Goddess seated on a lotus — cover image of Pañcāśat Pīṭha Rahasyam">
       <div>
-        <div class="mp-title" lang="sa-Knda">ಪಞ್ಚಾಶತ್ ಪೀಠ ರಹಸ್ಯಮ್</div>
+        <div class="mp-title">{_dual("ಪಞ್ಚಾಶತ್ ಪೀಠ ರಹಸ್ಯಮ್")}</div>
         <h1>Pañcāśat Pīṭha Rahasyam</h1>
-        <p class="mp-lead">The Kannada transliteration of the prayers that invoke the <strong>Mātṛkā goddesses</strong> — the akṣara-devatās who preside over each letter of the Saṃskṛta alphabet — set in Kannada script for clearer pronunciation.</p>
+        <p class="mp-lead"><em>The Secret of the Fifty Seats.</em> The prayers that invoke the <strong>Mātṛkā goddesses</strong> — the akṣara-devatās who preside over each letter of the Saṃskṛta alphabet — transliterated into Kannada script for clearer pronunciation, and readable here in Devanagari too.</p>
+        <div class="mp-actions">{_mp_toggle()}</div>
         <p class="mp-actions"><a class="mp-btn" href="#letters">Read letter by letter ↓</a>
           <a class="mp-btn ghost" href="{MP_PDF}" download>Download the book (PDF, {_mp_pdf_size()})</a></p>
       </div>
     </div>
 
-    <div class="prose">
-      <p>Each of the fifty-one letters, from <span lang="sa-Knda" class="kn">ಅ</span> to <span lang="sa-Knda" class="kn">ಕ್ಷ</span>, is a <em>pīṭha</em> — a seat of the Goddess — and has a devatā who rules it. Every letter has its own page here: the devatā's names and <em>bīja</em>, the dhyāna drawing of her form, and the verses as printed in the book — her form and emblems, the many names the tantras give the letter, and the pīṭha where it arose.</p>
+    <div class="prose mp-intro">
+      <h2>The letters as mothers</h2>
+      <p>In the tantric traditions the letters of the alphabet are not mere signs. They are the <em>mātṛkās</em> — literally "little mothers" — because every mantra, every word and every meaning is born from them. Each letter has a goddess who presides over it, an <em>akṣara-devatā</em> or <em>yoginī</em>, and a <em>pīṭha</em>: a seat on earth where her power is held to be especially present. To pronounce a letter correctly is, in this view, to call on that goddess by her own sound.</p>
+
+      <h2>The fifty seats</h2>
+      <p>The pīṭhas come from the story of Satī. When she gave up her body at her father Dakṣa's sacrifice, Śiva wandered the worlds carrying it; Viṣṇu's discus cut the body apart, and wherever a part of it fell a pīṭha arose. The verses of this book tie the letters to these seats. <span lang="sa-Knda" class="kn-inline kn-t">ಅ</span><span lang="sa-Deva" class="kn-inline dv-t">अ</span> arises at Kāmarūpa, called the first pīṭha; <span lang="sa-Knda" class="kn-inline kn-t">ಋ</span><span lang="sa-Deva" class="kn-inline dv-t">ऋ</span> at Pūrṇagiri, where her nose fell; <span lang="sa-Knda" class="kn-inline kn-t">ೠ</span><span lang="sa-Deva" class="kn-inline dv-t">ॠ</span> at Arbudācala; <span lang="sa-Knda" class="kn-inline kn-t">ಕ</span><span lang="sa-Deva" class="kn-inline dv-t">क</span> at Śrīpīṭha, where her head fell; and the last letter, <span lang="sa-Knda" class="kn-inline kn-t">ಕ್ಷ</span><span lang="sa-Deva" class="kn-inline dv-t">क्ष</span>, at Chatrapīṭha, where her braided hair fell. The title speaks of <em>fifty</em> — pañcāśat, the traditional count of the mātṛkā letters; the book's sequence runs to fifty-one, from <span lang="sa-Knda" class="kn-inline kn-t">ಅ</span><span lang="sa-Deva" class="kn-inline dv-t">अ</span> to <span lang="sa-Knda" class="kn-inline kn-t">ಕ್ಷ</span><span lang="sa-Deva" class="kn-inline dv-t">क्ष</span>, and includes <span lang="sa-Knda" class="kn-inline kn-t">ಳ</span><span lang="sa-Deva" class="kn-inline dv-t">ळ</span>.</p>
+
+      <h2>What each letter's page holds</h2>
+      <ol class="mp-what">
+        <li><strong>Her names and bīja.</strong> Every section opens with the formula <em>mātṛkā-pīṭha-rūpiṇī</em> — "she who has the form of the letter's seat" — then the goddess's names (often two, such as Amṛtā and Ajāmukhī for <span lang="sa-Knda" class="kn-inline kn-t">ಅ</span><span lang="sa-Deva" class="kn-inline dv-t">अ</span>) and her seed-syllable, the <em>bīja</em>: <span lang="sa-Knda" class="kn-inline kn-t">ಅಂ, ಕಂ, ಹಂ</span><span lang="sa-Deva" class="kn-inline dv-t">अं, कं, हं</span>…</li>
+        <li><strong>Her dhyāna.</strong> A line drawing of the goddess and the verse for meditating on her form: her colour, her mount, her faces and arms, and what she holds in her right and left hands. Ajāmukhī, for instance, is red, rides a swan and wears white, holding bow and boon-giving hand on the right, arrow and fear-dispelling hand on the left.</li>
+        <li><strong>The letter's many names.</strong> Long verse-lists of the secret names by which the tantras refer to the letter — gods, powers, elements, and the places on the body where it is set in <em>nyāsa</em>. <span lang="sa-Knda" class="kn-inline kn-t">ಅ</span><span lang="sa-Deva" class="kn-inline dv-t">अ</span> alone is Keśava, Viṣṇu, Śrīkaṇṭha, Amṛta, Brahmā and "the first of the praṇava", among dozens more.</li>
+        <li><strong>Its pīṭha and upapīṭhas.</strong> Which part of Satī fell there and what the place bestows — and, for thirteen of the letters, the lesser seats (<em>upapīṭhas</em>) around it where her ornaments fell, each held by one of the mothers: Brāhmī, Māheśvarī, Kaumārī, Vaiṣṇavī, Vārāhī, Cāmuṇḍā, Mahālakṣmī.</li>
+      </ol>
+
+      <h2>How to use these pages</h2>
+      <ul>
+        <li><strong>Choose your script</strong> with the <span lang="kn" class="kn-inline">ಕನ್ನಡ</span> / <span lang="hi" class="kn-inline">देवनागरी</span> buttons; your choice is remembered on every page. The Kannada is the book's own text; the Devanagari is converted from it letter for letter — the two scripts correspond exactly for Saṃskṛta, so the readings are the same.</li>
+        <li><strong>Begin with the sound.</strong> Say the letter and its bīja aloud, then the goddess's names, slowly and syllable by syllable, before moving on to the verses.</li>
+        <li><strong>Move through the alphabet</strong> with the ← → buttons (or arrow keys), or jump to any letter from the strip at the foot of each page.</li>
+        <li><strong>For print or study offline</strong>, download the whole book as a PDF; each page here links to the matching page of the book.</li>
+      </ul>
     </div>
 
+    <div class="mp-script-bar">{_mp_toggle()}</div>
     <div class="section-label" id="letters">Svaras — the sixteen vowels</div>
     <div class="mp-grid">{vowels}</div>
     <div class="section-label">Vyañjanas — the thirty-five consonants</div>
     <div class="mp-grid">{cons}</div>
 
     <div class="panel" style="margin-top:34px">
-      <div class="panel-head"><h2>Reading Saṃskṛta in Kannada script</h2></div>
+      <div class="panel-head"><h2>Reading Saṃskṛta in either script</h2></div>
       <ul class="mp-notes">
-        <li>The verses are Saṃskṛta; only the script is Kannada. Read every syllable exactly as written — nothing is silent.</li>
-        <li><span class="kn" lang="sa-Knda">ಙ ಞ ಣ ನ ಮ</span> are the five nasals. Before a consonant the book often writes the nasal of that consonant's own class (<span class="kn" lang="sa-Knda">ಪಞ್ಚ</span>, <span class="kn" lang="sa-Knda">ಶಙ್ಕರ</span>) where everyday Kannada would write <span class="kn">ಂ</span> — both are pronounced the same way.</li>
-        <li><span class="kn">ಂ</span> is the anusvāra, <span class="kn">ಃ</span> the visarga (a soft breath echoing the vowel before it), and <span class="kn">ಽ</span> the avagraha, marking an elided "a".</li>
-        <li><span class="kn">।</span> ends a half-verse, <span class="kn">॥</span> a full verse.</li>
+        <li>The verses are Saṃskṛta; only the script changes. Read every syllable exactly as written — nothing is silent, and every vowel has its full length.</li>
+        <li>{D("ಙ ಞ ಣ ನ ಮ")} are the five nasals. Before a consonant the book often writes the nasal of that consonant's own class ({D("ಪಞ್ಚ")}, {D("ಶಙ್ಕರ")}) where an anusvāra ({D("ಂ")}) could also be written — both are pronounced the same way.</li>
+        <li>{D("ಂ")} is the anusvāra, {D("ಃ")} the visarga (a soft breath echoing the vowel before it), and {D("ಽ")} the avagraha, marking an elided "a".</li>
+        <li>{D("।")} ends a half-verse, {D("॥")} a full verse.</li>
       </ul>
     </div>
 
@@ -1021,16 +1088,17 @@ def build_maatrika_index():
         <li><strong>Kannada transliteration:</strong> Sudarshan Ravi</li>
         <li><strong>With the blessings of</strong> Śrī Śrī Svayaṃprakāśa Saccidānanda Sarasvatī Mahāsvāmigaḷu, Śāradā Nṛsiṃha Pīṭha, Hariharapura</li>
       </ul>
-      <details class="mp-preface"><summary>Read the foreword in full (<span lang="kn">ಲೇಖಕ ಪ್ರಸ್ತಾವ</span>)</summary>
-        <p lang="sa-Knda" class="kn">{preface}</p></details>
+      <details class="mp-preface"><summary>Read the foreword in full (<span lang="sa-Knda" class="kn-t">ಲೇಖಕ ಪ್ರಸ್ತಾವ</span><span lang="sa-Deva" class="dv-t">लेखक प्रस्ताव</span>)</summary>
+        {preface}</details>
     </div>
-    <p class="empty-note">The text on these pages was rebuilt directly from the book's font data rather than copied from the PDF, whose own text layer garbles several Kannada vowel signs. If you find a reading that differs from the printed page, please <a href="/comments/">tell us</a>.</p>"""
+    <p class="empty-note">The text on these pages was rebuilt directly from the book's font data rather than copied from the PDF, whose own text layer garbles several Kannada vowel signs. If you find a reading that differs from the printed page, please <a href="/comments/">tell us</a>.</p>
+    {MP_TOGGLE_JS}"""
     write("maatrika-peetha/index.html", page(path="/maatrika-peetha/",
-        title="Pañcāśat Pīṭha Rahasyam — the 51 Mātṛkā (alphabet) goddesses, in Kannada script — allbig.in",
-        desc="The prayers invoking the Mātṛkā goddesses of the 51 Saṃskṛta letters, ಅ to ಕ್ಷ, in Kannada script for clear pronunciation: names, bīja, dhyāna image and verses for each. Free PDF.",
-        body=body, head_extra=MP_FONT,
+        title="Pañcāśat Pīṭha Rahasyam — the 51 Mātṛkā (alphabet) goddesses, in Kannada & Devanagari — allbig.in",
+        desc="The prayers invoking the Mātṛkā goddesses of the 51 Saṃskṛta letters, ಅ to ಕ್ಷ, in Kannada script (with a Devanagari toggle) for clear pronunciation: names, bīja, dhyāna, pīṭha and verses for each. Free PDF.",
+        body=body, head_extra=MP_HEAD, active="maatrika",
         jsonld={"@context": "https://schema.org", "@type": "Book", "name": "Pañcāśat Pīṭha Rahasyam",
-                "alternateName": "ಪಞ್ಚಾಶತ್ ಪೀಠ ರಹಸ್ಯಮ್", "inLanguage": "sa",
+                "alternateName": ["ಪಞ್ಚಾಶತ್ ಪೀಠ ರಹಸ್ಯಮ್", "पञ्चाशत् पीठ रहस्यम्"], "inLanguage": "sa",
                 "author": [{"@type": "Person", "name": "Śrī Rādhākṛṣṇa Śāstrī"},
                            {"@type": "Person", "name": "Sampige Śrīnivāsa Mūrti"},
                            {"@type": "Person", "name": "Sudarshan Ravi"}],
@@ -1041,43 +1109,44 @@ def build_maatrika_devata(d, i):
     prev = ds[i - 1] if i > 0 else None
     nxt = ds[i + 1] if i < len(ds) - 1 else None
     bija = _mp_bija(d)
-    stanzas = "".join(
-        '<div class="mp-stanza">' + "".join(f'<span>{esc(l)}</span>' for l in st) + '</div>' for st in d["stanzas"])
+    deva_stanzas = [[to_deva(l) for l in st] for st in d["stanzas"]]
     name_title = _mp_cap(d["names_iast"])
     body = f"""
     <div class="crumbs"><a href="/maatrika-peetha/">Mātṛkā Pīṭha</a> / {d["n"]} of 51
-      <span class="spacer"></span><span class="vnav">
-      {f'<a href="/maatrika-peetha/{prev["slug"]}/" rel="prev">← {esc(prev["akshara"])}</a>' if prev else ''}
-      {f'<a href="/maatrika-peetha/{nxt["slug"]}/" rel="next">{esc(nxt["akshara"])} →</a>' if nxt else ''}</span></div>
+      <span class="spacer"></span>{_mp_toggle()}<span class="vnav">
+      {f'<a href="/maatrika-peetha/{prev["slug"]}/" rel="prev">← {_dual(prev["akshara"])}</a>' if prev else ''}
+      {f'<a href="/maatrika-peetha/{nxt["slug"]}/" rel="next">{_dual(nxt["akshara"])} →</a>' if nxt else ''}</span></div>
     <div class="mp-head">
-      <div class="mp-bigak" lang="sa-Knda">{esc(d["akshara"])}</div>
+      <div class="mp-bigak">{_dual(d["akshara"])}</div>
       <div>
-        <div class="mp-heading" lang="sa-Knda">{esc(d["heading"])}</div>
-        <div class="mp-sub" lang="sa-Knda">ಮಾತೃಕಾಪೀಠ ರೂಪಿಣೀ</div>
-        <h1 class="mp-names" lang="sa-Knda">{esc(d["names"])}</h1>
+        <div class="mp-heading">{_dual(d["heading"])}</div>
+        <div class="mp-sub">{_dual("ಮಾತೃಕಾಪೀಠ ರೂಪಿಣೀ")}</div>
+        <h1 class="mp-names">{_dual(d["names"])}</h1>
         <div class="mp-iast">Śrī {esc(d["iast"])}kāra · {esc(name_title)}</div>
       </div>
     </div>
     <figure class="mp-figure">
-      {f'<div class="mp-bija" lang="sa-Knda" title="bīja">{esc(bija)}</div>' if bija else ''}
+      {f'<div class="mp-bija" title="bīja">{_dual(bija)}</div>' if bija else ''}
       <img src="/maatrika-peetha/img/{d["img"]}" width="{d["img_w"]}" height="{d["img_h"]}" alt="Dhyāna drawing of {esc(name_title)}, devatā of the letter {esc(d["iast"])}">
       <figcaption>Dhyāna image, as printed in the book (page {d["page"]})</figcaption>
     </figure>
-    <div class="mp-verses kn" lang="sa-Knda">{stanzas}</div>
+    <div class="mp-verses kn-t" lang="sa-Knda">{_mp_verses(d["stanzas"])}</div>
+    <div class="mp-verses dv-t" lang="sa-Deva">{_mp_verses(deva_stanzas)}</div>
     <p class="mp-actions" style="justify-content:center">
-      {f'<a class="mp-btn ghost" href="/maatrika-peetha/{prev["slug"]}/">← {esc(prev["akshara"])} · {esc(_mp_cap(prev["iast"]))}kāra</a>' if prev else ''}
-      {f'<a class="mp-btn" href="/maatrika-peetha/{nxt["slug"]}/">{esc(nxt["akshara"])} · {esc(_mp_cap(nxt["iast"]))}kāra →</a>' if nxt else '<a class="mp-btn" href="/maatrika-peetha/">Back to all 51 letters</a>'}</p>
-    <p class="empty-note" style="text-align:center">See this page in the book: <a href="{MP_PDF}#page={d["page"]}">PDF, page {d["page"]}</a></p>
+      {f'<a class="mp-btn ghost" href="/maatrika-peetha/{prev["slug"]}/">← {_dual(prev["akshara"])} · {esc(_mp_cap(prev["iast"]))}kāra</a>' if prev else ''}
+      {f'<a class="mp-btn" href="/maatrika-peetha/{nxt["slug"]}/">{_dual(nxt["akshara"])} · {esc(_mp_cap(nxt["iast"]))}kāra →</a>' if nxt else '<a class="mp-btn" href="/maatrika-peetha/">Back to all 51 letters</a>'}</p>
+    <p class="empty-note" style="text-align:center">See this page in the book: <a href="{MP_PDF}#page={d["page"]}">PDF, page {d["page"]}</a> · <span class="dv-t">Devanagari converted letter for letter from the book's Kannada text.</span></p>
     <div class="section-label">All fifty-one letters</div>
-    <nav class="mp-letterbar kn" lang="sa-Knda" aria-label="Letters">{_mp_letterbar(d["slug"])}</nav>
+    <nav class="mp-letterbar" aria-label="Letters">{_mp_letterbar(d["slug"])}</nav>
+    {MP_TOGGLE_JS}
     <script>document.addEventListener("keydown",function(e){{if(e.target.closest("input,textarea"))return;
       {f'if(e.key==="ArrowLeft")location.href="/maatrika-peetha/{prev["slug"]}/";' if prev else ''}
       {f'if(e.key==="ArrowRight")location.href="/maatrika-peetha/{nxt["slug"]}/";' if nxt else ''}}});</script>"""
     write(f'maatrika-peetha/{d["slug"]}/index.html', page(path=f'/maatrika-peetha/{d["slug"]}/',
-        title=f'{d["akshara"]} — Śrī {d["iast"]}kāra: {name_title} — Mātṛkā Pīṭha — allbig.in',
-        desc=meta_desc(f'{d["n"]} of 51. The mātṛkā devatā of the letter {d["akshara"]} ({d["iast"]}): '
-                       f'{name_title}. Bīja, dhyāna image and verses in Kannada script, from Pañcāśat Pīṭha Rahasyam.'),
-        body=body, head_extra=MP_FONT,
+        title=f'{d["akshara"]} {to_deva(d["akshara"])} — Śrī {d["iast"]}kāra: {name_title} — Mātṛkā Pīṭha — allbig.in',
+        desc=meta_desc(f'{d["n"]} of 51. The mātṛkā devatā of the letter {d["akshara"]} / {to_deva(d["akshara"])} ({d["iast"]}): '
+                       f'{name_title}. Bīja, dhyāna image and verses in Kannada and Devanagari, from Pañcāśat Pīṭha Rahasyam.'),
+        body=body, head_extra=MP_HEAD, active="maatrika",
         jsonld={"@context": "https://schema.org", "@type": "CreativeWork",
                 "name": f'Śrī {d["iast"]}kāra — {name_title}', "inLanguage": "sa",
                 "isPartOf": {"@type": "Book", "name": "Pañcāśat Pīṭha Rahasyam", "url": SITE + "/maatrika-peetha/"},
