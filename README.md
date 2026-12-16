@@ -220,9 +220,19 @@ see its docstring). Two places where Word itself mis-drew ಞ್+ಜ್ಞ are r
 duplicated section number "೩೩" for ಧ (shown as ೩೫).
 
 **Proofreading corrections:** `tools/maatrika/corrections.json` holds 165 author-approved fixes
+(A-numbers) plus author/final-pass fixes U1–U3
 of printing errors in the book (written in Devanagari, keyed `section.stanza.line`), applied by
 `extract_maatrika.py` to the website text in both scripts. The full review — including 53
 doubtful readings deliberately left as printed — is `tools/maatrika/review/typo-review.html`.
+
+Further text normalisation in `extract_maatrika.py`: class nasals before stops (author's rule),
+the book's line-break hyphens in verse lines joined (`tidy_verse`), and goddess-name pairs given a
+" – " separator. `tools/maatrika/verses.py` groups each letter's half-verse lines into numbered
+ślokas, anchored on the Tantrābhidhāna OCR text in `tools/maatrika/sources/`.
+
+**Languages:** the Mātṛkā pages carry every explanatory string in English and Kannada (`T()` /
+`TB()` in build.py; switched by `<html data-lang>`), independent of the verse-script switch
+(`data-script`). Both are remembered in localStorage (`mpLang`, `mpScript`).
 
 **Devanagari edition PDF:** `python3 tools/maatrika/make_sanskrit_pdf.py "/path/to/book.pdf"`
 typesets `site/downloads/panchaashat-peetha-rahasyam-devanagari.pdf` with headless Google Chrome

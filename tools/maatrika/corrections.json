@@ -1167,5 +1167,12 @@
   "wrong": "ढङ्गारिणी",
   "proposed": "ढङ्कारिणी",
   "reason": "Author's correction (2026-12-16): Ḍhaṅkāriṇī, as in the Nityotsava list."
+ },
+ {
+  "no": "U3",
+  "id": "7.1.3",
+  "wrong": "भारभूतित्रिविक्रमः",
+  "proposed": "भारभूतिस्त्रिविक्रमः",
+  "reason": "Final pass (2026-12-16): the book drops स्; Mantrābhidhāna v.5 and the book's own 7.3.1 read भारभूतिस्त्रिविक्रमः."
  }
 ]

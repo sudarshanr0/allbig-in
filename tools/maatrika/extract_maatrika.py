@@ -129,6 +129,24 @@ def class_nasals(t, next_line=''):
         t = (head + ' ' if head else '') + fin(last)
     return t
 
+def tidy_verse(t):
+    """Typography of verse lines (not the name lines): the book's line-break hyphen "X‐ Y" joins a
+    word or compound split across lines (ಬ್ರಹ್ಮ‐ ವಿದ್ಯಾ → ಬ್ರಹ್ಮವಿದ್ಯಾ); a spaced " ‐ " in letter
+    notation closes up (ನ ‐ ಕಾರ → ನ‐ಕಾರ); a stray full stop after a daṇḍa is dropped."""
+    t = re.sub(r'(?<=\S)‐ (?=\S)', '', t)
+    t = re.sub(r'\s+‐\s+', '‐', t)
+    t = re.sub(r'([।॥])\.', r'\1', t)
+    return t
+
+def apply_verse_typography(devatas):
+    n = 0
+    for d in devatas:
+        for st in d['stanzas']:
+            for k, l in enumerate(st):
+                new = tidy_verse(l)
+                if new != l: st[k] = new; n += 1
+    print('verse typography: changed', n, 'lines')
+
 def apply_class_nasals(devatas, preface):
     n = 0
     def fix(arr):
@@ -266,11 +284,19 @@ def build(lines, images, pdf, work):
         ))
     apply_corrections(devatas, front['preface'])
     apply_class_nasals(devatas, front['preface'])
+    apply_verse_typography(devatas)
     for d in devatas:   # names follow the (possibly corrected) intro
         names = re.sub(r'ಮಾತೃಕಾಪೀಠ\s*ರೂಪಿಣೀ', ' ', ' '.join(d['intro']))
         toks = [t for t in names.split() if not re.fullmatch(r'%s[ಂಃ]?\.?' % re.escape(d['akshara']), t)
                 and not (len(t) <= 3 and t.endswith('ಂ'))]
         names = ' '.join(' '.join(toks).replace(' ‐ ', ' – ').replace('‐', ' – ').replace('–', ' – ').split())
+        if '–' not in names:               # two names printed without a separator: add one
+            w = names.split()
+            if 'ದೇವೀ' in w[:-1]:
+                k = w.index('ದೇವೀ') + 1
+                names = ' '.join(w[:k] + ['–'] + w[k:])
+            elif len(w) == 2 and w[1] != 'ದೇವೀ':
+                names = f'{w[0]} – {w[1]}'
         d['names'], d['names_iast'] = names, iast(names)
     # cover art: the (portrait) goddess image on page 1, kept in colour
     if 1 in images:

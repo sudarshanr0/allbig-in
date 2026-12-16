@@ -579,3 +579,4 @@ p.l-kn, li.l-kn, h2.l-kn, h3.l-kn, div.l-kn { line-height: 1.8; }
 @media (max-width: 600px) { html[data-lang="kn"] .mp-cakras td.num::after { content: " ದಳಗಳು"; } }
 @media (prefers-color-scheme: dark) { .mp-lang button[aria-pressed="true"] { color: #141311; } }
 @media (max-width: 600px) { .mp-hero .mp-tools { justify-content: center; } .mp-script-bar .mp-tools { justify-content: center; } }
+.mp-verses .mp-l { overflow-wrap: break-word; }   /* a rare over-long compound on very narrow phones */
