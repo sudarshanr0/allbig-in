@@ -198,6 +198,27 @@ which verses are missing what.
 - Q&A refs may be single (`2.47`), ranges with en-dash (`1.38–1.44`),
   comma lists, or "and"-joined — all expanded by `expand_refs()`.
 
+### Mātṛkā Pīṭha — *Pañcāśat Pīṭha Rahasyam* (`/maatrika-peetha/`)
+
+The 51 akṣara-devatās (ಅ … ಕ್ಷ), in Kannada script: an index page plus one page per
+letter (`/maatrika-peetha/a/`, `/aa/`, … `/ksha/`) with names, bīja, the dhyāna drawing and
+the verses. Linked from Books, Chanting and the footer; the full PDF is
+`/downloads/panchaashat-peetha-rahasyam.pdf`.
+
+Source of truth: `site/data/maatrika.json` + `site/maatrika/img/`, generated from the book PDF:
+
+```bash
+python3 tools/maatrika/extract_maatrika.py "/path/to/matrika peetha.pdf"
+python3 build.py
+```
+
+**Don't use the PDF's text layer** (pdftotext, copy-paste): Word exported a lossy
+ToUnicode table, so ೇ/ೋ come out as ೀ, the arkāvattu as ಯ, etc. `tools/maatrika/decode.py`
+rebuilds correct Unicode from the Nirmala UI glyph IDs instead (mapping verified glyph by glyph;
+see its docstring). Two places where Word itself mis-drew ಞ್+ಜ್ಞ are repaired
+(pp. 40, 45). Display-only clean-ups: Latin "O" typed for ಂ, ":" typed for ಃ, and the
+duplicated section number "೩೩" for ಧ (shown as ೩೫).
+
 ---
 
 ## Phase 2 ideas (deliberately not built yet)
