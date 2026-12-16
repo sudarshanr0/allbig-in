@@ -68,10 +68,23 @@ def meta_desc(text, limit=158):
     return esc(t[:limit].rsplit(" ", 1)[0] + "…" if len(t) > limit else t)
 
 # ---------------------------------------------------------------- shell
-def page(*, path, title, desc, body, jsonld=None, active="", head_extra=""):
+NAV_KN = {"Adhyāyas": "ಅಧ್ಯಾಯಗಳು", "Themes": "ವಿಷಯಗಳು", "Get Real": "ಜೀವನದಲ್ಲಿ ಗೀತೆ", "Q&amp;A": "ಪ್ರಶ್ನೋತ್ತರ",
+          "Index": "ಸೂಚಿ", "Chanting": "ಪಠಣ", "Mātṛkā Pīṭha": "ಮಾತೃಕಾ ಪೀಠ", "Books": "ಪುಸ್ತಕಗಳು",
+          "Reading Room": "ವಾಚನಾಲಯ", "Help &amp; FAQ": "ಸಹಾಯ", "Help": "ಸಹಾಯ", "About": "ನಮ್ಮ ಬಗ್ಗೆ",
+          "Special chandas": "ವಿಶೇಷ ಛಂದಸ್ಸುಗಳು", "Comments": "ಅಭಿಪ್ರಾಯಗಳು"}
+FOOT_EN = ('<p>Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>The Thematic Companion to the Bhagavad Gītā</em> · <em>Q&amp;A with KnA</em> — by Sudarshan Ravi.</p>',
+           '<p class="footnote">🔇 Audio recitation is planned for phase two. Verse numbering follows the Gita Press (Gorakhpur) edition. Everything on this site is free. On verse pages, use the ← → arrow keys to move between verses.</p>')
+FOOT_KN = ('<p>ಮೂರು ಕೃತಿಗಳು, ಒಂದು ಗ್ರಂಥ: <em>ವಾಂಶೀ</em> (ಉಚ್ಚಾರಣೆ) · <em>The Thematic Companion to the Bhagavad Gītā</em> (ಭಗವದ್ಗೀತೆಯ ವಿಷಯಾನುಸಾರ ಸಂಕಲನ) · <em>Q&amp;A with KnA</em> (ಪ್ರಶ್ನೋತ್ತರ) — ಸುದರ್ಶನ ರವಿ.</p>',
+           '<p class="footnote">🔇 ಧ್ವನಿ ಪಠಣ ಎರಡನೇ ಹಂತದಲ್ಲಿ ಬರಲಿದೆ. ಗೀತಾ ಶ್ಲೋಕಗಳ ಸಂಖ್ಯೆ ಗೀತಾ ಪ್ರೆಸ್ (ಗೋರಖಪುರ) ಆವೃತ್ತಿಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ಈ ಜಾಲತಾಣದಲ್ಲಿ ಎಲ್ಲವೂ ಉಚಿತ. ಶ್ಲೋಕ ಪುಟಗಳಲ್ಲಿ ← → ಬಾಣದ ಕೀಲಿಗಳಿಂದ ಹಿಂದಿನ/ಮುಂದಿನ ಶ್ಲೋಕಕ್ಕೆ ಹೋಗಬಹುದು.</p>')
+
+def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n=False):
     url = SITE + path
+    L = (lambda en: T(en, NAV_KN.get(en, en))) if i18n else (lambda en: en)
     nav = lambda href, label, key: (
-        f'<a href="{href}"{" style=color:var(--krishna)" if key==active else ""}>{label}</a>')
+        f'<a href="{href}"{" style=color:var(--krishna)" if key==active else ""}>{L(label)}</a>')
+    foot = ("".join(f'<div class="l-en">{e}</div><div class="l-kn" lang="kn">{k}</div>' for e, k in zip(FOOT_EN, FOOT_KN))
+            if i18n else "".join(FOOT_EN))
+    fl = lambda href, label: f'<a href="{href}">{L(label)}</a>'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -125,10 +138,9 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra=""):
 </main>
 <footer class="footer">
   <div class="footer-inner">
-    <p>Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>The Thematic Companion to the Bhagavad Gītā</em> · <em>Q&amp;A with KnA</em> — by Sudarshan Ravi.</p>
-    <p class="footnote">🔇 Audio recitation is planned for phase two. Verse numbering follows the Gita Press (Gorakhpur) edition. Everything on this site is free. On verse pages, use the ← → arrow keys to move between verses.</p>
+    {foot}
     <p class="footnote" id="footfall" style="display:none"></p>
-    <p class="footnote footlinks"><a href="/chapters/">Adhyāyas</a> · <a href="/themes/">Themes</a> · <a href="/get-real/">Get Real</a> · <a href="/qna/">Q&amp;A</a> · <a href="/pronunciation/">Chanting</a> · <a href="/buy/">Books</a> · <a href="/maatrika-peetha/">Mātṛkā Pīṭha</a> · <a href="/chandas/">Special chandas</a> · <a href="/reading-room/">Reading Room</a> · <a href="/help/">Help</a> · <a href="/comments/">Comments</a> · <a href="/about/">About</a></p>
+    <p class="footnote footlinks">{fl("/chapters/","Adhyāyas")} · {fl("/themes/","Themes")} · {fl("/get-real/","Get Real")} · {fl("/qna/","Q&amp;A")} · {fl("/pronunciation/","Chanting")} · {fl("/buy/","Books")} · {fl("/maatrika-peetha/","Mātṛkā Pīṭha")} · {fl("/chandas/","Special chandas")} · {fl("/reading-room/","Reading Room")} · {fl("/help/","Help")} · {fl("/comments/","Comments")} · {fl("/about/","About")}</p>
   </div>
 </footer>
 <script>
@@ -987,17 +999,27 @@ def _ver(url):
     return f"{url}?v={hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]}" if os.path.exists(f) else url
 # Kannada font + set the reader's chosen script before first paint (no flash)
 MP_HEAD = ('<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;600&display=swap" '
-           'rel="stylesheet">\n<script>try{if(localStorage.getItem("mpScript")==="dev")'
-           'document.documentElement.setAttribute("data-script","dev")}catch(e){}</script>')
+           'rel="stylesheet">\n<script>try{var r=document.documentElement;'
+           'if(localStorage.getItem("mpScript")==="dev")r.setAttribute("data-script","dev");'
+           'if(localStorage.getItem("mpLang")==="kn"){r.setAttribute("data-lang","kn");r.lang="kn";}}catch(e){}</script>')
 MP_TOGGLE_JS = """<script>(function(){
   var root=document.documentElement;
-  function sync(){var dev=root.getAttribute("data-script")==="dev";
+  function sync(){
+    var dev=root.getAttribute("data-script")==="dev", kn=root.getAttribute("data-lang")==="kn";
     document.querySelectorAll(".mp-script button").forEach(function(b){
-      b.setAttribute("aria-pressed", String((b.dataset.s==="dev")===dev));});}
+      b.setAttribute("aria-pressed", String((b.dataset.s==="dev")===dev));});
+    document.querySelectorAll(".mp-lang button").forEach(function(b){
+      b.setAttribute("aria-pressed", String((b.dataset.l==="kn")===kn));});
+    root.lang = kn ? "kn" : "en";}
   document.querySelectorAll(".mp-script button").forEach(function(b){
     b.addEventListener("click",function(){
       if(b.dataset.s==="dev")root.setAttribute("data-script","dev");else root.removeAttribute("data-script");
       try{localStorage.setItem("mpScript",b.dataset.s);}catch(e){}
+      sync();});});
+  document.querySelectorAll(".mp-lang button").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(b.dataset.l==="kn")root.setAttribute("data-lang","kn");else root.removeAttribute("data-lang");
+      try{localStorage.setItem("mpLang",b.dataset.l);}catch(e){}
       sync();});});
   sync();})();</script>"""
 
@@ -1071,7 +1093,32 @@ def _mp_verses(stanzas):
     return "".join('<div class="mp-stanza">' + "".join(f'<span>{esc(l)}</span>' for l in st) + '</div>'
                    for st in stanzas)
 
-# ---- helpers for the "Why read" and "Sources" sections (inserted into build.py)
+# ---- English / Kannada bilingual helpers (Mātṛkā Pīṭha pages) ----------------------------
+def T(en, kn):
+    """Inline text in both languages; CSS shows one according to <html data-lang>."""
+    return f'<span class="l-en">{en}</span><span class="l-kn" lang="kn">{kn}</span>'
+
+def TB(tag, en, kn, cls=""):
+    """Block element in both languages."""
+    c = f" {cls}" if cls else ""
+    return f'<{tag} class="l-en{c}">{en}</{tag}><{tag} class="l-kn{c}" lang="kn">{kn}</{tag}>'
+
+def S(k):
+    """A Saṃskṛta word/letter shown in the reader's chosen script (Kannada or Devanagari)."""
+    return (f'<span lang="sa-Knda" class="kn-inline kn-t">{esc(k)}</span>'
+            f'<span lang="sa-Deva" class="kn-inline dv-t">{esc(to_deva(k))}</span>')
+
+def _mp_lang_toggle():
+    return ('<div class="mp-lang" role="group" aria-label="Language of the explanations">'
+            '<button type="button" data-l="en" aria-pressed="true" lang="en">English</button>'
+            '<button type="button" data-l="kn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button></div>')
+
+def _mp_tools():
+    """Both switches, labelled: language of the text, and script of the Saṃskṛta verses."""
+    return (f'<div class="mp-tools"><span class="mp-tl">{T("Language", "ಭಾಷೆ")}</span>{_mp_lang_toggle()}'
+            f'<span class="mp-tl">{T("Verses in", "ಶ್ಲೋಕಗಳ ಲಿಪಿ")}</span>{_mp_toggle()}</div>')
+
+# ---- helpers for the "Why read" and "Sources" sections
 def _knda(dev):
     """Devanagari -> Kannada (letter for letter), for showing quotations in the reader's chosen script."""
     return "".join(chr(ord(c) + 0x380) if 0x0900 <= ord(c) <= 0x097F and c not in "।॥" else c for c in dev)
@@ -1081,13 +1128,19 @@ def _q(dev, ref, gloss):
     return (f'<blockquote class="mp-q"><p class="kn-t" lang="sa-Knda">{esc(_knda(dev))}</p>'
             f'<p class="dv-t" lang="sa-Deva">{esc(dev)}</p><footer>{gloss} <cite>— {ref}</cite></footer></blockquote>')
 
-_MP_CAKRAS = [  # (cakra, petals, governing yoginī, LS nāma for the group, first..last section numbers)
-    ("Ājñā", "between the brows", 2, "Hākinī", "haṃsavatī-mukhya-śakti-samanvitā (525)", [49, 51]),
-    ("Viśuddhi", "throat", 16, "Ḍākinī", "amṛtādi-mahāśakti-saṃvṛtā (483)", list(range(1, 17))),
-    ("Anāhata", "heart", 12, "Rākiṇī", "kālarātryādi-śaktyaugha-vṛtā (491)", list(range(17, 29))),
-    ("Maṇipūra", "navel", 10, "Lākinī", "ḍāmaryādibhir āvṛtā (498)", list(range(29, 39))),
-    ("Svādhiṣṭhāna", "above the base", 6, "Kākinī", "bandhinyādi-samanvitā (511)", list(range(39, 45))),
-    ("Mūlādhāra", "base of the spine", 4, "Sākinī", "varadādi-niṣevitā (518)", list(range(45, 49))),
+_MP_CAKRAS = [  # (cakra, where, petals, yoginī, LS nāma, section numbers) — English / Kannada pairs
+    (("Ājñā", "ಆಜ್ಞಾ"), ("between the brows", "ಭ್ರೂಮಧ್ಯ"), 2, ("Hākinī", "ಹಾಕಿನೀ"),
+     ("haṃsavatī-mukhya-śakti-samanvitā (525)", "ಹಂಸವತೀಮುಖ್ಯಶಕ್ತಿಸಮನ್ವಿತಾ (525)"), [49, 51]),
+    (("Viśuddhi", "ವಿಶುದ್ಧಿ"), ("throat", "ಕಂಠ"), 16, ("Ḍākinī", "ಡಾಕಿನೀ"),
+     ("amṛtādi-mahāśakti-saṃvṛtā (483)", "ಅಮೃತಾದಿಮಹಾಶಕ್ತಿಸಂವೃತಾ (483)"), list(range(1, 17))),
+    (("Anāhata", "ಅನಾಹತ"), ("heart", "ಹೃದಯ"), 12, ("Rākiṇī", "ರಾಕಿಣೀ"),
+     ("kālarātryādi-śaktyaugha-vṛtā (491)", "ಕಾಲರಾತ್ರ್ಯಾದಿಶಕ್ತ್ಯೌಘವೃತಾ (491)"), list(range(17, 29))),
+    (("Maṇipūra", "ಮಣಿಪೂರ"), ("navel", "ನಾಭಿ"), 10, ("Lākinī", "ಲಾಕಿನೀ"),
+     ("ḍāmaryādibhir āvṛtā (498)", "ಡಾಮರ್ಯಾದಿಭಿರಾವೃತಾ (498)"), list(range(29, 39))),
+    (("Svādhiṣṭhāna", "ಸ್ವಾಧಿಷ್ಠಾನ"), ("above the base", "ಮೂಲಾಧಾರದ ಮೇಲೆ"), 6, ("Kākinī", "ಕಾಕಿನೀ"),
+     ("bandhinyādi-samanvitā (511)", "ಬನ್ಧಿನ್ಯಾದಿಸಮನ್ವಿತಾ (511)"), list(range(39, 45))),
+    (("Mūlādhāra", "ಮೂಲಾಧಾರ"), ("base of the spine", "ಬೆನ್ನುಹುರಿಯ ತಳ"), 4, ("Sākinī", "ಸಾಕಿನೀ"),
+     ("varadādi-niṣevitā (518)", "ವರದಾದಿನಿಷೇವಿತಾ (518)"), list(range(45, 49))),
 ]
 
 def _mp_cakra_table():
@@ -1097,59 +1150,79 @@ def _mp_cakra_table():
         letters = " ".join(f'<a href="/maatrika-peetha/{ds[n]["slug"]}/" title="{esc(_mp_cap(ds[n]["names_iast"]))}">{_dual(ds[n]["akshara"])}</a>' for n in ns)
         first, last = ds[ns[0]], ds[ns[-1]]
         nm = lambda d: _mp_cap(re.sub(r"devī$", "", d["names_iast"].split()[0]))
-        rows += (f'<tr><th>{name}<span class="sub">{where}</span></th><td class="num">{k}</td>'
-                 f'<td class="mp-cl">{letters}</td><td>{esc(nm(first))} … {esc(nm(last))}'
-                 f'<span class="sub">{yog} · <i>{ls}</i></span></td></tr>')
-    return (f'<div class="mp-tablewrap"><table class="mp-cakras"><thead><tr><th>Cakra</th><th class="num">Petals</th>'
-            f'<th>Letters (each links to its goddess)</th><th>Goddesses in this book · Lalitā Sahasranāma</th></tr></thead>'
+        nk = lambda d: re.sub(r"ದೇವೀ$", "", d["names"].split()[0])
+        rows += (f'<tr><th>{T(*name)}<span class="sub">{T(*where)}</span></th><td class="num">{k}</td>'
+                 f'<td class="mp-cl">{letters}</td><td>{T(esc(nm(first)), esc(nk(first)))} … {T(esc(nm(last)), esc(nk(last)))}'
+                 f'<span class="sub">{T(yog[0], yog[1])} · <i>{T(ls[0], ls[1])}</i></span></td></tr>')
+    return (f'<div class="mp-tablewrap"><table class="mp-cakras"><thead><tr><th>{T("Cakra", "ಚಕ್ರ")}</th>'
+            f'<th class="num">{T("Petals", "ದಳಗಳು")}</th>'
+            f'<th>{T("Letters (each links to its goddess)", "ಅಕ್ಷರಗಳು (ಪ್ರತಿಯೊಂದೂ ಅದರ ದೇವತೆಯ ಪುಟಕ್ಕೆ)")}</th>'
+            f'<th>{T("Goddesses in this book · Lalitā Sahasranāma", "ಈ ಗ್ರಂಥದ ದೇವತೆಗಳು · ಲಲಿತಾ ಸಹಸ್ರನಾಮ")}</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
 
 def _mp_why():
+    p = lambda en, kn: TB("p", en, kn)
+    h3 = lambda en, kn: TB("h3", en, kn)
     return f"""
     <section class="mp-why" id="why">
-      <h2>Why read and recite these verses</h2>
+      {TB("h2", "Why read and recite these verses", "ಈ ಶ್ಲೋಕಗಳನ್ನು ಏಕೆ ಓದಬೇಕು, ಏಕೆ ಪಠಿಸಬೇಕು")}
 
-      <h3>The Mother and her guardian yoginīs</h3>
-      <p>This book brings together the goddesses of the letters — one for every letter of the Saṃskṛta alphabet, from <span class="kn-inline kn-t" lang="sa-Knda">ಅ</span><span class="kn-inline dv-t" lang="sa-Deva">अ</span> to <span class="kn-inline kn-t" lang="sa-Knda">ಕ್ಷ</span><span class="kn-inline dv-t" lang="sa-Deva">क्ष</span>. The great hymns of the Divine Mother picture her surrounded by just such powers. The <em>Lalitā Sahasranāma</em> calls her <em>mahācatuḥṣaṣṭikoṭiyoginīgaṇasevitā</em>, "served by the great hosts of sixty-four crore yoginīs" (nāma 237), and <em>mātṛkāvarṇarūpiṇī</em>, "she whose very form is the letters of the alphabet" (577). In the <em>Devī Māhātmya</em> the Mothers — Brahmāṇī, Māheśvarī, Kaumārī, Vaiṣṇavī, Vārāhī, Nārasiṃhī and Aindrī — come forth to fight at her side (8.13–21); several of the same Mothers guard the upapīṭhas described in this book. And Śaṅkara's <em>Annapūrṇā Stotram</em> hails her as</p>
-      {_q("आदिक्षान्तसमस्तवर्णनकरी", "Annapūrṇā Stotram", "“she who brings forth every letter, from a to kṣa.”")}
+      {h3("The Mother and her guardian yoginīs", "ಜಗನ್ಮಾತೆ ಮತ್ತು ಅವಳ ರಕ್ಷಕ ಯೋಗಿನಿಯರು")}
+      {p(f'This book brings together the goddesses of the letters — one for every letter of the Saṃskṛta alphabet, from {S("ಅ")} to {S("ಕ್ಷ")}. The great hymns of the Divine Mother picture her surrounded by just such powers. The <em>Lalitā Sahasranāma</em> calls her <em>mahācatuḥṣaṣṭikoṭiyoginīgaṇasevitā</em>, "served by the great hosts of sixty-four crore yoginīs" (nāma 237), and <em>mātṛkāvarṇarūpiṇī</em>, "she whose very form is the letters of the alphabet" (577). In the <em>Devī Māhātmya</em> the Mothers — Brahmāṇī, Māheśvarī, Kaumārī, Vaiṣṇavī, Vārāhī, Nārasiṃhī and Aindrī — come forth to fight at her side (8.13–21); several of the same Mothers guard the upapīṭhas described in this book. And Śaṅkara\'s <em>Annapūrṇā Stotram</em> hails her as',
+         f'ಈ ಗ್ರಂಥವು ಅಕ್ಷರಗಳ ದೇವತೆಗಳನ್ನು ಒಂದೆಡೆ ತರುತ್ತದೆ — ಸಂಸ್ಕೃತ ವರ್ಣಮಾಲೆಯ {S("ಅ")} ಯಿಂದ {S("ಕ್ಷ")} ವರೆಗಿನ ಪ್ರತಿಯೊಂದು ಅಕ್ಷರಕ್ಕೂ ಒಬ್ಬ ದೇವತೆ. ಜಗನ್ಮಾತೆಯ ಮಹಾಸ್ತೋತ್ರಗಳು ಅವಳನ್ನು ಇಂತಹ ಶಕ್ತಿಗಳಿಂದ ಸುತ್ತುವರಿದವಳಾಗಿ ಚಿತ್ರಿಸುತ್ತವೆ. <em>ಲಲಿತಾ ಸಹಸ್ರನಾಮ</em> ಅವಳನ್ನು <em>ಮಹಾಚತುಃಷಷ್ಟಿಕೋಟಿಯೋಗಿನೀಗಣಸೇವಿತಾ</em> — "ಅರವತ್ನಾಲ್ಕು ಕೋಟಿ ಯೋಗಿನಿಯರ ಮಹಾಗಣಗಳಿಂದ ಸೇವಿತಳು" (ನಾಮ 237) — ಎಂದೂ, <em>ಮಾತೃಕಾವರ್ಣರೂಪಿಣೀ</em> — "ಅಕ್ಷರಗಳೇ ತನ್ನ ರೂಪವಾಗಿರುವವಳು" (577) — ಎಂದೂ ಕರೆಯುತ್ತದೆ. <em>ದೇವೀ ಮಾಹಾತ್ಮ್ಯ</em>ದಲ್ಲಿ ಮಾತೃಗಣ — ಬ್ರಹ್ಮಾಣೀ, ಮಾಹೇಶ್ವರೀ, ಕೌಮಾರೀ, ವೈಷ್ಣವೀ, ವಾರಾಹೀ, ನಾರಸಿಂಹೀ ಮತ್ತು ಐಂದ್ರೀ — ಅವಳ ಜೊತೆ ಯುದ್ಧ ಮಾಡಲು ಹೊರಹೊಮ್ಮುತ್ತಾರೆ (8.13–21); ಇವರಲ್ಲಿ ಹಲವರು ಈ ಗ್ರಂಥದಲ್ಲಿ ವರ್ಣಿಸಿರುವ ಉಪಪೀಠಗಳನ್ನು ಕಾಯುತ್ತಾರೆ. ಶಂಕರರ <em>ಅನ್ನಪೂರ್ಣಾ ಸ್ತೋತ್ರ</em> ಅವಳನ್ನು ಹೀಗೆ ಸ್ತುತಿಸುತ್ತದೆ:')}
+      {_q("आदिक्षान्तसमस्तवर्णनकरी", T("Annapūrṇā Stotram", "ಅನ್ನಪೂರ್ಣಾ ಸ್ತೋತ್ರ"), T("“she who brings forth every letter, from a to kṣa.”", "“ಅ ಯಿಂದ ಕ್ಷ ವರೆಗಿನ ಸಮಸ್ತ ಅಕ್ಷರಗಳನ್ನು ಹೊರಹೊಮ್ಮಿಸುವವಳು.”"))}
 
-      <h3>The letters on the lotuses of the body — Kuṇḍalinī</h3>
-      <p>In the yoga of the cakras, the fifty letters sit on the petals of the six lotuses along the spine: four at the Mūlādhāra, six at the Svādhiṣṭhāna, ten at the Maṇipūra, twelve at the Anāhata, sixteen at the Viśuddhi and two at the Ājñā (<em>Ṣaṭcakranirūpaṇa</em> 4–32). Each petal has its guardian yoginī — and the goddesses of this book are exactly those petal-śaktis. The <em>Lalitā Sahasranāma</em> names them group by group (nāmas 475–527), and Umānandanātha's <em>Nityotsava</em> lists all fifty by name in its yoginī-nyāsa:</p>
+      {h3("The letters on the lotuses of the body — Kuṇḍalinī", "ದೇಹದ ಕಮಲಗಳ ಮೇಲಿನ ಅಕ್ಷರಗಳು — ಕುಂಡಲಿನೀ")}
+      {p('In the yoga of the cakras, the fifty letters sit on the petals of the six lotuses along the spine: four at the Mūlādhāra, six at the Svādhiṣṭhāna, ten at the Maṇipūra, twelve at the Anāhata, sixteen at the Viśuddhi and two at the Ājñā (<em>Ṣaṭcakranirūpaṇa</em> 4–32). Each petal has its guardian yoginī — and the goddesses of this book are exactly those petal-śaktis. The <em>Lalitā Sahasranāma</em> names them group by group (nāmas 475–527), and Umānandanātha\'s <em>Nityotsava</em> lists all fifty by name in its yoginī-nyāsa:',
+         'ಚಕ್ರಯೋಗದಲ್ಲಿ ಐವತ್ತು ಅಕ್ಷರಗಳು ಬೆನ್ನುಹುರಿಯ ಉದ್ದಕ್ಕೂ ಇರುವ ಆರು ಕಮಲಗಳ ದಳಗಳ ಮೇಲೆ ನೆಲೆಸಿವೆ: ಮೂಲಾಧಾರದಲ್ಲಿ ನಾಲ್ಕು, ಸ್ವಾಧಿಷ್ಠಾನದಲ್ಲಿ ಆರು, ಮಣಿಪೂರದಲ್ಲಿ ಹತ್ತು, ಅನಾಹತದಲ್ಲಿ ಹನ್ನೆರಡು, ವಿಶುದ್ಧಿಯಲ್ಲಿ ಹದಿನಾರು ಮತ್ತು ಆಜ್ಞಾ ಚಕ್ರದಲ್ಲಿ ಎರಡು (<em>ಷಟ್ಚಕ್ರನಿರೂಪಣ</em> 4–32). ಪ್ರತಿ ದಳಕ್ಕೂ ಒಬ್ಬ ರಕ್ಷಕ ಯೋಗಿನೀ ಇದ್ದಾಳೆ — ಈ ಗ್ರಂಥದ ದೇವತೆಗಳು ನಿಖರವಾಗಿ ಅದೇ ದಳಶಕ್ತಿಗಳು. <em>ಲಲಿತಾ ಸಹಸ್ರನಾಮ</em> ಅವರನ್ನು ಗುಂಪುಗುಂಪಾಗಿ ಹೆಸರಿಸುತ್ತದೆ (ನಾಮ 475–527); ಉಮಾನಂದನಾಥರ <em>ನಿತ್ಯೋತ್ಸವ</em> ತನ್ನ ಯೋಗಿನೀನ್ಯಾಸದಲ್ಲಿ ಎಲ್ಲ ಐವತ್ತು ಹೆಸರುಗಳನ್ನೂ ನೀಡುತ್ತದೆ:')}
       {_mp_cakra_table()}
-      <p class="mp-small">Only <span class="kn-inline kn-t" lang="sa-Knda">ಳ</span><span class="kn-inline dv-t" lang="sa-Deva">ळ</span> (Bandhamocinī), the fifty-first letter of this book, stands outside the fifty petals.</p>
-      <p>To recite these letters and their goddesses correctly is therefore to touch, petal by petal, the whole path that the Kuṇḍalinī travels from the base of the spine upward. Tradition holds that such recitation grants mastery of speech — eloquence and power in oratory — and helps to rouse that energy from below; and that the goddesses, when pleased, bestow blessings both material and spiritual. The book's own verses promise as much. Of the pīṭha of <span class="kn-inline kn-t" lang="sa-Knda">ಕ್ಷ</span><span class="kn-inline dv-t" lang="sa-Deva">क्ष</span> it says:</p>
-      {_q("यत्र ते पतितो देवि तत्र सिद्धिरदूरतः", "§51", "“Where [your hair] fell, O Devī, there siddhi is not far off.”")}
-      <p>and around the pīṭha of <span class="kn-inline kn-t" lang="sa-Knda">ಕ</span><span class="kn-inline dv-t" lang="sa-Deva">क</span> its upapīṭhas are said to grant the light of Brahma-vidyā (Brāhmī), victory (Kaumārī) and the crushing of enemies (Vārāhī) (<a href="/maatrika-peetha/ka/">§17</a>).</p>
+      {TB("p", f'Only {S("ಳ")} (Bandhamocinī), the fifty-first letter of this book, stands outside the fifty petals.', f'ಈ ಗ್ರಂಥದ ಐವತ್ತೊಂದನೆಯ ಅಕ್ಷರವಾದ {S("ಳ")} (ಬನ್ಧಮೋಚಿನೀ) ಮಾತ್ರ ಐವತ್ತು ದಳಗಳ ಹೊರಗಿದೆ.', "mp-small")}
+      {p(f'To recite these letters and their goddesses correctly is therefore to touch, petal by petal, the whole path that the Kuṇḍalinī travels from the base of the spine upward. Tradition holds that such recitation grants mastery of speech — eloquence and power in oratory — and helps to rouse that energy from below; and that the goddesses, when pleased, bestow blessings both material and spiritual. The book\'s own verses promise as much. Of the pīṭha of {S("ಕ್ಷ")} it says:',
+         f'ಆದ್ದರಿಂದ ಈ ಅಕ್ಷರಗಳನ್ನೂ ಅವುಗಳ ದೇವತೆಗಳನ್ನೂ ಶುದ್ಧವಾಗಿ ಪಠಿಸುವುದೆಂದರೆ, ಕುಂಡಲಿನಿಯು ಬೆನ್ನುಹುರಿಯ ತಳದಿಂದ ಮೇಲಕ್ಕೆ ಸಾಗುವ ಸಂಪೂರ್ಣ ಮಾರ್ಗವನ್ನು ದಳದಳವಾಗಿ ಸ್ಪರ್ಶಿಸಿದಂತೆ. ಇಂತಹ ಪಠಣವು ವಾಕ್ಸಿದ್ಧಿಯನ್ನು — ವಾಗ್ಮಿತೆ ಮತ್ತು ಭಾಷಣಶಕ್ತಿಯನ್ನು — ನೀಡುತ್ತದೆ, ಆ ಶಕ್ತಿಯನ್ನು ಕೆಳಗಿನಿಂದ ಎಚ್ಚರಿಸಲು ನೆರವಾಗುತ್ತದೆ; ಪ್ರಸನ್ನರಾದ ದೇವತೆಗಳು ಐಹಿಕ ಹಾಗೂ ಆಧ್ಯಾತ್ಮಿಕ ಎರಡೂ ಅನುಗ್ರಹಗಳನ್ನು ಕರುಣಿಸುತ್ತಾರೆ ಎಂದು ಸಂಪ್ರದಾಯ ಹೇಳುತ್ತದೆ. ಗ್ರಂಥದ ಶ್ಲೋಕಗಳೂ ಇದನ್ನೇ ಭರವಸೆ ನೀಡುತ್ತವೆ. {S("ಕ್ಷ")} ಕಾರದ ಪೀಠದ ಕುರಿತು ಅದು ಹೇಳುತ್ತದೆ:')}
+      {_q("यत्र ते पतितो देवि तत्र सिद्धिरदूरतः", "§51", T("“Where [your hair] fell, O Devī, there siddhi is not far off.”", "“ದೇವಿ, ನಿನ್ನ [ಕೇಶಪಾಶ] ಎಲ್ಲಿ ಬಿದ್ದಿತೋ, ಅಲ್ಲಿ ಸಿದ್ಧಿ ದೂರವಿಲ್ಲ.”"))}
+      {p(f'and around the pīṭha of {S("ಕ")} its upapīṭhas are said to grant the light of Brahma-vidyā (Brāhmī), victory (Kaumārī) and the crushing of enemies (Vārāhī) (<a href="/maatrika-peetha/ka/">§17</a>).',
+         f'ಮತ್ತು {S("ಕ")} ಕಾರದ ಪೀಠದ ಸುತ್ತಲಿನ ಉಪಪೀಠಗಳು ಬ್ರಹ್ಮವಿದ್ಯೆಯ ಪ್ರಕಾಶ (ಬ್ರಾಹ್ಮೀ), ಜಯ (ಕೌಮಾರೀ) ಮತ್ತು ಶತ್ರುಮರ್ದನ (ವಾರಾಹೀ) ನೀಡುತ್ತವೆ ಎನ್ನಲಾಗಿದೆ (<a href="/maatrika-peetha/ka/">§17</a>).')}
 
-      <h3>Getting the sound right — what the Śikṣā teaches</h3>
-      <p><em>Śikṣā</em>, the science of pronunciation, is the first of the six Vedāṅgas, the limbs of the Veda; the <em>Pāṇinīya Śikṣā</em> calls it the Veda's nose (<em>śikṣā ghrāṇaṃ tu vedasya</em>, v. 42). The <em>Taittirīya Upaniṣad</em> opens its teaching with it:</p>
-      {_q("शीक्षां व्याख्यास्यामः । वर्णः स्वरः । मात्रा बलम् । साम सन्तानः ।", "Taittirīya Upaniṣad 1.2.1", "“We shall explain pronunciation: the letter, the pitch, the length, the force, the evenness, the joining.”")}
-      <p>The <em>Pāṇinīya Śikṣā</em> warns what a careless utterance does:</p>
-      {_q("मन्त्रो हीनः स्वरतो वर्णतो वा मिथ्याप्रयुक्तो न तमर्थमाह । स वाग्वज्रो यजमानं हिनस्ति यथेन्द्रशत्रुः स्वरतोऽपराधात् ॥", "Pāṇinīya Śikṣā 52", "“A mantra uttered wrongly — wanting in pitch or in letter — does not convey its meaning. It becomes a thunderbolt of speech that strikes the one who offers it, as ‘Indraśatru’ did through a fault of accent.”")}
-      <p>and it names the six virtues of a good reciter — <em>mādhuryam akṣaravyaktiḥ padacchedas tu susvaraḥ | dhairyaṃ layasamarthaṃ ca</em>: sweetness, distinct letters, clear division of words, good tone, composure and steady rhythm (v. 33). That is the purpose of this book: a script you can read with ease, so that every letter is spoken exactly as it should be.</p>
+      {h3("Getting the sound right — what the Śikṣā teaches", "ಶುದ್ಧ ಉಚ್ಚಾರಣೆ — ಶಿಕ್ಷಾಶಾಸ್ತ್ರ ಏನು ಹೇಳುತ್ತದೆ")}
+      {p('<em>Śikṣā</em>, the science of pronunciation, is the first of the six Vedāṅgas, the limbs of the Veda; the <em>Pāṇinīya Śikṣā</em> calls it the Veda\'s nose (<em>śikṣā ghrāṇaṃ tu vedasya</em>, v. 42). The <em>Taittirīya Upaniṣad</em> opens its teaching with it:',
+         'ಉಚ್ಚಾರಣಶಾಸ್ತ್ರವಾದ <em>ಶಿಕ್ಷಾ</em> ವೇದದ ಅಂಗಗಳಾದ ಆರು ವೇದಾಂಗಗಳಲ್ಲಿ ಮೊದಲನೆಯದು; <em>ಪಾಣಿನೀಯ ಶಿಕ್ಷಾ</em> ಅದನ್ನು ವೇದದ ಮೂಗು ಎನ್ನುತ್ತದೆ (<em>ಶಿಕ್ಷಾ ಘ್ರಾಣಂ ತು ವೇದಸ್ಯ</em>, 42). <em>ತೈತ್ತಿರೀಯ ಉಪನಿಷತ್ತು</em> ತನ್ನ ಉಪದೇಶವನ್ನು ಅದರಿಂದಲೇ ಆರಂಭಿಸುತ್ತದೆ:')}
+      {_q("शीक्षां व्याख्यास्यामः । वर्णः स्वरः । मात्रा बलम् । साम सन्तानः ।", T("Taittirīya Upaniṣad 1.2.1", "ತೈತ್ತಿರೀಯ ಉಪನಿಷತ್ 1.2.1"), T("“We shall explain pronunciation: the letter, the pitch, the length, the force, the evenness, the joining.”", "“ಉಚ್ಚಾರಣೆಯನ್ನು ವಿವರಿಸುತ್ತೇವೆ: ವರ್ಣ (ಅಕ್ಷರ), ಸ್ವರ, ಮಾತ್ರೆ (ಹ್ರಸ್ವ-ದೀರ್ಘ), ಬಲ (ಪ್ರಯತ್ನ), ಸಾಮ (ಸಮತೆ), ಸಂತಾನ (ಜೋಡಣೆ).”"))}
+      {p('The <em>Pāṇinīya Śikṣā</em> warns what a careless utterance does:', 'ಅಜಾಗರೂಕ ಉಚ್ಚಾರಣೆ ಏನು ಮಾಡುತ್ತದೆ ಎಂದು <em>ಪಾಣಿನೀಯ ಶಿಕ್ಷಾ</em> ಎಚ್ಚರಿಸುತ್ತದೆ:')}
+      {_q("मन्त्रो हीनः स्वरतो वर्णतो वा मिथ्याप्रयुक्तो न तमर्थमाह । स वाग्वज्रो यजमानं हिनस्ति यथेन्द्रशत्रुः स्वरतोऽपराधात् ॥", T("Pāṇinīya Śikṣā 52", "ಪಾಣಿನೀಯ ಶಿಕ್ಷಾ 52"), T("“A mantra uttered wrongly — wanting in pitch or in letter — does not convey its meaning. It becomes a thunderbolt of speech that strikes the one who offers it, as ‘Indraśatru’ did through a fault of accent.”", "“ಸ್ವರದಲ್ಲಾಗಲಿ ವರ್ಣದಲ್ಲಾಗಲಿ ಕೊರತೆಯಿರುವ, ತಪ್ಪಾಗಿ ಪ್ರಯೋಗಿಸಿದ ಮಂತ್ರವು ತನ್ನ ಅರ್ಥವನ್ನು ನೀಡುವುದಿಲ್ಲ. ಸ್ವರದೋಷದಿಂದ ‘ಇಂದ್ರಶತ್ರು’ ಆದಂತೆ, ಅದು ವಾಗ್ವಜ್ರವಾಗಿ ಯಜಮಾನನನ್ನೇ ಘಾತಿಸುತ್ತದೆ.”"))}
+      {p('and it names the six virtues of a good reciter — <em>mādhuryam akṣaravyaktiḥ padacchedas tu susvaraḥ | dhairyaṃ layasamarthaṃ ca</em>: sweetness, distinct letters, clear division of words, good tone, composure and steady rhythm (v. 33). That is the purpose of this book: a script you can read with ease, so that every letter is spoken exactly as it should be.',
+         'ಉತ್ತಮ ಪಾಠಕನ ಆರು ಗುಣಗಳನ್ನೂ ಅದು ಹೇಳುತ್ತದೆ — <em>ಮಾಧುರ್ಯಮಕ್ಷರವ್ಯಕ್ತಿಃ ಪದಚ್ಛೇದಸ್ತು ಸುಸ್ವರಃ । ಧೈರ್ಯಂ ಲಯಸಮರ್ಥಂ ಚ</em>: ಮಾಧುರ್ಯ, ಸ್ಪಷ್ಟ ಅಕ್ಷರಗಳು, ಸ್ಪಷ್ಟ ಪದವಿಭಾಗ, ಸುಸ್ವರ, ಧೈರ್ಯ ಮತ್ತು ಸ್ಥಿರ ಲಯ (33). ಈ ಗ್ರಂಥದ ಉದ್ದೇಶವೂ ಅದೇ: ಸುಲಭವಾಗಿ ಓದಬಲ್ಲ ಲಿಪಿಯಲ್ಲಿ, ಪ್ರತಿಯೊಂದು ಅಕ್ಷರವನ್ನೂ ಸರಿಯಾಗಿ ಉಚ್ಚರಿಸುವಂತೆ ಮಾಡುವುದು.')}
 
-      <h3>Śabda-brahmopāsanā — worshipping Brahman as sound</h3>
-      <p>The word <em>akṣara</em> means both "letter" and "the imperishable". Bhartṛhari begins the <em>Vākyapadīya</em>:</p>
-      {_q("अनादिनिधनं ब्रह्म शब्दतत्त्वं यदक्षरम् । विवर्ततेऽर्थभावेन प्रक्रिया जगतो यतः ॥", "Vākyapadīya 1.1", "“Brahman, without beginning or end, whose essence is the Word, the imperishable — it unfolds as the world of meanings, and from it the world proceeds.”")}
-      {_q("द्वे ब्रह्मणी वेदितव्ये शब्दब्रह्म परं च यत् । शब्दब्रह्मणि निष्णातः परं ब्रह्माधिगच्छति ॥", "Maitrāyaṇī Upaniṣad 6.22; cf. Brahmabindu Upaniṣad 17", "“Two Brahmans are to be known: Brahman as sound, and the Supreme. One who is steeped in the sound-Brahman attains the Supreme Brahman.”")}
-      <p>The <em>Śiva Sūtras</em> say simply <em>jñānādhiṣṭhānaṃ mātṛkā</em> — "the mātṛkā, the matrix of letters, is the ground of knowledge" (1.4). To recite the fifty letters as fifty goddesses, each sound given its full and correct form, is thus a way of worshipping Brahman in its form as sound: <em>śabda-brahmopāsanā</em>.</p>
+      {h3("Śabda-brahmopāsanā — worshipping Brahman as sound", "ಶಬ್ದಬ್ರಹ್ಮೋಪಾಸನೆ — ನಾದರೂಪದಲ್ಲಿ ಬ್ರಹ್ಮದ ಉಪಾಸನೆ")}
+      {p('The word <em>akṣara</em> means both "letter" and "the imperishable". Bhartṛhari begins the <em>Vākyapadīya</em>:',
+         '<em>ಅಕ್ಷರ</em> ಎಂಬ ಪದಕ್ಕೆ "ವರ್ಣ" ಮತ್ತು "ನಾಶವಿಲ್ಲದ್ದು" ಎಂಬ ಎರಡೂ ಅರ್ಥಗಳಿವೆ. ಭರ್ತೃಹರಿ <em>ವಾಕ್ಯಪದೀಯ</em>ವನ್ನು ಹೀಗೆ ಆರಂಭಿಸುತ್ತಾನೆ:')}
+      {_q("अनादिनिधनं ब्रह्म शब्दतत्त्वं यदक्षरम् । विवर्ततेऽर्थभावेन प्रक्रिया जगतो यतः ॥", T("Vākyapadīya 1.1", "ವಾಕ್ಯಪದೀಯ 1.1"), T("“Brahman, without beginning or end, whose essence is the Word, the imperishable — it unfolds as the world of meanings, and from it the world proceeds.”", "“ಆದಿ-ಅಂತ್ಯಗಳಿಲ್ಲದ, ಶಬ್ದವೇ ತತ್ತ್ವವಾಗಿರುವ, ಅಕ್ಷರವಾದ ಬ್ರಹ್ಮ — ಅದು ಅರ್ಥಗಳ ಜಗತ್ತಾಗಿ ವಿವರ್ತಿಸುತ್ತದೆ; ಜಗತ್ತಿನ ಪ್ರಕ್ರಿಯೆ ಅದರಿಂದಲೇ.”"))}
+      {_q("द्वे ब्रह्मणी वेदितव्ये शब्दब्रह्म परं च यत् । शब्दब्रह्मणि निष्णातः परं ब्रह्माधिगच्छति ॥", T("Maitrāyaṇī Upaniṣad 6.22; cf. Brahmabindu Upaniṣad 17", "ಮೈತ್ರಾಯಣೀ ಉಪನಿಷತ್ 6.22; ಹೋಲಿಸಿ: ಬ್ರಹ್ಮಬಿಂದು ಉಪನಿಷತ್ 17"), T("“Two Brahmans are to be known: Brahman as sound, and the Supreme. One who is steeped in the sound-Brahman attains the Supreme Brahman.”", "“ತಿಳಿಯಬೇಕಾದ ಬ್ರಹ್ಮಗಳು ಎರಡು: ಶಬ್ದಬ್ರಹ್ಮ ಮತ್ತು ಪರಬ್ರಹ್ಮ. ಶಬ್ದಬ್ರಹ್ಮದಲ್ಲಿ ನಿಷ್ಣಾತನಾದವನು ಪರಬ್ರಹ್ಮವನ್ನು ಪಡೆಯುತ್ತಾನೆ.”"))}
+      {p('The <em>Śiva Sūtras</em> say simply <em>jñānādhiṣṭhānaṃ mātṛkā</em> — "the mātṛkā, the matrix of letters, is the ground of knowledge" (1.4). To recite the fifty letters as fifty goddesses, each sound given its full and correct form, is thus a way of worshipping Brahman in its form as sound: <em>śabda-brahmopāsanā</em>.',
+         '<em>ಶಿವಸೂತ್ರ</em>ಗಳು ಸರಳವಾಗಿ <em>ಜ್ಞಾನಾಧಿಷ್ಠಾನಂ ಮಾತೃಕಾ</em> — "ಅಕ್ಷರಗಳ ಮೂಲವಾದ ಮಾತೃಕೆಯೇ ಜ್ಞಾನದ ಆಧಾರ" (1.4) — ಎನ್ನುತ್ತವೆ. ಐವತ್ತು ಅಕ್ಷರಗಳನ್ನು ಐವತ್ತು ದೇವತೆಗಳೆಂದು ಭಾವಿಸಿ, ಪ್ರತಿ ಧ್ವನಿಗೂ ಅದರ ಪೂರ್ಣ ಮತ್ತು ಶುದ್ಧ ರೂಪವನ್ನು ನೀಡಿ ಪಠಿಸುವುದು ನಾದರೂಪದ ಬ್ರಹ್ಮದ ಉಪಾಸನೆ: <em>ಶಬ್ದಬ್ರಹ್ಮೋಪಾಸನೆ</em>.')}
     </section>"""
 
 def _mp_sources():
     A = lambda url, t: f'<a href="{url}" target="_blank" rel="noopener">{t}</a>'
+    li = lambda en, kn: TB("li", en, kn)
     return f"""
     <div class="panel mp-sources" id="sources">
-      <div class="panel-head"><h2>Sources of the verses — references</h2></div>
-      <p><strong>What the book says.</strong> The foreword names no individual texts; it says only that the passages were gathered from mantra and tantra texts and from the Purāṇas (<em>mantra-tantra-grantha-gatān paurāṇikāṃś ca bhāgān</em>). As identified by the Kannada transliterator, Sudarshan Ravi, they come from tantras such as the <strong>Rudrayāmala</strong> and the <strong>Siddha-Śābara Tantra</strong>, and others of that class.</p>
-      <p><strong>What we have traced so far</strong> in printed editions (December 2026):</p>
+      <div class="panel-head">{TB("h2", "Sources of the verses — references", "ಶ್ಲೋಕಗಳ ಆಕರಗಳು — ಉಲ್ಲೇಖಗಳು")}</div>
+      {TB("p", "<strong>What the book says.</strong> The foreword names no individual texts; it says only that the passages were gathered from mantra and tantra texts and from the Purāṇas (<em>mantra-tantra-grantha-gatān paurāṇikāṃś ca bhāgān</em>). As identified by the Kannada transliterator, Sudarshan Ravi, they come from tantras such as the <strong>Rudrayāmala</strong> and the <strong>Siddha-Śābara Tantra</strong>, and others of that class.",
+             "<strong>ಗ್ರಂಥ ಏನು ಹೇಳುತ್ತದೆ.</strong> ಪ್ರಸ್ತಾವನೆ ಯಾವುದೇ ನಿರ್ದಿಷ್ಟ ಗ್ರಂಥವನ್ನು ಹೆಸರಿಸುವುದಿಲ್ಲ; ಭಾಗಗಳನ್ನು ಮಂತ್ರ-ತಂತ್ರ ಗ್ರಂಥಗಳಿಂದಲೂ ಪುರಾಣಗಳಿಂದಲೂ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ ಎಂದು ಮಾತ್ರ ಹೇಳುತ್ತದೆ (<em>ಮನ್ತ್ರ-ತನ್ತ್ರ-ಗ್ರನ್ಥ-ಗತಾನ್ ಪೌರಾಣಿಕಾಂಶ್ಚ ಭಾಗಾನ್</em>). ಕನ್ನಡ ಲಿಪ್ಯಂತರಕಾರರಾದ ಸುದರ್ಶನ ರವಿ ಅವರ ಪ್ರಕಾರ, ಇವು <strong>ರುದ್ರಯಾಮಲ</strong>, <strong>ಸಿದ್ಧ-ಶಾಬರ ತಂತ್ರ</strong> ಮತ್ತು ಆ ವರ್ಗದ ಇತರ ತಂತ್ರಗಳಿಂದ ಬಂದವು.")}
+      {TB("p", "<strong>What we have traced so far</strong> in printed editions (December 2026):", "<strong>ಇದುವರೆಗೆ ಮುದ್ರಿತ ಆವೃತ್ತಿಗಳಲ್ಲಿ ನಾವು ಪತ್ತೆಹಚ್ಚಿರುವುದು</strong> (ಡಿಸೆಂಬರ್ 2026):")}
       <ol class="mp-refs">
-        <li><strong>The lists of the letters' tantric names</strong> are drawn, often word for word, from three lexicons printed together in the <em>Tantrābhidhāna</em>: the <em>Mantrābhidhāna</em>, the <em>Prakārāntara-mantrābhidhāna</em> and Mahīdāsa's <em>Mātṛkānighaṇṭu</em>. For example, Mantrābhidhāna v. 1 — <em>a-kāraḥ keśavo viṣṇuḥ śrīkaṇṭho'pi svarādikaḥ | mastakañ ca lalāṭañ ca hastaś ca varavarṇini</em> — is the opening of <a href="/maatrika-peetha/a/">§1</a>.</li>
-        <li><strong>The fifty pīṭhas in alphabetical order</strong> — Kāmarūpa for <em>a</em>, Vārāṇasī for <em>ā</em>, Nepāla for <em>i</em> … Chāyācchatra for <em>kṣa</em> — follow the mātṛkā-pīṭha-nyāsa of the <em>Jñānārṇava Tantra</em> (14.111–124): <em>kāmarūpaṃ mahāpīṭhaṃ pīṭhaṃ vārāṇasī tataḥ … pañcāśat-pīṭha-vinyāsaṃ mātṛkāvan nyaset sadā</em>. The same scheme appears in the <em>Bṛhannīla Tantra</em> (paṭala 5) and Kṛṣṇānanda's <em>Tantrasāra</em>, as D. C. Sircar documents.</li>
-        <li><strong>Rudrayāmala.</strong> The <em>Uttaratantra</em> of the Rudrayāmala invokes, in a kavaca of paṭala 74, <em>kāmarūpākhya-pīṭhādi pañcāśat pīṭha-devatāḥ</em> — "the fifty pīṭha-deities beginning with Kāmarūpa" (v. 47); and, as Sircar notes, the Rudrayāmala places Kāmarūpa at the yoni, as this book does for <em>a</em>.</li>
-        <li><strong>The fifty letter-goddesses</strong> (Amṛtā … Kṣamāvatī) are the yoginīs of the Śrīvidyā tradition: listed in the <em>Brahmāṇḍa Purāṇa</em> (Lalitopākhyāna 44), named group by group in the <em>Lalitā Sahasranāma</em> (475–527), and given in full in Umānandanātha's <em>Nityotsava</em>.</li>
-        <li><strong>Not yet traced in any printed edition:</strong> the dhyāna verses, the second names of the goddesses (Ajāmukhī, Atharviṇī …), and the verses on each pīṭha and its upapīṭhas. These most likely come from tantras that survive mainly in manuscripts or in living lineages — no critical edition of the Siddha-Śābara Tantra is accessible — or from the Tamil booklet on which the book is based. If you can identify a source, please <a href="/comments/">tell us</a>.</li>
+        {li("<strong>The lists of the letters' tantric names</strong> are drawn, often word for word, from three lexicons printed together in the <em>Tantrābhidhāna</em>: the <em>Mantrābhidhāna</em>, the <em>Prakārāntara-mantrābhidhāna</em> and Mahīdāsa's <em>Mātṛkānighaṇṭu</em>. For example, Mantrābhidhāna v. 1 — <em>a-kāraḥ keśavo viṣṇuḥ śrīkaṇṭho'pi svarādikaḥ | mastakañ ca lalāṭañ ca hastaś ca varavarṇini</em> — is the opening of <a href=\"/maatrika-peetha/a/\">§1</a>.",
+            "<strong>ಅಕ್ಷರಗಳ ತಾಂತ್ರಿಕ ನಾಮಗಳ ಪಟ್ಟಿಗಳನ್ನು</strong> ಬಹುಮಟ್ಟಿಗೆ ಪದಶಃ <em>ತನ್ತ್ರಾಭಿಧಾನ</em>ದಲ್ಲಿ ಒಟ್ಟಿಗೆ ಮುದ್ರಿತವಾದ ಮೂರು ನಿಘಂಟುಗಳಿಂದ ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ: <em>ಮನ್ತ್ರಾಭಿಧಾನ</em>, <em>ಪ್ರಕಾರಾನ್ತರ-ಮನ್ತ್ರಾಭಿಧಾನ</em> ಮತ್ತು ಮಹೀದಾಸನ <em>ಮಾತೃಕಾನಿಘಣ್ಟು</em>. ಉದಾಹರಣೆಗೆ ಮನ್ತ್ರಾಭಿಧಾನದ ಮೊದಲ ಶ್ಲೋಕ — <em>ಅ-ಕಾರಃ ಕೇಶವೋ ವಿಷ್ಣುಃ ಶ್ರೀಕಣ್ಠೋಽಪಿ ಸ್ವರಾದಿಕಃ । ಮಸ್ತಕಞ್ಚ ಲಲಾಟಞ್ಚ ಹಸ್ತಶ್ಚ ವರವರ್ಣಿನಿ</em> — <a href=\"/maatrika-peetha/a/\">§1</a> ರ ಆರಂಭ.")}
+        {li("<strong>The fifty pīṭhas in alphabetical order</strong> — Kāmarūpa for <em>a</em>, Vārāṇasī for <em>ā</em>, Nepāla for <em>i</em> … Chāyācchatra for <em>kṣa</em> — follow the mātṛkā-pīṭha-nyāsa of the <em>Jñānārṇava Tantra</em> (14.111–124): <em>kāmarūpaṃ mahāpīṭhaṃ pīṭhaṃ vārāṇasī tataḥ … pañcāśat-pīṭha-vinyāsaṃ mātṛkāvan nyaset sadā</em>. The same scheme appears in the <em>Bṛhannīla Tantra</em> (paṭala 5) and Kṛṣṇānanda's <em>Tantrasāra</em>, as D. C. Sircar documents.",
+            "<strong>ಅಕಾರಾದಿ ಕ್ರಮದ ಐವತ್ತು ಪೀಠಗಳು</strong> — ಅ ಕಾರಕ್ಕೆ ಕಾಮರೂಪ, ಆ ಕಾರಕ್ಕೆ ವಾರಾಣಸೀ, ಇ ಕಾರಕ್ಕೆ ನೇಪಾಲ … ಕ್ಷ ಕಾರಕ್ಕೆ ಛಾಯಾಚ್ಛತ್ರ — <em>ಜ್ಞಾನಾರ್ಣವ ತಂತ್ರ</em>ದ ಮಾತೃಕಾ-ಪೀಠ-ನ್ಯಾಸವನ್ನು ಅನುಸರಿಸುತ್ತವೆ (14.111–124): <em>ಕಾಮರೂಪಂ ಮಹಾಪೀಠಂ ಪೀಠಂ ವಾರಾಣಸೀ ತತಃ … ಪಞ್ಚಾಶತ್ಪೀಠವಿನ್ಯಾಸಂ ಮಾತೃಕಾವನ್ನ್ಯಸೇತ್ಸದಾ</em>. ಡಿ. ಸಿ. ಸರ್ಕಾರ್ ದಾಖಲಿಸಿರುವಂತೆ, ಇದೇ ಕ್ರಮ <em>ಬೃಹನ್ನೀಲ ತಂತ್ರ</em>ದಲ್ಲೂ (ಪಟಲ 5) ಕೃಷ್ಣಾನಂದನ <em>ತಂತ್ರಸಾರ</em>ದಲ್ಲೂ ಇದೆ.")}
+        {li("<strong>Rudrayāmala.</strong> The <em>Uttaratantra</em> of the Rudrayāmala invokes, in a kavaca of paṭala 74, <em>kāmarūpākhya-pīṭhādi pañcāśat pīṭha-devatāḥ</em> — \"the fifty pīṭha-deities beginning with Kāmarūpa\" (v. 47); and, as Sircar notes, the Rudrayāmala places Kāmarūpa at the yoni, as this book does for <em>a</em>.",
+            "<strong>ರುದ್ರಯಾಮಲ.</strong> ರುದ್ರಯಾಮಲದ <em>ಉತ್ತರತಂತ್ರ</em>ವು 74ನೇ ಪಟಲದ ಒಂದು ಕವಚದಲ್ಲಿ <em>ಕಾಮರೂಪಾಖ್ಯಪೀಠಾದಿ ಪಞ್ಚಾಶತ್ ಪೀಠದೇವತಾಃ</em> — \"ಕಾಮರೂಪದಿಂದ ಆರಂಭವಾಗುವ ಐವತ್ತು ಪೀಠದೇವತೆಗಳು\" (ಶ್ಲೋಕ 47) — ಎಂದು ಆವಾಹಿಸುತ್ತದೆ; ಸರ್ಕಾರ್ ಗಮನಿಸುವಂತೆ, ಈ ಗ್ರಂಥದ ಅ ಕಾರದಂತೆಯೇ ರುದ್ರಯಾಮಲವೂ ಕಾಮರೂಪವನ್ನು ಯೋನಿಸ್ಥಾನವೆನ್ನುತ್ತದೆ.")}
+        {li("<strong>The fifty letter-goddesses</strong> (Amṛtā … Kṣamāvatī) are the yoginīs of the Śrīvidyā tradition: listed in the <em>Brahmāṇḍa Purāṇa</em> (Lalitopākhyāna 44), named group by group in the <em>Lalitā Sahasranāma</em> (475–527), and given in full in Umānandanātha's <em>Nityotsava</em>.",
+            "<strong>ಐವತ್ತು ಅಕ್ಷರದೇವತೆಗಳು</strong> (ಅಮೃತಾ … ಕ್ಷಮಾವತೀ) ಶ್ರೀವಿದ್ಯಾ ಸಂಪ್ರದಾಯದ ಯೋಗಿನಿಯರು: <em>ಬ್ರಹ್ಮಾಂಡ ಪುರಾಣ</em>ದ ಲಲಿತೋಪಾಖ್ಯಾನದಲ್ಲಿ (ಅಧ್ಯಾಯ 44) ಪಟ್ಟಿಯಾಗಿ, <em>ಲಲಿತಾ ಸಹಸ್ರನಾಮ</em>ದಲ್ಲಿ ಗುಂಪುಗುಂಪಾಗಿ (475–527), ಮತ್ತು ಉಮಾನಂದನಾಥರ <em>ನಿತ್ಯೋತ್ಸವ</em>ದಲ್ಲಿ ಸಂಪೂರ್ಣವಾಗಿ.")}
+        {li("<strong>Not yet traced in any printed edition:</strong> the dhyāna verses, the second names of the goddesses (Ajāmukhī, Atharviṇī …), and the verses on each pīṭha and its upapīṭhas. These most likely come from tantras that survive mainly in manuscripts or in living lineages — no critical edition of the Siddha-Śābara Tantra is accessible — or from the Tamil booklet on which the book is based. If you can identify a source, please <a href=\"/comments/\">tell us</a>.",
+            "<strong>ಇನ್ನೂ ಯಾವುದೇ ಮುದ್ರಿತ ಆವೃತ್ತಿಯಲ್ಲಿ ಪತ್ತೆಯಾಗದವು:</strong> ಧ್ಯಾನಶ್ಲೋಕಗಳು, ದೇವತೆಗಳ ಎರಡನೆಯ ನಾಮಗಳು (ಅಜಾಮುಖೀ, ಅಥರ್ವಿಣೀ …), ಮತ್ತು ಪ್ರತಿ ಪೀಠ ಹಾಗೂ ಉಪಪೀಠಗಳ ಶ್ಲೋಕಗಳು. ಇವು ಬಹುಶಃ ಮುಖ್ಯವಾಗಿ ಹಸ್ತಪ್ರತಿಗಳಲ್ಲಿ ಅಥವಾ ಜೀವಂತ ಗುರುಪರಂಪರೆಗಳಲ್ಲಿ ಉಳಿದಿರುವ ತಂತ್ರಗಳಿಂದ ಬಂದವು — ಸಿದ್ಧ-ಶಾಬರ ತಂತ್ರದ ಯಾವುದೇ ಪರಿಷ್ಕೃತ ಆವೃತ್ತಿ ಲಭ್ಯವಿಲ್ಲ — ಅಥವಾ ಈ ಗ್ರಂಥಕ್ಕೆ ಆಧಾರವಾದ ತಮಿಳು ಕಿರುಪುಸ್ತಕದಿಂದ. ನೀವು ಯಾವುದೇ ಆಕರವನ್ನು ಗುರುತಿಸಬಲ್ಲಿರಾದರೆ ದಯವಿಟ್ಟು <a href=\"/comments/\">ತಿಳಿಸಿ</a>.")}
       </ol>
-      <details class="mp-bib"><summary>Editions and works consulted</summary>
+      <details class="mp-bib"><summary>{T("Editions and works consulted", "ಪರಿಶೀಲಿಸಿದ ಆವೃತ್ತಿಗಳು ಮತ್ತು ಕೃತಿಗಳು")}</summary>
         <ul>
           <li><em>Tantrābhidhāna</em> (Mantrābhidhāna, Prakārāntara-mantrābhidhāna, Bījanighaṇṭu, Mātṛkānighaṇṭu of Mahīdāsa, Mudrānighaṇṭu), ed. Tārānātha Vidyāratna, Tantrik Texts vol. I, ed. Arthur Avalon. London: Luzac; Calcutta: Sanskrit Press Depository, 1913; 2nd ed. Pañcānana Bhaṭṭācārya, 1937. {A("https://archive.org/details/ksu.ai108.tantriktextsvol10000.vol-1", "archive.org")}</li>
           <li><em>Jñānārṇava Tantra</em>, Ānandāśrama Sanskrit Series 69, Poona: Ānandāśrama, 2nd ed. 1952; paṭala 14. {A("https://archive.org/details/jnanarnava-tantra", "archive.org")}</li>
@@ -1170,90 +1243,110 @@ def build_maatrika_index():
     card = lambda d: (f'<a class="mp-card" href="/maatrika-peetha/{d["slug"]}/">'
                       f'<span class="mp-n">{d["n"]}</span>{_dual(d["akshara"], "mp-ak")}'
                       f'{_dual(d["names"], "mp-nm")}'
-                      f'<span class="mp-ia">{esc(d["names_iast"])}</span></a>')
+                      f'<span class="mp-ia l-en">{esc(d["names_iast"])}</span></a>')
     vowels = "".join(card(d) for d in ds[:16])
     cons = "".join(card(d) for d in ds[16:])
     pre = maatrika["front"]["preface"]
     preface = (f'<p class="kn-t" lang="sa-Knda">{"<br>".join(esc(l) for l in pre)}</p>'
                f'<p class="dv-t" lang="sa-Deva">{"<br>".join(esc(to_deva(l)) for l in pre)}</p>')
     D = lambda s: _dual(s, "kn-inline")        # inline Saṃskṛta example in either script
+    li = lambda en, kn: TB("li", en, kn)
+    dev_pdf = (f'<a class="mp-btn ghost" href="{_ver(MP_PDF_DEV)}" download>⬇ <span lang="hi">देवनागरी</span> PDF — '
+               f'{T("Saṃskṛta edition", "ಸಂಸ್ಕೃತ ಆವೃತ್ತಿ")} ({_mp_pdf_size(MP_PDF_DEV)})</a>') if _mp_has_dev() else ''
     body = f"""
     <div class="mp-hero">
       <img class="mp-cover" src="/maatrika-peetha/img/cover.jpg" width="401" height="496" alt="The Goddess seated on a lotus — cover image of Pañcāśat Pīṭha Rahasyam">
       <div>
         <div class="mp-title">{_dual("ಪಞ್ಚಾಶತ್ ಪೀಠ ರಹಸ್ಯಮ್")}</div>
-        <h1>Pañcāśat Pīṭha Rahasyam</h1>
-        <p class="mp-lead"><em>The Secret of the Fifty Seats.</em> The prayers that invoke the <strong>Mātṛkā goddesses</strong> — the akṣara-devatās who preside over each letter of the Saṃskṛta alphabet — transliterated into Kannada script for clearer pronunciation, and readable here in Devanagari too.</p>
-        <div class="mp-actions">{_mp_toggle()}</div>
-        <p class="mp-actions"><a class="mp-btn" href="#letters">Read letter by letter ↓</a> <a class="mp-btn ghost" href="#why">Why read this?</a> <a class="mp-btn ghost" href="#sources">Sources</a></p>
-        <p class="mp-actions mp-dl"><a class="mp-btn ghost" href="{_ver(MP_PDF)}" download>⬇ <span lang="kn">ಕನ್ನಡ</span> PDF — the original book ({_mp_pdf_size()})</a>
-          {f'<a class="mp-btn ghost" href="{_ver(MP_PDF_DEV)}" download>⬇ <span lang="hi">देवनागरी</span> PDF — Saṃskṛta edition ({_mp_pdf_size(MP_PDF_DEV)})</a>' if _mp_has_dev() else ''}</p>
+        <h1>{T("Pañcāśat Pīṭha Rahasyam", "ಐವತ್ತು ಪೀಠಗಳ ರಹಸ್ಯ")}</h1>
+        {TB("p", "<em>The Secret of the Fifty Seats.</em> The prayers that invoke the <strong>Mātṛkā goddesses</strong> — the akṣara-devatās who preside over each letter of the Saṃskṛta alphabet — transliterated into Kannada script for clearer pronunciation, and readable here in Devanagari too.",
+                "ಸಂಸ್ಕೃತ ವರ್ಣಮಾಲೆಯ ಪ್ರತಿಯೊಂದು ಅಕ್ಷರಕ್ಕೂ ಅಧಿಷ್ಠಾತ್ರಿಯರಾದ ಅಕ್ಷರದೇವತೆಗಳಾದ <strong>ಮಾತೃಕಾ ದೇವಿಯರನ್ನು</strong> ಆವಾಹಿಸುವ ಸ್ತುತಿಗಳು — ಶುದ್ಧ ಉಚ್ಚಾರಣೆಗಾಗಿ ಕನ್ನಡ ಲಿಪಿಗೆ ಲಿಪ್ಯಂತರಿಸಲಾಗಿದೆ; ಇಲ್ಲಿ ದೇವನಾಗರೀ ಲಿಪಿಯಲ್ಲೂ ಓದಬಹುದು.", "mp-lead")}
+        {_mp_tools()}
+        <p class="mp-actions"><a class="mp-btn" href="#letters">{T("Read letter by letter ↓", "ಅಕ್ಷರದಿಂದ ಅಕ್ಷರಕ್ಕೆ ಓದಿ ↓")}</a> <a class="mp-btn ghost" href="#why">{T("Why read this?", "ಏಕೆ ಓದಬೇಕು?")}</a> <a class="mp-btn ghost" href="#sources">{T("Sources", "ಆಕರಗಳು")}</a></p>
+        <p class="mp-actions mp-dl"><a class="mp-btn ghost" href="{_ver(MP_PDF)}" download>⬇ <span lang="kn">ಕನ್ನಡ</span> PDF — {T("the original book", "ಮೂಲ ಪುಸ್ತಕ")} ({_mp_pdf_size()})</a>
+          {dev_pdf}</p>
       </div>
     </div>
 
     <div class="prose mp-intro">
-      <h2>The letters as mothers</h2>
-      <p>In the tantric traditions the letters of the alphabet are not mere signs. They are the <em>mātṛkās</em> — literally "little mothers" — because every mantra, every word and every meaning is born from them. Each letter has a goddess who presides over it, an <em>akṣara-devatā</em> or <em>yoginī</em>, and a <em>pīṭha</em>: a seat on earth where her power is held to be especially present. To pronounce a letter correctly is, in this view, to call on that goddess by her own sound.</p>
+      {TB("h2", "The letters as mothers", "ಅಕ್ಷರಗಳೇ ಮಾತೃಕೆಗಳು")}
+      {TB("p", "In the tantric traditions the letters of the alphabet are not mere signs. They are the <em>mātṛkās</em> — literally \"little mothers\" — because every mantra, every word and every meaning is born from them. Each letter has a goddess who presides over it, an <em>akṣara-devatā</em> or <em>yoginī</em>, and a <em>pīṭha</em>: a seat on earth where her power is held to be especially present. To pronounce a letter correctly is, in this view, to call on that goddess by her own sound.",
+             "ತಾಂತ್ರಿಕ ಸಂಪ್ರದಾಯಗಳಲ್ಲಿ ವರ್ಣಮಾಲೆಯ ಅಕ್ಷರಗಳು ಕೇವಲ ಚಿಹ್ನೆಗಳಲ್ಲ. ಪ್ರತಿಯೊಂದು ಮಂತ್ರ, ಪ್ರತಿಯೊಂದು ಪದ, ಪ್ರತಿಯೊಂದು ಅರ್ಥ ಅವುಗಳಿಂದಲೇ ಹುಟ್ಟುವುದರಿಂದ ಅವು <em>ಮಾತೃಕೆಗಳು</em> — ಅಕ್ಷರಶಃ \"ತಾಯಂದಿರು\". ಪ್ರತಿ ಅಕ್ಷರಕ್ಕೂ ಅಧಿಷ್ಠಾನ ದೇವತೆಯಾದ ಒಬ್ಬ <em>ಅಕ್ಷರದೇವತೆ</em> ಅಥವಾ <em>ಯೋಗಿನೀ</em> ಇದ್ದಾಳೆ; ಮತ್ತು ಅವಳ ಶಕ್ತಿ ವಿಶೇಷವಾಗಿ ನೆಲೆಸಿರುವ ಭೂಮಿಯ ಮೇಲಿನ ಒಂದು ಸ್ಥಾನ — <em>ಪೀಠ</em> — ಇದೆ. ಈ ದೃಷ್ಟಿಯಲ್ಲಿ ಒಂದು ಅಕ್ಷರವನ್ನು ಶುದ್ಧವಾಗಿ ಉಚ್ಚರಿಸುವುದೆಂದರೆ ಆ ದೇವತೆಯನ್ನು ಅವಳದೇ ನಾದದಿಂದ ಕರೆಯುವುದು.")}
 
-      <h2>The fifty seats</h2>
-      <p>The pīṭhas come from the story of Satī. When she gave up her body at her father Dakṣa's sacrifice, Śiva wandered the worlds carrying it; Viṣṇu's discus cut the body apart, and wherever a part of it fell a pīṭha arose. The verses of this book tie the letters to these seats. <span lang="sa-Knda" class="kn-inline kn-t">ಅ</span><span lang="sa-Deva" class="kn-inline dv-t">अ</span> arises at Kāmarūpa, called the first pīṭha; <span lang="sa-Knda" class="kn-inline kn-t">ಋ</span><span lang="sa-Deva" class="kn-inline dv-t">ऋ</span> at Pūrṇagiri, where her nose fell; <span lang="sa-Knda" class="kn-inline kn-t">ೠ</span><span lang="sa-Deva" class="kn-inline dv-t">ॠ</span> at Arbudācala; <span lang="sa-Knda" class="kn-inline kn-t">ಕ</span><span lang="sa-Deva" class="kn-inline dv-t">क</span> at Śrīpīṭha, where her head fell; and the last letter, <span lang="sa-Knda" class="kn-inline kn-t">ಕ್ಷ</span><span lang="sa-Deva" class="kn-inline dv-t">क्ष</span>, at Chatrapīṭha, where her braided hair fell. The title speaks of <em>fifty</em> — pañcāśat, the traditional count of the mātṛkā letters; the book's sequence runs to fifty-one, from <span lang="sa-Knda" class="kn-inline kn-t">ಅ</span><span lang="sa-Deva" class="kn-inline dv-t">अ</span> to <span lang="sa-Knda" class="kn-inline kn-t">ಕ್ಷ</span><span lang="sa-Deva" class="kn-inline dv-t">क्ष</span>, and includes <span lang="sa-Knda" class="kn-inline kn-t">ಳ</span><span lang="sa-Deva" class="kn-inline dv-t">ळ</span>.</p>
-
+      {TB("h2", "The fifty seats", "ಐವತ್ತು ಪೀಠಗಳು")}
+      {TB("p", f"The pīṭhas come from the story of Satī. When she gave up her body at her father Dakṣa's sacrifice, Śiva wandered the worlds carrying it; Viṣṇu's discus cut the body apart, and wherever a part of it fell a pīṭha arose. The verses of this book tie the letters to these seats. {S('ಅ')} arises at Kāmarūpa, called the first pīṭha; {S('ಋ')} at Pūrṇagiri, where her nose fell; {S('ೠ')} at Arbudācala; {S('ಕ')} at Śrīpīṭha, where her head fell; and the last letter, {S('ಕ್ಷ')}, at Chatrapīṭha, where her braided hair fell. The title speaks of <em>fifty</em> — pañcāśat, the traditional count of the mātṛkā letters; the book's sequence runs to fifty-one, from {S('ಅ')} to {S('ಕ್ಷ')}, and includes {S('ಳ')}.",
+             f"ಪೀಠಗಳ ಮೂಲ ಸತೀದೇವಿಯ ಕಥೆ. ತಂದೆ ದಕ್ಷನ ಯಜ್ಞದಲ್ಲಿ ಅವಳು ದೇಹತ್ಯಾಗ ಮಾಡಿದಾಗ, ಶಿವನು ಆ ದೇಹವನ್ನು ಹೊತ್ತು ಲೋಕಗಳನ್ನೆಲ್ಲ ಅಲೆದನು; ವಿಷ್ಣುವಿನ ಚಕ್ರವು ಆ ದೇಹವನ್ನು ಛೇದಿಸಿತು, ಅದರ ಭಾಗಗಳು ಬಿದ್ದೆಡೆಯಲ್ಲೆಲ್ಲ ಒಂದೊಂದು ಪೀಠ ಉದಿಸಿತು. ಈ ಗ್ರಂಥದ ಶ್ಲೋಕಗಳು ಅಕ್ಷರಗಳನ್ನು ಈ ಪೀಠಗಳಿಗೆ ಜೋಡಿಸುತ್ತವೆ. {S('ಅ')} ಆದಿಪೀಠವೆನಿಸಿದ ಕಾಮರೂಪದಲ್ಲಿ ಉದಿಸುತ್ತದೆ; {S('ಋ')} ದೇವಿಯ ನಾಸಿಕ ಬಿದ್ದ ಪೂರ್ಣಗಿರಿಯಲ್ಲಿ; {S('ೠ')} ಅರ್ಬುದಾಚಲದಲ್ಲಿ; {S('ಕ')} ಶಿರಸ್ಸು ಬಿದ್ದ ಶ್ರೀಪೀಠದಲ್ಲಿ; ಕೊನೆಯ ಅಕ್ಷರ {S('ಕ್ಷ')} ಕೇಶಪಾಶ ಬಿದ್ದ ಛತ್ರಪೀಠದಲ್ಲಿ. ಶೀರ್ಷಿಕೆ <em>ಐವತ್ತು</em> (ಪಞ್ಚಾಶತ್) ಎನ್ನುತ್ತದೆ — ಇದು ಮಾತೃಕಾಕ್ಷರಗಳ ಸಾಂಪ್ರದಾಯಿಕ ಎಣಿಕೆ; ಗ್ರಂಥದ ಕ್ರಮ {S('ಅ')} ಯಿಂದ {S('ಕ್ಷ')} ವರೆಗೆ, {S('ಳ')} ಸಹಿತ, ಐವತ್ತೊಂದು ಅಕ್ಷರಗಳಾಗುತ್ತದೆ.")}
     </div>
     {_mp_why()}
     <div class="prose mp-intro">
-      <h2>What each letter's page holds</h2>
+      {TB("h2", "What each letter's page holds", "ಪ್ರತಿ ಅಕ್ಷರದ ಪುಟದಲ್ಲಿ ಏನಿದೆ")}
       <ol class="mp-what">
-        <li><strong>Her names and bīja.</strong> Every section opens with the formula <em>mātṛkā-pīṭha-rūpiṇī</em> — "she who has the form of the letter's seat" — then the goddess's names (often two, such as Amṛtā and Ajāmukhī for <span lang="sa-Knda" class="kn-inline kn-t">ಅ</span><span lang="sa-Deva" class="kn-inline dv-t">अ</span>) and her seed-syllable, the <em>bīja</em>: <span lang="sa-Knda" class="kn-inline kn-t">ಅಂ, ಕಂ, ಹಂ</span><span lang="sa-Deva" class="kn-inline dv-t">अं, कं, हं</span>…</li>
-        <li><strong>Her dhyāna.</strong> A line drawing of the goddess and the verse for meditating on her form: her colour, her mount, her faces and arms, and what she holds in her right and left hands. Ajāmukhī, for instance, is red, rides a swan and wears white, holding bow and boon-giving hand on the right, arrow and fear-dispelling hand on the left.</li>
-        <li><strong>The letter's many names.</strong> Long verse-lists of the secret names by which the tantras refer to the letter — gods, powers, elements, and the places on the body where it is set in <em>nyāsa</em>. <span lang="sa-Knda" class="kn-inline kn-t">ಅ</span><span lang="sa-Deva" class="kn-inline dv-t">अ</span> alone is Keśava, Viṣṇu, Śrīkaṇṭha, Amṛta, Brahmā and "the first of the praṇava", among dozens more.</li>
-        <li><strong>Its pīṭha and upapīṭhas.</strong> Which part of Satī fell there and what the place bestows — and, for thirteen of the letters, the lesser seats (<em>upapīṭhas</em>) around it where her ornaments fell, each held by one of the mothers: Brāhmī, Māheśvarī, Kaumārī, Vaiṣṇavī, Vārāhī, Cāmuṇḍā, Mahālakṣmī.</li>
+        {li(f"<strong>Her names and bīja.</strong> Every section opens with the formula <em>mātṛkā-pīṭha-rūpiṇī</em> — \"she who has the form of the letter's seat\" — then the goddess's names (often two, such as Amṛtā and Ajāmukhī for {S('ಅ')}) and her seed-syllable, the <em>bīja</em>: {S('ಅಂ, ಕಂ, ಹಂ')}…",
+            f"<strong>ದೇವಿಯ ನಾಮಗಳು ಮತ್ತು ಬೀಜ.</strong> ಪ್ರತಿ ಭಾಗವೂ <em>ಮಾತೃಕಾಪೀಠರೂಪಿಣೀ</em> — \"ಅಕ್ಷರದ ಪೀಠವೇ ರೂಪವಾಗಿರುವವಳು\" — ಎಂಬ ಸೂತ್ರದಿಂದ ಆರಂಭವಾಗುತ್ತದೆ; ನಂತರ ದೇವಿಯ ನಾಮಗಳು (ಸಾಮಾನ್ಯವಾಗಿ ಎರಡು — ಉದಾಹರಣೆಗೆ {S('ಅ')} ಕಾರಕ್ಕೆ ಅಮೃತಾ ಮತ್ತು ಅಜಾಮುಖೀ) ಮತ್ತು ಅವಳ ಬೀಜಾಕ್ಷರ: {S('ಅಂ, ಕಂ, ಹಂ')}…")}
+        {li("<strong>Her dhyāna.</strong> A line drawing of the goddess and the verse for meditating on her form: her colour, her mount, her faces and arms, and what she holds in her right and left hands. Ajāmukhī, for instance, is red, rides a swan and wears white, holding bow and boon-giving hand on the right, arrow and fear-dispelling hand on the left.",
+            "<strong>ಧ್ಯಾನ.</strong> ದೇವಿಯ ರೇಖಾಚಿತ್ರ ಮತ್ತು ಅವಳ ರೂಪವನ್ನು ಧ್ಯಾನಿಸಲು ಶ್ಲೋಕ: ಅವಳ ವರ್ಣ, ವಾಹನ, ಮುಖಗಳು ಮತ್ತು ಭುಜಗಳು, ಬಲ-ಎಡ ಕೈಗಳಲ್ಲಿ ಹಿಡಿದಿರುವ ಆಯುಧ-ಮುದ್ರೆಗಳು. ಉದಾಹರಣೆಗೆ ಅಜಾಮುಖೀ ರಕ್ತವರ್ಣೆ, ಹಂಸವಾಹನೆ, ಶ್ವೇತವಸ್ತ್ರಧಾರಿಣಿ; ಬಲದಲ್ಲಿ ಧನುಸ್ಸು ಮತ್ತು ವರಮುದ್ರೆ, ಎಡದಲ್ಲಿ ಬಾಣ ಮತ್ತು ಅಭಯಮುದ್ರೆ.")}
+        {li(f"<strong>The letter's many names.</strong> Long verse-lists of the secret names by which the tantras refer to the letter — gods, powers, elements, and the places on the body where it is set in <em>nyāsa</em>. {S('ಅ')} alone is Keśava, Viṣṇu, Śrīkaṇṭha, Amṛta, Brahmā and \"the first of the praṇava\", among dozens more.",
+            f"<strong>ಅಕ್ಷರದ ಅನೇಕ ನಾಮಗಳು.</strong> ತಂತ್ರಗಳು ಆ ಅಕ್ಷರವನ್ನು ಸೂಚಿಸುವ ರಹಸ್ಯ ನಾಮಗಳ ದೀರ್ಘ ಶ್ಲೋಕಪಟ್ಟಿಗಳು — ದೇವತೆಗಳು, ಶಕ್ತಿಗಳು, ತತ್ತ್ವಗಳು, ಮತ್ತು <em>ನ್ಯಾಸ</em>ದಲ್ಲಿ ಅದನ್ನು ಇಡುವ ದೇಹದ ಸ್ಥಾನಗಳು. {S('ಅ')} ಒಂದೇ ಕೇಶವ, ವಿಷ್ಣು, ಶ್ರೀಕಂಠ, ಅಮೃತ, ಬ್ರಹ್ಮಾ ಮತ್ತು \"ಪ್ರಣವದ ಆದಿ\" — ಇನ್ನೂ ಹತ್ತಾರು ನಾಮಗಳು.")}
+        {li("<strong>Its pīṭha and upapīṭhas.</strong> Which part of Satī fell there and what the place bestows — and, for thirteen of the letters, the lesser seats (<em>upapīṭhas</em>) around it where her ornaments fell, each held by one of the mothers: Brāhmī, Māheśvarī, Kaumārī, Vaiṣṇavī, Vārāhī, Cāmuṇḍā, Mahālakṣmī.",
+            "<strong>ಪೀಠ ಮತ್ತು ಉಪಪೀಠಗಳು.</strong> ಅಲ್ಲಿ ಸತೀದೇವಿಯ ಯಾವ ಅಂಗ ಬಿದ್ದಿತು, ಆ ಸ್ಥಳ ಏನನ್ನು ಕರುಣಿಸುತ್ತದೆ — ಮತ್ತು ಹದಿಮೂರು ಅಕ್ಷರಗಳಿಗೆ, ಅವಳ ಆಭರಣಗಳು ಬಿದ್ದ ಸುತ್ತಲಿನ <em>ಉಪಪೀಠ</em>ಗಳು; ಪ್ರತಿಯೊಂದನ್ನೂ ಒಬ್ಬ ಮಾತೃದೇವತೆ ಕಾಯುತ್ತಾಳೆ: ಬ್ರಾಹ್ಮೀ, ಮಾಹೇಶ್ವರೀ, ಕೌಮಾರೀ, ವೈಷ್ಣವೀ, ವಾರಾಹೀ, ಚಾಮುಂಡಾ, ಮಹಾಲಕ್ಷ್ಮೀ.")}
       </ol>
 
-      <h2>How to use these pages</h2>
+      {TB("h2", "How to use these pages", "ಈ ಪುಟಗಳನ್ನು ಹೇಗೆ ಬಳಸುವುದು")}
       <ul>
-        <li><strong>Choose your script</strong> with the <span lang="kn" class="kn-inline">ಕನ್ನಡ</span> / <span lang="hi" class="kn-inline">देवनागरी</span> buttons; your choice is remembered on every page. The Kannada is the book's own text; the Devanagari is converted from it letter for letter — the two scripts correspond exactly for Saṃskṛta, so the readings are the same.</li>
-        <li><strong>Begin with the sound.</strong> Say the letter and its bīja aloud, then the goddess's names, slowly and syllable by syllable, before moving on to the verses.</li>
-        <li><strong>Move through the alphabet</strong> with the ← → buttons (or arrow keys), or jump to any letter from the strip at the foot of each page.</li>
-        <li><strong>For print or study offline</strong>, download the whole book as a PDF — the original in Kannada script, or the Saṃskṛta edition typeset in Devanagari; each page here links to the matching page of the Kannada book.</li>
+        {li("<strong>Choose your language and script.</strong> The <span lang=\"en\">English</span> / <span lang=\"kn\">ಕನ್ನಡ</span> buttons switch the language of these explanations; the <span lang=\"kn\">ಕನ್ನಡ</span> / <span lang=\"hi\">देवनागरी</span> buttons switch the script of the Saṃskṛta verses. Your choices are remembered on every page. The Kannada is the book's own text; the Devanagari is converted from it letter for letter — the two scripts correspond exactly for Saṃskṛta, so the readings are the same.",
+            "<strong>ಭಾಷೆ ಮತ್ತು ಲಿಪಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.</strong> <span lang=\"en\">English</span> / ಕನ್ನಡ ಬಟನ್‌ಗಳು ಈ ವಿವರಣೆಗಳ ಭಾಷೆಯನ್ನು ಬದಲಿಸುತ್ತವೆ; ಕನ್ನಡ / <span lang=\"hi\">देवनागरी</span> ಬಟನ್‌ಗಳು ಸಂಸ್ಕೃತ ಶ್ಲೋಕಗಳ ಲಿಪಿಯನ್ನು ಬದಲಿಸುತ್ತವೆ. ನಿಮ್ಮ ಆಯ್ಕೆ ಎಲ್ಲ ಪುಟಗಳಲ್ಲೂ ನೆನಪಿನಲ್ಲಿರುತ್ತದೆ. ಕನ್ನಡ ಲಿಪಿಯ ಪಾಠವು ಗ್ರಂಥದ್ದೇ; ದೇವನಾಗರೀ ಪಾಠವನ್ನು ಅದರಿಂದ ಅಕ್ಷರಶಃ ಪರಿವರ್ತಿಸಲಾಗಿದೆ — ಸಂಸ್ಕೃತಕ್ಕೆ ಎರಡೂ ಲಿಪಿಗಳು ನಿಖರವಾಗಿ ಹೊಂದುವುದರಿಂದ ಪಾಠ ಒಂದೇ.")}
+        {li("<strong>Begin with the sound.</strong> Say the letter and its bīja aloud, then the goddess's names, slowly and syllable by syllable, before moving on to the verses.",
+            "<strong>ಧ್ವನಿಯಿಂದ ಆರಂಭಿಸಿ.</strong> ಅಕ್ಷರ ಮತ್ತು ಅದರ ಬೀಜವನ್ನು ಗಟ್ಟಿಯಾಗಿ ಉಚ್ಚರಿಸಿ, ನಂತರ ದೇವಿಯ ನಾಮಗಳನ್ನು ನಿಧಾನವಾಗಿ, ಅಕ್ಷರ ಅಕ್ಷರವಾಗಿ ಹೇಳಿ; ಆಮೇಲೆ ಶ್ಲೋಕಗಳಿಗೆ ಸಾಗಿ.")}
+        {li("<strong>Move through the alphabet</strong> with the ← → buttons (or arrow keys), or jump to any letter from the strip at the foot of each page.",
+            "<strong>ವರ್ಣಮಾಲೆಯಲ್ಲಿ ಮುಂದೆ ಸಾಗಿ</strong> ← → ಬಟನ್‌ಗಳಿಂದ (ಅಥವಾ ಬಾಣದ ಕೀಲಿಗಳಿಂದ), ಅಥವಾ ಪ್ರತಿ ಪುಟದ ಕೆಳಗಿನ ಅಕ್ಷರಪಟ್ಟಿಯಿಂದ ಯಾವುದೇ ಅಕ್ಷರಕ್ಕೆ ನೇರವಾಗಿ ಹೋಗಿ.")}
+        {li("<strong>For print or study offline</strong>, download the whole book as a PDF — the original in Kannada script, or the Saṃskṛta edition typeset in Devanagari; each page here links to the matching page of both books.",
+            "<strong>ಮುದ್ರಣಕ್ಕೆ ಅಥವಾ ಆಫ್‌ಲೈನ್ ಅಧ್ಯಯನಕ್ಕೆ</strong> ಸಂಪೂರ್ಣ ಗ್ರಂಥವನ್ನು PDF ಆಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ — ಕನ್ನಡ ಲಿಪಿಯ ಮೂಲ ಪುಸ್ತಕ, ಅಥವಾ ದೇವನಾಗರೀಯಲ್ಲಿ ಅಚ್ಚಾದ ಸಂಸ್ಕೃತ ಆವೃತ್ತಿ; ಇಲ್ಲಿನ ಪ್ರತಿ ಪುಟವೂ ಎರಡೂ ಪುಸ್ತಕಗಳ ಅನುಗುಣ ಪುಟಕ್ಕೆ ಕೊಂಡಿ ಹೊಂದಿದೆ.")}
       </ul>
     </div>
 
-    <div class="mp-script-bar">{_mp_toggle()}</div>
-    <div class="section-label" id="letters">Svaras — the sixteen vowels</div>
+    <div class="mp-script-bar">{_mp_tools()}</div>
+    <div class="section-label" id="letters">{T("Svaras — the sixteen vowels", "ಸ್ವರಗಳು — ಹದಿನಾರು")}</div>
     <div class="mp-grid">{vowels}</div>
-    <div class="section-label">Vyañjanas — the thirty-five consonants</div>
+    <div class="section-label">{T("Vyañjanas — the thirty-five consonants", "ವ್ಯಂಜನಗಳು — ಮೂವತ್ತೈದು")}</div>
     <div class="mp-grid">{cons}</div>
 
     <div class="panel" style="margin-top:34px">
-      <div class="panel-head"><h2>Reading Saṃskṛta in either script</h2></div>
+      <div class="panel-head">{TB("h2", "Reading Saṃskṛta in either script", "ಯಾವುದೇ ಲಿಪಿಯಲ್ಲಿ ಸಂಸ್ಕೃತ ಓದುವುದು")}</div>
       <ul class="mp-notes">
-        <li>The verses are Saṃskṛta; only the script changes. Read every syllable exactly as written — nothing is silent, and every vowel has its full length.</li>
-        <li>{D("ಙ ಞ ಣ ನ ಮ")} are the five nasals. As Saṃskṛta orthography requires, a nasal before a stop is written here as that stop's own class nasal ({D("ಪಞ್ಚಾಶತ್")}, {D("ಶಙ್ಕರ")}, {D("ಜಗದಮ್ಬಾ")}), and a word-final {D("ಂ")} before a vowel as {D("ಮ್")} ({D("ಜಗದಮ್ಬಾರ್ಪಣಮ್ ಅಸ್ತು")}). The printed Kannada book often uses the anusvāra {D("ಂ")} in such places; bīja syllables such as {D("ಅಂ ಓಂ ಹ್ರೀಂ")} keep it.</li>
-        <li>{D("ಂ")} is the anusvāra, {D("ಃ")} the visarga (a soft breath echoing the vowel before it), and {D("ಽ")} the avagraha, marking an elided "a".</li>
-        <li>{D("।")} ends a half-verse, {D("॥")} a full verse.</li>
+        {li("The verses are Saṃskṛta; only the script changes. Read every syllable exactly as written — nothing is silent, and every vowel has its full length.",
+            "ಶ್ಲೋಕಗಳು ಸಂಸ್ಕೃತ; ಲಿಪಿ ಮಾತ್ರ ಬದಲಾಗುತ್ತದೆ. ಪ್ರತಿ ಅಕ್ಷರವನ್ನೂ ಬರೆದಂತೆಯೇ ಓದಿ — ಯಾವುದೂ ಮೌನವಲ್ಲ, ಪ್ರತಿ ಸ್ವರಕ್ಕೂ ಅದರ ಪೂರ್ಣ ಮಾತ್ರೆ.")}
+        {li(f"{D('ಙ ಞ ಣ ನ ಮ')} are the five nasals. As Saṃskṛta orthography requires, a nasal before a stop is written here as that stop's own class nasal ({D('ಪಞ್ಚಾಶತ್')}, {D('ಶಙ್ಕರ')}, {D('ಜಗದಮ್ಬಾ')}), and a word-final {D('ಂ')} before a vowel as {D('ಮ್')} ({D('ಜಗದಮ್ಬಾರ್ಪಣಮ್ ಅಸ್ತು')}). The printed Kannada book often uses the anusvāra {D('ಂ')} in such places; bīja syllables such as {D('ಅಂ ಓಂ ಹ್ರೀಂ')} keep it.",
+            f"{D('ಙ ಞ ಣ ನ ಮ')} ಇವು ಐದು ಅನುನಾಸಿಕಗಳು. ಸಂಸ್ಕೃತ ಲೇಖನಕ್ರಮದಂತೆ, ವರ್ಗೀಯ ವ್ಯಂಜನದ ಮುಂದಿನ ಅನುನಾಸಿಕವನ್ನು ಇಲ್ಲಿ ಆ ವರ್ಗದ ಪಂಚಮಾಕ್ಷರವಾಗಿ ಬರೆಯಲಾಗಿದೆ ({D('ಪಞ್ಚಾಶತ್')}, {D('ಶಙ್ಕರ')}, {D('ಜಗದಮ್ಬಾ')}); ಸ್ವರದ ಮುಂದಿನ ಪದಾಂತ್ಯ {D('ಂ')} ಅನ್ನು {D('ಮ್')} ಆಗಿ ({D('ಜಗದಮ್ಬಾರ್ಪಣಮ್ ಅಸ್ತು')}). ಮುದ್ರಿತ ಕನ್ನಡ ಪುಸ್ತಕ ಇಂತಹ ಕಡೆ ಹೆಚ್ಚಾಗಿ ಅನುಸ್ವಾರ {D('ಂ')} ಬಳಸುತ್ತದೆ; {D('ಅಂ ಓಂ ಹ್ರೀಂ')} ಮುಂತಾದ ಬೀಜಾಕ್ಷರಗಳು ಅನುಸ್ವಾರವನ್ನೇ ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ.")}
+        {li(f"{D('ಂ')} is the anusvāra, {D('ಃ')} the visarga (a soft breath echoing the vowel before it), and {D('ಽ')} the avagraha, marking an elided \"a\".",
+            f"{D('ಂ')} ಅನುಸ್ವಾರ, {D('ಃ')} ವಿಸರ್ಗ (ಹಿಂದಿನ ಸ್ವರವನ್ನು ಪ್ರತಿಧ್ವನಿಸುವ ಮೃದು ಉಸಿರು), {D('ಽ')} ಅವಗ್ರಹ — ಲೋಪವಾದ \"ಅ\" ಕಾರದ ಸೂಚಕ.")}
+        {li(f"{D('।')} ends a half-verse, {D('॥')} a full verse. The printed book does not number its verses; the numbers on these pages have been added for ease of reference.",
+            f"{D('।')} ಅರ್ಧಶ್ಲೋಕದ ಅಂತ್ಯ, {D('॥')} ಪೂರ್ಣ ಶ್ಲೋಕದ ಅಂತ್ಯ. ಮುದ್ರಿತ ಗ್ರಂಥದಲ್ಲಿ ಶ್ಲೋಕಸಂಖ್ಯೆಗಳಿಲ್ಲ; ಈ ಪುಟಗಳಲ್ಲಿನ ಸಂಖ್ಯೆಗಳನ್ನು ಓದುಗರ ಅನುಕೂಲಕ್ಕಾಗಿ ಸೇರಿಸಲಾಗಿದೆ.")}
       </ul>
     </div>
 
     {_mp_sources()}
     <div class="panel">
-      <div class="panel-head"><h2>About the book</h2></div>
-      <p>The book grew from a Tamil booklet on the Śrī Mātṛkā Pīṭhas published by the Śrī Kāñcī Kāmakoṭi Sevā Trust, Ahmedabad. The Śaṅkarācāryas of the Kāñcī Kāmakoṭi Pīṭha — Śrī Jayendra Sarasvatī and Śrī Śaṅkara Vijayendra Sarasvatī — asked that the passages on the fifty pīṭhas, scattered through the mantra and tantra texts and the Purāṇas, be gathered in one place and published.</p>
-      <p>The subject is intricate: the pīṭhas presided over by the yoginīs who rule the letters; the auspicious dhyāna forms of those yoginīs; the pīṭhas and upapīṭhas hallowed where the limbs of Satī Devī, cut by Viṣṇu's discus, fell; and where those places are today. The compiler offers it to seekers and devotees as a honeycomb gathered from here and there — as much as could be found.</p>
+      <div class="panel-head">{TB("h2", "About the book", "ಗ್ರಂಥದ ಬಗ್ಗೆ")}</div>
+      {TB("p", "The book grew from a Tamil booklet on the Śrī Mātṛkā Pīṭhas published by the Śrī Kāñcī Kāmakoṭi Sevā Trust, Ahmedabad. The Śaṅkarācāryas of the Kāñcī Kāmakoṭi Pīṭha — Śrī Jayendra Sarasvatī and Śrī Śaṅkara Vijayendra Sarasvatī — asked that the passages on the fifty pīṭhas, scattered through the mantra and tantra texts and the Purāṇas, be gathered in one place and published.",
+             "ಅಹಮದಾಬಾದಿನ ಶ್ರೀ ಕಾಂಚೀ ಕಾಮಕೋಟಿ ಸೇವಾ ಟ್ರಸ್ಟ್ ಪ್ರಕಟಿಸಿದ ಶ್ರೀ ಮಾತೃಕಾ ಪೀಠಗಳ ಕುರಿತ ತಮಿಳು ಕಿರುಪುಸ್ತಕದಿಂದ ಈ ಗ್ರಂಥ ಬೆಳೆಯಿತು. ಕಾಂಚೀ ಕಾಮಕೋಟಿ ಪೀಠದ ಶಂಕರಾಚಾರ್ಯರಾದ ಶ್ರೀ ಜಯೇಂದ್ರ ಸರಸ್ವತೀ ಮತ್ತು ಶ್ರೀ ಶಂಕರ ವಿಜಯೇಂದ್ರ ಸರಸ್ವತೀ ಶ್ರೀಚರಣರು, ಮಂತ್ರ-ತಂತ್ರ ಗ್ರಂಥಗಳಲ್ಲೂ ಪುರಾಣಗಳಲ್ಲೂ ಹರಡಿಕೊಂಡಿದ್ದ ಐವತ್ತು ಪೀಠಗಳ ಕುರಿತ ಭಾಗಗಳನ್ನು ಒಂದೆಡೆ ಸಂಗ್ರಹಿಸಿ ಪ್ರಕಟಿಸಲು ಆದೇಶಿಸಿದರು.")}
+      {TB("p", "The subject is intricate: the pīṭhas presided over by the yoginīs who rule the letters; the auspicious dhyāna forms of those yoginīs; the pīṭhas and upapīṭhas hallowed where the limbs of Satī Devī, cut by Viṣṇu's discus, fell; and where those places are today. The compiler offers it to seekers and devotees as a honeycomb gathered from here and there — as much as could be found.",
+             "ವಿಷಯ ಜಟಿಲವಾದದ್ದು: ಅಕ್ಷರಗಳನ್ನು ಆಳುವ ಯೋಗಿನಿಯರು ಅಧಿಷ್ಠಿಸಿರುವ ಪೀಠಗಳು; ಆ ಯೋಗಿನಿಯರ ಮಂಗಳಕರ ಧ್ಯಾನರೂಪಗಳು; ವಿಷ್ಣುಚಕ್ರದಿಂದ ಛೇದಿತವಾದ ಸತೀದೇವಿಯ ಅಂಗಗಳು ಬಿದ್ದು ಪವಿತ್ರವಾದ ಪೀಠ-ಉಪಪೀಠಗಳು; ಮತ್ತು ಇಂದು ಆ ಸ್ಥಳಗಳು ಎಲ್ಲಿವೆ ಎಂಬುದು. ಸಂಗ್ರಹಕಾರರು ಇದನ್ನು ಅಲ್ಲಿಂದ ಇಲ್ಲಿಂದ, ದೊರೆತಷ್ಟು ಸಂಗ್ರಹಿಸಿದ ಜೇನುಗೂಡಿನಂತೆ ಸಾಧಕರಿಗೂ ಭಕ್ತರಿಗೂ ಅರ್ಪಿಸುತ್ತಾರೆ.")}
       <ul class="mp-credits">
-        <li><strong>Saṃskṛta tantra texts — compilation and research:</strong> Śrī Rādhākṛṣṇa Śāstrī, Śrīraṅgam</li>
-        <li><strong>Editing, research and publication:</strong> Veda Brahma Śrī Sampige Śrīnivāsa Mūrti, Ubhaya Veda Viśārada — Śrī Śaṅkara Veda Pāṭhaśālā, Bengaluru</li>
-        <li><strong>Kannada transliteration:</strong> Sudarshan Ravi</li>
-        <li><strong>With the blessings of</strong> Śrī Śrī Svayaṃprakāśa Saccidānanda Sarasvatī Mahāsvāmigaḷu, Śāradā Nṛsiṃha Pīṭha, Hariharapura</li>
+        {li("<strong>Saṃskṛta tantra texts — compilation and research:</strong> Śrī Rādhākṛṣṇa Śāstrī, Śrīraṅgam", "<strong>ಸಂಸ್ಕೃತ ತಂತ್ರಗ್ರಂಥ ಸಂಗ್ರಹ ಮತ್ತು ಸಂಶೋಧನೆ:</strong> ಶ್ರೀ ರಾಧಾಕೃಷ್ಣ ಶಾಸ್ತ್ರೀ, ಶ್ರೀರಂಗಂ")}
+        {li("<strong>Editing, research and publication:</strong> Veda Brahma Śrī Sampige Śrīnivāsa Mūrti, Ubhaya Veda Viśārada — Śrī Śaṅkara Veda Pāṭhaśālā, Bengaluru", "<strong>ಸಂಪಾದನೆ, ಸಂಶೋಧನೆ ಮತ್ತು ಲೋಕಾರ್ಪಣೆ:</strong> ವೇದಬ್ರಹ್ಮ ಶ್ರೀ ಸಂಪಿಗೆ ಶ್ರೀನಿವಾಸ ಮೂರ್ತಿ, ಉಭಯವೇದ ವಿಶಾರದ — ಶ್ರೀ ಶಂಕರ ವೇದ ಪಾಠಶಾಲೆ, ಬೆಂಗಳೂರು")}
+        {li("<strong>Kannada transliteration:</strong> Sudarshan Ravi", "<strong>ಕನ್ನಡ ಲಿಪ್ಯಂತರ:</strong> ಸುದರ್ಶನ ರವಿ")}
+        {li("<strong>With the blessings of</strong> Śrī Śrī Svayaṃprakāśa Saccidānanda Sarasvatī Mahāsvāmigaḷu, Śāradā Nṛsiṃha Pīṭha, Hariharapura", "<strong>ಕೃಪಾಶೀರ್ವಾದ:</strong> ಶ್ರೀ ಶ್ರೀ ಸ್ವಯಂಪ್ರಕಾಶ ಸಚ್ಚಿದಾನಂದ ಸರಸ್ವತೀ ಮಹಾಸ್ವಾಮಿಗಳು, ಶಾರದಾ ನೃಸಿಂಹ ಪೀಠ, ಹರಿಹರಪುರ")}
       </ul>
-      <details class="mp-preface"><summary>Read the foreword in full (<span lang="sa-Knda" class="kn-t">ಲೇಖಕ ಪ್ರಸ್ತಾವ</span><span lang="sa-Deva" class="dv-t">लेखक प्रस्ताव</span>)</summary>
+      <details class="mp-preface"><summary>{T("Read the foreword in full", "ಪ್ರಸ್ತಾವನೆಯನ್ನು ಪೂರ್ಣವಾಗಿ ಓದಿ")} ({S("ಲೇಖಕ ಪ್ರಸ್ತಾವ")})</summary>
         {preface}</details>
     </div>
-    <p class="empty-note">The text on these pages was rebuilt directly from the book's font data rather than copied from the PDF, whose own text layer garbles several Kannada vowel signs. Every line was then proofread against the printed pages and the Devanagari captions under the drawings, and 165 printing errors in the book (for example श्व printed for श्च, बाम for वाम) are corrected here and in the Devanagari edition; the Kannada PDF remains the book exactly as printed. If you find a reading that still looks wrong, please <a href="/comments/">tell us</a>.</p>
+    {TB("p", "The text on these pages was rebuilt directly from the book's font data rather than copied from the PDF, whose own text layer garbles several Kannada vowel signs. Every line was then proofread against the printed pages and the Devanagari captions under the drawings, and 165 printing errors in the book (for example श्व printed for श्च, बाम for वाम) are corrected here and in the Devanagari edition; the Kannada PDF remains the book exactly as printed. If you find a reading that still looks wrong, please <a href=\"/comments/\">tell us</a>.",
+            "ಈ ಪುಟಗಳ ಪಾಠವನ್ನು PDF ನಿಂದ ನಕಲಿಸದೆ, ಗ್ರಂಥದ ಅಕ್ಷರವಿನ್ಯಾಸದ (ಫಾಂಟ್) ದತ್ತಾಂಶದಿಂದ ನೇರವಾಗಿ ಪುನರ್ನಿರ್ಮಿಸಲಾಗಿದೆ — PDF ನ ಒಳಗಿನ ಪಠ್ಯಪದರವು ಹಲವು ಕನ್ನಡ ಸ್ವರಚಿಹ್ನೆಗಳನ್ನು ತಪ್ಪಾಗಿಸುತ್ತದೆ. ಬಳಿಕ ಪ್ರತಿ ಸಾಲನ್ನೂ ಮುದ್ರಿತ ಪುಟಗಳೊಂದಿಗೆ ಮತ್ತು ಚಿತ್ರಗಳ ಕೆಳಗಿನ ದೇವನಾಗರೀ ಶೀರ್ಷಿಕೆಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ ಪರಿಶೀಲಿಸಲಾಗಿದೆ; ಗ್ರಂಥದ 165 ಮುದ್ರಣದೋಷಗಳನ್ನು (ಉದಾ. ಶ್ಚ ಬದಲು ಶ್ವ, ವಾಮ ಬದಲು ಬಾಮ) ಇಲ್ಲಿಯೂ ದೇವನಾಗರೀ ಆವೃತ್ತಿಯಲ್ಲಿಯೂ ಸರಿಪಡಿಸಲಾಗಿದೆ; ಕನ್ನಡ PDF ಮುದ್ರಿತ ಪುಸ್ತಕವನ್ನೇ ಯಥಾವತ್ತಾಗಿ ಉಳಿಸಿಕೊಂಡಿದೆ. ಇನ್ನೂ ತಪ್ಪೆನಿಸುವ ಪಾಠ ಕಂಡರೆ ದಯವಿಟ್ಟು <a href=\"/comments/\">ತಿಳಿಸಿ</a>.", "empty-note")}
     {MP_TOGGLE_JS}"""
     write("maatrika-peetha/index.html", page(path="/maatrika-peetha/",
         title="Pañcāśat Pīṭha Rahasyam — the 51 Mātṛkā (alphabet) goddesses, in Kannada & Devanagari — allbig.in",
         desc="The prayers invoking the Mātṛkā goddesses of the 51 Saṃskṛta letters, ಅ to ಕ್ಷ, in Kannada script (with a Devanagari toggle) for clear pronunciation: names, bīja, dhyāna, pīṭha and verses for each. Free PDF.",
-        body=body, head_extra=MP_HEAD, active="maatrika",
+        body=body, head_extra=MP_HEAD, active="maatrika", i18n=True,
         jsonld={"@context": "https://schema.org", "@type": "Book", "name": "Pañcāśat Pīṭha Rahasyam",
                 "alternateName": ["ಪಞ್ಚಾಶತ್ ಪೀಠ ರಹಸ್ಯಮ್", "पञ्चाशत् पीठ रहस्यम्"], "inLanguage": "sa",
                 "author": [{"@type": "Person", "name": "Śrī Rādhākṛṣṇa Śāstrī"},
@@ -1267,32 +1360,38 @@ def build_maatrika_devata(d, i):
     nxt = ds[i + 1] if i < len(ds) - 1 else None
     bija = _mp_bija(d)
     name_title = _mp_cap(d["names_iast"])
+    kara = lambda x: T(f'{esc(_mp_cap(x["iast"]))}kāra', f'{esc(x["akshara"])}ಕಾರ')
+    pdf_links = (f'{T("See this page in the book:", "ಈ ಪುಟವನ್ನು ಪುಸ್ತಕದಲ್ಲಿ ನೋಡಿ:")} '
+                 f'<a href="{_ver(MP_PDF)}#page={d["page"]}">{T("Kannada PDF, page", "ಕನ್ನಡ PDF, ಪುಟ")} {d["page"]}</a>'
+                 + (f' · <a href="{_ver(MP_PDF_DEV)}#page={d["pdf_dev_page"]}">{T("Devanagari PDF, page", "ದೇವನಾಗರೀ PDF, ಪುಟ")} {d["pdf_dev_page"]}</a>' if d.get("pdf_dev_page") else '')
+                 + f' · <span class="dv-t">{T("Devanagari converted letter for letter from the book’s Kannada text.", "ದೇವನಾಗರೀ ಪಾಠವನ್ನು ಗ್ರಂಥದ ಕನ್ನಡ ಪಾಠದಿಂದ ಅಕ್ಷರಶಃ ಪರಿವರ್ತಿಸಲಾಗಿದೆ.")}</span>')
     body = f"""
-    <div class="crumbs"><a href="/maatrika-peetha/">Mātṛkā Pīṭha</a> / {d["n"]} of 51
-      <span class="spacer"></span>{_mp_toggle()}<span class="vnav">
+    <div class="crumbs"><a href="/maatrika-peetha/">{T("Mātṛkā Pīṭha", "ಮಾತೃಕಾ ಪೀಠ")}</a> / {T(f'{d["n"]} of 51', f'51 ರಲ್ಲಿ {d["n"]}')}
+      <span class="spacer"></span><span class="vnav">
       {f'<a href="/maatrika-peetha/{prev["slug"]}/" rel="prev">← {_dual(prev["akshara"])}</a>' if prev else ''}
       {f'<a href="/maatrika-peetha/{nxt["slug"]}/" rel="next">{_dual(nxt["akshara"])} →</a>' if nxt else ''}</span></div>
+    {_mp_tools()}
     <div class="mp-head">
       <div class="mp-bigak">{_dual(d["akshara"])}</div>
       <div>
         <div class="mp-heading">{_dual(d["heading"])}</div>
         <div class="mp-sub">{_dual("ಮಾತೃಕಾಪೀಠ ರೂಪಿಣೀ")}</div>
         <h1 class="mp-names">{_dual(d["names"])}</h1>
-        <div class="mp-iast">Śrī {esc(d["iast"])}kāra · {esc(name_title)}</div>
+        <div class="mp-iast l-en">Śrī {esc(d["iast"])}kāra · {esc(name_title)}</div>
       </div>
     </div>
     <figure class="mp-figure">
       {f'<div class="mp-bija" title="bīja">{_dual(bija)}</div>' if bija else ''}
       <img src="/maatrika-peetha/img/{d["img"]}" width="{d["img_w"]}" height="{d["img_h"]}" alt="Dhyāna drawing of {esc(name_title)}, devatā of the letter {esc(d["iast"])}">
-      <figcaption>Dhyāna image, as printed in the book (page {d["page"]})</figcaption>
+      <figcaption>{T(f'Dhyāna image, as printed in the book (page {d["page"]})', f'ಧ್ಯಾನ ಚಿತ್ರ, ಗ್ರಂಥದಲ್ಲಿ ಮುದ್ರಿತವಾದಂತೆ (ಪುಟ {d["page"]})')}</figcaption>
     </figure>
     <div class="mp-verses kn-t" lang="sa-Knda">{_mp_slokas(d["verses"])}</div>
     <div class="mp-verses dv-t" lang="sa-Deva">{_mp_slokas(d["verses"], deva=True)}</div>
     <p class="mp-actions" style="justify-content:center">
-      {f'<a class="mp-btn ghost" href="/maatrika-peetha/{prev["slug"]}/">← {_dual(prev["akshara"])} · {esc(_mp_cap(prev["iast"]))}kāra</a>' if prev else ''}
-      {f'<a class="mp-btn" href="/maatrika-peetha/{nxt["slug"]}/">{_dual(nxt["akshara"])} · {esc(_mp_cap(nxt["iast"]))}kāra →</a>' if nxt else '<a class="mp-btn" href="/maatrika-peetha/">Back to all 51 letters</a>'}</p>
-    <p class="empty-note" style="text-align:center">See this page in the book: <a href="{_ver(MP_PDF)}#page={d["page"]}">Kannada PDF, page {d["page"]}</a>{f' · <a href="{_ver(MP_PDF_DEV)}#page={d["pdf_dev_page"]}">Devanagari PDF, page {d["pdf_dev_page"]}</a>' if d.get("pdf_dev_page") else ''} · <span class="dv-t">Devanagari converted letter for letter from the book's Kannada text.</span></p>
-    <div class="section-label">All fifty-one letters</div>
+      {f'<a class="mp-btn ghost" href="/maatrika-peetha/{prev["slug"]}/">← {_dual(prev["akshara"])} · {kara(prev)}</a>' if prev else ''}
+      {f'<a class="mp-btn" href="/maatrika-peetha/{nxt["slug"]}/">{_dual(nxt["akshara"])} · {kara(nxt)} →</a>' if nxt else f'<a class="mp-btn" href="/maatrika-peetha/">{T("Back to all 51 letters", "ಎಲ್ಲ 51 ಅಕ್ಷರಗಳಿಗೆ ಹಿಂತಿರುಗಿ")}</a>'}</p>
+    <p class="empty-note" style="text-align:center">{pdf_links}</p>
+    <div class="section-label">{T("All fifty-one letters", "ಎಲ್ಲ ಐವತ್ತೊಂದು ಅಕ್ಷರಗಳು")}</div>
     <nav class="mp-letterbar" aria-label="Letters">{_mp_letterbar(d["slug"])}</nav>
     {MP_TOGGLE_JS}
     <script>document.addEventListener("keydown",function(e){{if(e.target.closest("input,textarea"))return;
@@ -1302,7 +1401,7 @@ def build_maatrika_devata(d, i):
         title=f'{d["akshara"]} {to_deva(d["akshara"])} — Śrī {d["iast"]}kāra: {name_title} — Mātṛkā Pīṭha — allbig.in',
         desc=meta_desc(f'{d["n"]} of 51. The mātṛkā devatā of the letter {d["akshara"]} / {to_deva(d["akshara"])} ({d["iast"]}): '
                        f'{name_title}. Bīja, dhyāna image and verses in Kannada and Devanagari, from Pañcāśat Pīṭha Rahasyam.'),
-        body=body, head_extra=MP_HEAD, active="maatrika",
+        body=body, head_extra=MP_HEAD, active="maatrika", i18n=True,
         jsonld={"@context": "https://schema.org", "@type": "CreativeWork",
                 "name": f'Śrī {d["iast"]}kāra — {name_title}', "inLanguage": "sa",
                 "isPartOf": {"@type": "Book", "name": "Pañcāśat Pīṭha Rahasyam", "url": SITE + "/maatrika-peetha/"},

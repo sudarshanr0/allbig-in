@@ -561,3 +561,21 @@ html[data-script="dev"] .kn-t { display: none !important; }
   .mp-sl { padding-left: 1em; text-indent: -1em; }
   .mp-sl .mp-l + .mp-l { padding-left: 1em; }
 }
+
+/* Mātṛkā Pīṭha — English / Kannada language switch */
+html:not([data-lang="kn"]) .l-kn { display: none !important; }
+html[data-lang="kn"] .l-en { display: none !important; }
+.l-kn[lang="kn"] { font-family: var(--kn); }
+p.l-kn, li.l-kn, h2.l-kn, h3.l-kn, div.l-kn { line-height: 1.8; }
+.mp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 14px; }
+.mp-tools .mp-tl { font-family: var(--ui); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.mp-tools .mp-tl .l-kn { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.mp-tools .mp-tl:not(:first-child) { margin-left: 6px; }
+.mp-lang { display: inline-flex; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--panel); }
+.mp-lang button { font-size: 14px; padding: 5px 14px; border: 0; background: transparent; color: var(--muted); cursor: pointer; line-height: 1.5; font-family: var(--ui); }
+.mp-lang button[lang="kn"] { font-family: var(--kn); }
+.mp-lang button[aria-pressed="true"] { background: var(--krishna); color: #fff; }
+.mp-hero .mp-tools { margin-top: 14px; }
+@media (max-width: 600px) { html[data-lang="kn"] .mp-cakras td.num::after { content: " ದಳಗಳು"; } }
+@media (prefers-color-scheme: dark) { .mp-lang button[aria-pressed="true"] { color: #141311; } }
+@media (max-width: 600px) { .mp-hero .mp-tools { justify-content: center; } .mp-script-bar .mp-tools { justify-content: center; } }
