@@ -73,8 +73,13 @@ h2 { text-align: center; font-size: 17pt; margin: 0 0 14pt; font-weight: 700; co
 .sec .bija { text-align: center; font-size: 20pt; font-weight: 700; color: #6b3fa0; margin: 2pt 0 6pt; }
 .sec figure { margin: 0 auto 12pt; text-align: center; break-inside: avoid; }
 .sec figure img { max-width: 4.1in; max-height: 4.6in; }
-.st { text-align: center; margin: 0 0 12pt; break-inside: avoid; }
-.st span { display: block; }
+.verses { width: fit-content; max-width: 100%; margin: 0 auto; }
+.sl { margin: 0 0 9pt; break-inside: avoid; }
+.sl .l { display: block; }
+.sl .l + .l { padding-left: 1.4em; }
+.sl .vn { color: #7a5a1c; white-space: nowrap; }
+.mantra { text-align: center; font-weight: 600; color: #6b3fa0; margin: 0 0 10pt; }
+.mantra span { display: block; }
 .colophon { break-before: page; text-align: center; font-size: 22pt; line-height: 2; padding-top: 2.6in; font-weight: 600; }
 .note { font-size: 9.5pt; color: #555; text-align: center; line-height: 1.5; margin-top: 18pt; }
 """
@@ -84,26 +89,22 @@ COLOPHON_START = 'ಇತಿ ಶ್ರೀ ಪ'   # ಇತಿ ಶ್ರೀ ಪಞ�
 def section_html(x):
     intro = x['intro']
     bija = intro[-1].rstrip('.') if len(intro[-1].replace(' ', '').rstrip('.')) <= 4 else ''
-    stanzas = [st for st in x['stanzas']]
-    tail = []
-    if x['n'] == 51:   # the colophon is printed on its own page
-        flat = [l for st in stanzas for l in st]
-        k = next((i for i, l in enumerate(flat) if l.startswith(COLOPHON_START)), None)
-        if k is not None:
-            tail = flat[k:]
+    tail, parts = [], []
+    for v in x['verses']:
+        if v['kind'] == 'colophon':          # printed on its own page at the end of the book
+            tail = list(v['lines'])
             if len(tail) >= 2 and tail[-1] == 'ಅಸ್ತು':   # "ಜಗದಮ್ಬಾರ್ಪಣಮ್ ಅಸ್ತು" reads as one line
                 tail = tail[:-2] + [tail[-2] + ' ' + tail[-1]]
-            # rebuild stanzas without the colophon lines
-            keep, cnt = [], 0
-            for st in stanzas:
-                ns = []
-                for l in st:
-                    if cnt < k: ns.append(l)
-                    cnt += 1
-                if ns: keep.append(ns)
-            stanzas = keep
-    sts = ''.join('<div class="st">' + ''.join(f'<span>{esc(to_deva(l))}</span>' for l in st) + '</div>'
-                  for st in stanzas)
+            continue
+        if v['kind'] == 'mantra':
+            parts.append('<div class="mantra">' + ''.join(f'<span>{esc(to_deva(l))}</span>' for l in v['lines']) + '</div>')
+            continue
+        lines = [re.sub(r'\s*[।॥]+\s*$', '', to_deva(l)) for l in v['lines']]
+        spans = ''.join(f'<span class="l">{esc(l)}' + ('&nbsp;।' if i < len(lines) - 1 else
+                        f'&nbsp;<span class="vn">॥&nbsp;{dnum(v["n"])}&nbsp;॥</span>') + '</span>'
+                        for i, l in enumerate(lines))
+        parts.append(f'<div class="sl">{spans}</div>')
+    sts = '<div class="verses">' + ''.join(parts) + '</div>'
     h = (f'<section class="sec" id="s{x["n"]}">'
          f'<div class="hd">{esc(to_deva(x["heading"]))}</div>'
          f'<p class="rp">मातृकापीठ रूपिणी</p>'

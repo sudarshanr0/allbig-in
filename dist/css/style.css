@@ -544,3 +544,20 @@ html[data-script="dev"] .kn-t { display: none !important; }
   .home-mp { grid-template-columns: 1fr; }
   .home-mp-img { max-width: 140px; margin: 0 auto; }
 }
+
+/* Mātṛkā Pīṭha — numbered ślokas */
+.mp-verses { text-align: left; width: fit-content; max-width: 100%; margin: 0 auto; }
+.mp-sl { margin: 0 0 18px; padding-left: 1.6em; text-indent: -1.6em; }
+.mp-sl .mp-l { display: block; }
+.mp-sl .mp-l + .mp-l { padding-left: 1.6em; }        /* second half indented, as in printed editions */
+.mp-vn { color: var(--gold); white-space: nowrap; }
+.mp-extra { text-align: center; margin: 0 0 22px; }
+.mp-extra span { display: block; }
+.mp-mantra { color: var(--krishna); font-weight: 600; }
+.mp-colophon { margin-top: 30px; font-weight: 600; }
+@media (max-width: 600px) { .mp-sl { margin-bottom: 16px; } }
+@media (max-width: 480px) {
+  .mp-verses { font-size: 16.5px; line-height: 1.85; }
+  .mp-sl { padding-left: 1em; text-indent: -1em; }
+  .mp-sl .mp-l + .mp-l { padding-left: 1em; }
+}

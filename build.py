@@ -1045,6 +1045,28 @@ def _mp_letterbar(cur=None):
         f'<a href="/maatrika-peetha/{d["slug"]}/"{" aria-current=page" if d["slug"] == cur else ""} '
         f'title="{esc(_mp_cap(d["names_iast"]))}">{_dual(d["akshara"])}</a>' for d in maatrika["devatas"])
 
+_KN_DIG = "೦೧೨೩೪೫೬೭೮೯"
+
+def _mp_slokas(verses, deva=False):
+    """Numbered ślokas: half-verse lines left-aligned in a centred column, first half ending ।,
+    the verse ending ॥ n ॥ (digits in the reader's script). Mantra/colophon lines unnumbered."""
+    conv = to_deva if deva else (lambda t: t)
+    num = lambda n: conv("".join(_KN_DIG[int(c)] for c in str(n)))
+    out = []
+    for v in verses:
+        lines = [re.sub(r"\s*[।॥]+\s*$", "", l) for l in v["lines"]]
+        if v["kind"] != "verse":
+            out.append(f'<div class="mp-extra mp-{v["kind"]}">' +
+                       "".join(f"<span>{esc(conv(l))}</span>" for l in v["lines"]) + "</div>")
+            continue
+        spans = []
+        for i, l in enumerate(lines):
+            last = i == len(lines) - 1
+            end = f' <span class="mp-vn">॥&nbsp;{num(v["n"])}&nbsp;॥</span>' if last else "&nbsp;।"
+            spans.append(f'<span class="mp-l">{esc(conv(l))}{end}</span>')
+        out.append(f'<div class="mp-sl">{"".join(spans)}</div>')
+    return "".join(out)
+
 def _mp_verses(stanzas):
     return "".join('<div class="mp-stanza">' + "".join(f'<span>{esc(l)}</span>' for l in st) + '</div>'
                    for st in stanzas)
@@ -1244,7 +1266,6 @@ def build_maatrika_devata(d, i):
     prev = ds[i - 1] if i > 0 else None
     nxt = ds[i + 1] if i < len(ds) - 1 else None
     bija = _mp_bija(d)
-    deva_stanzas = [[to_deva(l) for l in st] for st in d["stanzas"]]
     name_title = _mp_cap(d["names_iast"])
     body = f"""
     <div class="crumbs"><a href="/maatrika-peetha/">Mātṛkā Pīṭha</a> / {d["n"]} of 51
@@ -1265,8 +1286,8 @@ def build_maatrika_devata(d, i):
       <img src="/maatrika-peetha/img/{d["img"]}" width="{d["img_w"]}" height="{d["img_h"]}" alt="Dhyāna drawing of {esc(name_title)}, devatā of the letter {esc(d["iast"])}">
       <figcaption>Dhyāna image, as printed in the book (page {d["page"]})</figcaption>
     </figure>
-    <div class="mp-verses kn-t" lang="sa-Knda">{_mp_verses(d["stanzas"])}</div>
-    <div class="mp-verses dv-t" lang="sa-Deva">{_mp_verses(deva_stanzas)}</div>
+    <div class="mp-verses kn-t" lang="sa-Knda">{_mp_slokas(d["verses"])}</div>
+    <div class="mp-verses dv-t" lang="sa-Deva">{_mp_slokas(d["verses"], deva=True)}</div>
     <p class="mp-actions" style="justify-content:center">
       {f'<a class="mp-btn ghost" href="/maatrika-peetha/{prev["slug"]}/">← {_dual(prev["akshara"])} · {esc(_mp_cap(prev["iast"]))}kāra</a>' if prev else ''}
       {f'<a class="mp-btn" href="/maatrika-peetha/{nxt["slug"]}/">{_dual(nxt["akshara"])} · {esc(_mp_cap(nxt["iast"]))}kāra →</a>' if nxt else '<a class="mp-btn" href="/maatrika-peetha/">Back to all 51 letters</a>'}</p>

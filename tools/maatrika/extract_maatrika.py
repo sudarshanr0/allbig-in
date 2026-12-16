@@ -173,6 +173,8 @@ def main(pdf):
         os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
         json.dump(data, open(OUT_JSON, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('wrote', OUT_JSON, len(data['devatas']), 'devatas')
+        import verses   # group half-verse lines into numbered ślokas (see verses.py)
+        verses.main(OUT_JSON, os.path.join(HERE, 'sources', 'tantrabhidhana_1983_ocr.txt'))
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -274,8 +276,9 @@ def build(lines, images, pdf, work):
     if 1 in images:
         b = max(images[1], key=lambda b: (b[3] - b[1]) / max(1, b[2] - b[0]))
         crop_image(pdf, 1, b, os.path.join(OUT_IMG, 'cover.jpg'), work, colour=True)
-    return {'title': 'ಪಞ್ಚಾಶತ್ ಪೀಠ ರಹಸ್ಯಮ್', 'title_iast': 'Pañcāśat Pīṭha Rahasyam',
-            'front': front, 'devatas': devatas}
+    result = {'title': 'ಪಞ್ಚಾಶತ್ ಪೀಠ ರಹಸ್ಯಮ್', 'title_iast': 'Pañcāśat Pīṭha Rahasyam',
+              'front': front, 'devatas': devatas}
+    return result
 
 if __name__ == '__main__':
     main(sys.argv[1])
