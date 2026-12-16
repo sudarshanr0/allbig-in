@@ -519,3 +519,14 @@ html[data-script="dev"] .kn-t { display: none !important; }
 .mp-bib ul { margin: 10px 0 0 20px; font-size: 15px; }
 .mp-bib li { margin-bottom: 6px; }
 @media (max-width: 600px) { .mp-cakras { font-size: 14px; } .mp-cl { font-size: 17px; } .mp-q p { font-size: 17px; } }
+@media (max-width: 600px) {          /* cakra table becomes stacked cards on phones */
+  .mp-tablewrap { overflow-x: visible; }
+  .mp-cakras thead { display: none; }
+  .mp-cakras, .mp-cakras tbody { display: block; }
+  .mp-cakras tr { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .mp-cakras th, .mp-cakras td { border: 0; padding: 2px 2px; }
+  .mp-cakras td.num { text-align: right; font-family: var(--ui); font-size: 13px; color: var(--muted); }
+  .mp-cakras td.num::after { content: " petals"; }
+  .mp-cakras td.mp-cl, .mp-cakras td:last-child { grid-column: 1 / -1; }
+  .mp-cl { font-size: 20px; }
+}
