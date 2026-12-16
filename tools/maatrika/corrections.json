@@ -1153,5 +1153,19 @@
   "wrong": "हदयान्मुखसंस्थितः",
   "proposed": "हृदयान्मुखसंस्थितः",
   "reason": "Missing ṛ-vowel sign: हृदयात् (cf. 50.4.1 हृदयान्नाभिसंस्थानः)."
+ },
+ {
+  "no": "U1",
+  "id": "28.i2",
+  "wrong": "ठङ्गारिणी",
+  "proposed": "ठङ्कारिणी",
+  "reason": "Author's correction (2026-12-16): Ṭhaṅkāriṇī, as in the Nityotsava/Lalitā list (ṭhaṅkārī)."
+ },
+ {
+  "no": "U2",
+  "id": "30.i2",
+  "wrong": "ढङ्गारिणी",
+  "proposed": "ढङ्कारिणी",
+  "reason": "Author's correction (2026-12-16): Ḍhaṅkāriṇī, as in the Nityotsava list."
  }
 ]
