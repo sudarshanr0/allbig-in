@@ -157,6 +157,22 @@ def write(path, content):
     open(full, "w", encoding="utf-8").write(content)
 
 # ---------------------------------------------------------------- pages
+def _home_maatrika():
+    """Home-page section introducing the Mātṛkā Pīṭha book (Pañcāśat Pīṭha Rahasyam)."""
+    if not maatrika: return ""
+    strip = "".join(f'<a href="/maatrika-peetha/{d["slug"]}/" title="{esc(d["names_iast"])}">{esc(to_deva(d["akshara"]))}</a>'
+                    for d in maatrika["devatas"])
+    return f"""
+    <div class="panel home-mp">
+      <a class="home-mp-img" href="/maatrika-peetha/"><img src="/maatrika-peetha/img/cover.jpg" width="401" height="496" loading="lazy" alt="Cover of Pañcāśat Pīṭha Rahasyam"></a>
+      <div>
+        <div class="panel-head"><h2>Beyond the Gītā: the goddesses of the alphabet</h2><span class="from">Pañcāśat Pīṭha Rahasyam</span></div>
+        <p>Before a verse can be chanted well, its letters must be. <a href="/maatrika-peetha/"><em>Pañcāśat Pīṭha Rahasyam</em></a> gathers the prayers to the <strong>Mātṛkā goddesses</strong> — one presiding over each of the fifty-one Saṃskṛta letters, from अ to क्ष — the yoginīs who, in the yoga of the cakras, sit on the petals of the six lotuses along the spine. Each letter has its own page: the goddess's names and bīja, her dhyāna drawing, and the verses on her pīṭha — readable in Kannada or Devanagari, with both books free to download.</p>
+        <nav class="home-mp-strip" aria-label="The 51 letters">{strip}</nav>
+        <p class="home-mp-actions"><a class="mp-btn" href="/maatrika-peetha/">Explore the 51 letters →</a> <a class="mp-btn ghost" href="/maatrika-peetha/#why">Why recite them?</a></p>
+      </div>
+    </div>"""
+
 def build_home():
     lenses = f"""
   <div class="lenses">
@@ -180,6 +196,11 @@ def build_home():
       <h3>Meaning — Q&A with KnA</h3>
       <p>{len(qna)} questions and solutions: apparent contradictions, grammatical puzzles and philosophical tensions, resolved by reasoning.</p>
     </a>
+    <a class="lens lens-mp" href="/maatrika-peetha/">
+      <div class="lens-dev">मातृका</div>
+      <h3>Mātṛkā Pīṭha — the 51 letter-goddesses</h3>
+      <p>The goddesses of every letter from अ to क्ष — names, bīja, dhyāna and verses, in Kannada or Devanagari, for clear pronunciation.</p>
+    </a>
   </div>"""
     grid = "".join(
         f'<a class="chaptile" href="/chapter/{c["n"]}/"><div class="n">{c["n"]} · {todev(c["n"])}</div>'
@@ -201,6 +222,7 @@ def build_home():
       <p>This site is one author's answer to both walls, built from three books and offered free. <a href="/pronunciation/"><em>Vaamshii</em></a> dissolves the fear of mispronunciation — every shloka split into chant-ready groups, tested on students from ages 8 to 80, most of whom recited correctly at the very first try. <a href="/themes/">The <em>Thematic Companion</em></a> rearranges all 700 verses into thirty threads, so the Gītā's scattered teachings on any one subject can be read as a single continuous argument. And <a href="/qna/"><em>Q&amp;A with KnA</em></a> refuses to let a single difficulty pass unexamined — wherever a verse seemed to contradict another, the difficulty was written down rather than smoothed over, and an answer sought through grammar, etymology and reasoning.</p>
       <p>It is offered not as a commentary to compete with the great ācāryas, but as a companion — for the sceptic who cannot pray until he has first understood, and for the believer who wishes his faith to be able to withstand a question.</p>
     </div>
+    {_home_maatrika()}
     <div class="section-label">Browse by adhyāya</div>
     <div class="chapgrid">{grid}</div>
     <script>

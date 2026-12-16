@@ -530,3 +530,17 @@ html[data-script="dev"] .kn-t { display: none !important; }
   .mp-cakras td.mp-cl, .mp-cakras td:last-child { grid-column: 1 / -1; }
   .mp-cl { font-size: 20px; }
 }
+
+/* Home page — Mātṛkā Pīṭha section */
+.lens-mp .lens-dev { color: var(--gold); }
+.home-mp { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: start; margin-top: 8px; }
+.home-mp-img img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.home-mp p { margin-bottom: 12px; }
+.home-mp-strip { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 14px; font-family: var(--dev); font-size: 16px; }
+.home-mp-strip a { min-width: 30px; text-align: center; padding: 1px 4px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--paper); }
+.home-mp-strip a:hover { border-color: var(--krishna); color: var(--krishna); text-decoration: none; }
+.home-mp-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 600px) {
+  .home-mp { grid-template-columns: 1fr; }
+  .home-mp-img { max-width: 140px; margin: 0 auto; }
+}
