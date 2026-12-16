@@ -586,6 +586,8 @@ def build_buy():
         </ul>
       </div>
     </div>"""
+    body = (body.replace('"/downloads/panchaashat-peetha-rahasyam.pdf"', '"' + _ver(MP_PDF) + '"')
+                .replace('"/downloads/panchaashat-peetha-rahasyam-devanagari.pdf"', '"' + _ver(MP_PDF_DEV) + '"'))
     write("buy/index.html", page(path="/buy/", title="Books — free downloads — allbig.in",
         desc="Download all three books behind allbig.in free: Vaamshii, the Thematic Companion, and Q&A with KnA. Plus the author's other works on Amazon.",
         body=body, active="buy"))
@@ -956,6 +958,11 @@ def build_reading_room():
 # ---------------------------------------------------------------- Mātṛkā Pīṭha (Pañcāśat Pīṭha Rahasyam)
 MP_PDF = "/downloads/panchaashat-peetha-rahasyam.pdf"
 MP_PDF_DEV = "/downloads/panchaashat-peetha-rahasyam-devanagari.pdf"
+
+def _ver(url):
+    """Append a content hash so an updated PDF gets a fresh URL (downloads are cached for 30 days)."""
+    f = "site" + url
+    return f"{url}?v={hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]}" if os.path.exists(f) else url
 # Kannada font + set the reader's chosen script before first paint (no flash)
 MP_HEAD = ('<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;600&display=swap" '
            'rel="stylesheet">\n<script>try{if(localStorage.getItem("mpScript")==="dev")'
@@ -1135,8 +1142,8 @@ def build_maatrika_index():
         <p class="mp-lead"><em>The Secret of the Fifty Seats.</em> The prayers that invoke the <strong>Mātṛkā goddesses</strong> — the akṣara-devatās who preside over each letter of the Saṃskṛta alphabet — transliterated into Kannada script for clearer pronunciation, and readable here in Devanagari too.</p>
         <div class="mp-actions">{_mp_toggle()}</div>
         <p class="mp-actions"><a class="mp-btn" href="#letters">Read letter by letter ↓</a> <a class="mp-btn ghost" href="#why">Why read this?</a> <a class="mp-btn ghost" href="#sources">Sources</a></p>
-        <p class="mp-actions mp-dl"><a class="mp-btn ghost" href="{MP_PDF}" download>⬇ <span lang="kn">ಕನ್ನಡ</span> PDF — the original book ({_mp_pdf_size()})</a>
-          {f'<a class="mp-btn ghost" href="{MP_PDF_DEV}" download>⬇ <span lang="hi">देवनागरी</span> PDF — Saṃskṛta edition ({_mp_pdf_size(MP_PDF_DEV)})</a>' if _mp_has_dev() else ''}</p>
+        <p class="mp-actions mp-dl"><a class="mp-btn ghost" href="{_ver(MP_PDF)}" download>⬇ <span lang="kn">ಕನ್ನಡ</span> PDF — the original book ({_mp_pdf_size()})</a>
+          {f'<a class="mp-btn ghost" href="{_ver(MP_PDF_DEV)}" download>⬇ <span lang="hi">देवनागरी</span> PDF — Saṃskṛta edition ({_mp_pdf_size(MP_PDF_DEV)})</a>' if _mp_has_dev() else ''}</p>
       </div>
     </div>
 
@@ -1241,7 +1248,7 @@ def build_maatrika_devata(d, i):
     <p class="mp-actions" style="justify-content:center">
       {f'<a class="mp-btn ghost" href="/maatrika-peetha/{prev["slug"]}/">← {_dual(prev["akshara"])} · {esc(_mp_cap(prev["iast"]))}kāra</a>' if prev else ''}
       {f'<a class="mp-btn" href="/maatrika-peetha/{nxt["slug"]}/">{_dual(nxt["akshara"])} · {esc(_mp_cap(nxt["iast"]))}kāra →</a>' if nxt else '<a class="mp-btn" href="/maatrika-peetha/">Back to all 51 letters</a>'}</p>
-    <p class="empty-note" style="text-align:center">See this page in the book: <a href="{MP_PDF}#page={d["page"]}">Kannada PDF, page {d["page"]}</a>{f' · <a href="{MP_PDF_DEV}#page={d["pdf_dev_page"]}">Devanagari PDF, page {d["pdf_dev_page"]}</a>' if d.get("pdf_dev_page") else ''} · <span class="dv-t">Devanagari converted letter for letter from the book's Kannada text.</span></p>
+    <p class="empty-note" style="text-align:center">See this page in the book: <a href="{_ver(MP_PDF)}#page={d["page"]}">Kannada PDF, page {d["page"]}</a>{f' · <a href="{_ver(MP_PDF_DEV)}#page={d["pdf_dev_page"]}">Devanagari PDF, page {d["pdf_dev_page"]}</a>' if d.get("pdf_dev_page") else ''} · <span class="dv-t">Devanagari converted letter for letter from the book's Kannada text.</span></p>
     <div class="section-label">All fifty-one letters</div>
     <nav class="mp-letterbar" aria-label="Letters">{_mp_letterbar(d["slug"])}</nav>
     {MP_TOGGLE_JS}
