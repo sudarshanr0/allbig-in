@@ -20,7 +20,7 @@ DATA = "site/data"
 DIST = os.environ.get("DIST_DIR", "dist")
 SITE = os.environ.get("SITE_URL", "https://allbig.in").rstrip("/")
 # sister site: Nava Vaibhavam (~/Documents/navavaibhavam), the author's book of uncommon Saṃskṛta words
-NAVA_URL = os.environ.get("NAVA_URL", "https://navavaibhavam.allbig.in").rstrip("/")
+NAVA_URL = os.environ.get("NAVA_URL", "https://nv.allbig.in").rstrip("/")
 # content hash for cache-busting: /css/style.css is cached for 7 days (see
 # _headers below), so without a version query the CDN and browsers can keep
 # serving a stale copy for up to a week after a CSS change ships.
