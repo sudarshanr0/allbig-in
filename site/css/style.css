@@ -580,3 +580,7 @@ p.l-kn, li.l-kn, h2.l-kn, h3.l-kn, div.l-kn { line-height: 1.8; }
 @media (prefers-color-scheme: dark) { .mp-lang button[aria-pressed="true"] { color: #141311; } }
 @media (max-width: 600px) { .mp-hero .mp-tools { justify-content: center; } .mp-script-bar .mp-tools { justify-content: center; } }
 .mp-verses .mp-l { overflow-wrap: break-word; }   /* a rare over-long compound on very narrow phones */
+/* sister site: Nava Vaibhavam (navavaibhavam.allbig.in), in its lilac */
+.lens-nv .lens-dev { color: #6B4FA0; }
+.home-nv { margin-top: 14px; }
+@media (prefers-color-scheme: dark) { .lens-nv .lens-dev { color: #B9A3E3; } }

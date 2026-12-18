@@ -19,6 +19,8 @@ import json, os, re, shutil, html, hashlib, unicodedata
 DATA = "site/data"
 DIST = os.environ.get("DIST_DIR", "dist")
 SITE = os.environ.get("SITE_URL", "https://allbig.in").rstrip("/")
+# sister site: Nava Vaibhavam (~/Documents/navavaibhavam), the author's book of uncommon Saṃskṛta words
+NAVA_URL = os.environ.get("NAVA_URL", "https://navavaibhavam.allbig.in").rstrip("/")
 # content hash for cache-busting: /css/style.css is cached for 7 days (see
 # _headers below), so without a version query the CDN and browsers can keep
 # serving a stale copy for up to a week after a CSS change ships.
@@ -143,7 +145,7 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n
   <div class="footer-inner">
     {foot}
     <p class="footnote" id="footfall" style="display:none"></p>
-    <p class="footnote footlinks">{fl("/chapters/","Adhyāyas")} · {fl("/themes/","Themes")} · {fl("/get-real/","Get Real")} · {fl("/qna/","Q&amp;A")} · {fl("/pronunciation/","Chanting")} · {fl("/buy/","Books")} · {fl("/maatrika-peetha/","Mātṛkā Pīṭha")} · {fl("/chandas/","Special chandas")} · {fl("/reading-room/","Reading Room")} · {fl("/help/","Help")} · {fl("/comments/","Comments")} · {fl("/about/","About")}</p>
+    <p class="footnote footlinks">{fl("/chapters/","Adhyāyas")} · {fl("/themes/","Themes")} · {fl("/get-real/","Get Real")} · {fl("/qna/","Q&amp;A")} · {fl("/pronunciation/","Chanting")} · {fl("/buy/","Books")} · {fl("/maatrika-peetha/","Mātṛkā Pīṭha")} · <a href="{NAVA_URL}/">Nava Vaibhavam ↗</a> · {fl("/chandas/","Special chandas")} · {fl("/reading-room/","Reading Room")} · {fl("/help/","Help")} · {fl("/comments/","Comments")} · {fl("/about/","About")}</p>
   </div>
 </footer>
 <script>
@@ -188,6 +190,18 @@ def _home_maatrika():
       </div>
     </div>"""
 
+def _home_nava():
+    """Home-page panel for the sister site, Nava Vaibhavam (navavaibhavam.allbig.in)."""
+    return f"""
+    <div class="panel home-mp home-nv">
+      <a class="home-mp-img" href="{NAVA_URL}/"><img src="/img/navavaibhavam-cover.jpg" width="317" height="528" loading="lazy" alt="Cover of Nava Vaibhavam"></a>
+      <div>
+        <div class="panel-head"><h2>Beyond the Gītā: Saṃskṛta for today</h2><span class="from">Nava Vaibhavam · sister site</span></div>
+        <p>Saṃskṛta is not only for scripture. <a href="{NAVA_URL}/"><em>Nava Vaibhavam</em></a> (<span lang="sa">नववैभवम्</span>), by the same author, gathers 750 uncommon, unsung words in 150 <em>Daapas</em> — in each, a dhātu, a pratyaya, an avyaya or viśeṣaṇa, a nāmapada and a kriyāpada — used in sentences about the life we live today, with new words coined where Saṃskṛta has none. Its sister site has every Daapa free to read, an English → Saṃskṛta finder, a new word every morning, and all the dhātus of Pāṇini's Dhātupāṭha grouped by meaning, so that roots of like meaning can be found together.</p>
+        <p class="home-mp-actions"><a class="mp-btn" href="{NAVA_URL}/">Visit Nava Vaibhavam ↗</a> <a class="mp-btn ghost" href="{NAVA_URL}/dhatu/">Dhātus by meaning ↗</a></p>
+      </div>
+    </div>"""
+
 def build_home():
     lenses = f"""
   <div class="lenses">
@@ -216,6 +230,11 @@ def build_home():
       <h3>Mātṛkā Pīṭha — the 51 letter-goddesses</h3>
       <p>The goddesses of every letter from अ to क्ष — names, bīja, dhyāna and verses, in Kannada or Devanagari, for clear pronunciation.</p>
     </a>
+    <a class="lens lens-nv" href="{NAVA_URL}/">
+      <div class="lens-dev">नववैभवम्</div>
+      <h3>Nava Vaibhavam — uncommon Saṃskṛta words ↗</h3>
+      <p>The sister site: 150 Daapas of rare and unsung words for the life we live today, an English → Saṃskṛta finder, and every dhātu grouped by meaning.</p>
+    </a>
   </div>"""
     grid = "".join(
         f'<a class="chaptile" href="/chapter/{c["n"]}/"><div class="n">{c["n"]} · {todev(c["n"])}</div>'
@@ -238,6 +257,7 @@ def build_home():
       <p>It is offered not as a commentary to compete with the great ācāryas, but as a companion — for the sceptic who cannot pray until he has first understood, and for the believer who wishes his faith to be able to withstand a question.</p>
     </div>
     {_home_maatrika()}
+    {_home_nava()}
     <div class="section-label">Browse by adhyāya</div>
     <div class="chapgrid">{grid}</div>
     <script>
@@ -606,7 +626,7 @@ def build_buy():
       <div class="panel">
         <div class="panel-head"><h2>Other works by the author</h2></div>
         <ul>
-          <li><a href="https://amzn.in/d/05Iu4rnN" target="_blank" rel="noopener"><strong>Nava Vaibhavam</strong></a> — a treasury of rare and unsung Samskṛta words, with modern references and mnemonic cues.</li>
+          <li><a href="{NAVA_URL}/"><strong>Nava Vaibhavam</strong></a> — a treasury of rare and unsung Samskṛta words, with modern references and mnemonic cues. <a href="{NAVA_URL}/">Read all 150 Daapas free on its sister site</a>, or buy the printed book on <a href="https://amzn.in/d/05Iu4rnN" target="_blank" rel="noopener">Amazon</a> · <a href="https://www.ziffybees.com/product/nava-vaibhavam-a-treasure-trove-of-uncommon-unsung-words-of-samskrta/" target="_blank" rel="noopener">ZiffyBees</a>.</li>
           <li><a href="https://amzn.in/d/02sQc7gZ" target="_blank" rel="noopener"><strong>Lalleshwari</strong></a> — arcane verses of Kashmir's mystic poetess, with transliteration and meditative commentary.</li>
           <li><a href="/maatrika-peetha/"><strong>Panchaashat Peetha Rahasyam</strong></a> — the fifty-one Mātṛkā goddesses guarding the Samskṛta alphabet, in Kannada script for clear pronunciation. <a href="/maatrika-peetha/">Read it here, letter by letter</a>, or download it: <a href="/downloads/panchaashat-peetha-rahasyam-kannada.pdf" download>Kannada edition</a> · <a href="/downloads/panchaashat-peetha-rahasyam-devanagari.pdf" download>Devanagari (Saṃskṛta) edition</a> · <a href="/downloads/panchaashat-peetha-rahasyam.pdf" download>the original book as printed</a>.</li>
         </ul>
@@ -626,6 +646,7 @@ def build_buy():
     body = (body.replace('"/downloads/panchaashat-peetha-rahasyam.pdf"', '"' + _ver(MP_PDF) + '"')
                 .replace('"/downloads/panchaashat-peetha-rahasyam-devanagari.pdf"', '"' + _ver(MP_PDF_DEV) + '"')
                 .replace('"/downloads/panchaashat-peetha-rahasyam-kannada.pdf"', '"' + _ver(MP_PDF_KN) + '"'))
+    body = body.replace("{NAVA_URL}", NAVA_URL)
     write("buy/index.html", page(path="/buy/", title="Books — free downloads — allbig.in",
         desc="Download all three books behind allbig.in free: Vaamshii, the Thematic Companion, and Q&A with KnA. Plus the author's other works on Amazon.",
         body=body, active="buy"))
@@ -1446,6 +1467,8 @@ def main():
         shutil.copytree("site/downloads", f"{DIST}/downloads")
     if os.path.exists("site/icons"):
         shutil.copytree("site/icons", f"{DIST}/icons")
+    if os.path.exists("site/img"):                      # e.g. the Nava Vaibhavam cover for the home page
+        shutil.copytree("site/img", f"{DIST}/img")
     open(f"{DIST}/.nojekyll","w").write("")
     open(f"{DIST}/_headers","w").write(
 """/*
