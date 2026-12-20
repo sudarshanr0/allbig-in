@@ -654,6 +654,27 @@ def build_buy():
           </div>
         </article>
       </div>
+      <h2 id="blog-channel" style="margin-top:28px">The author's blog and YouTube channel</h2>
+      <div class="obooks">
+        <article class="obook">
+          <a href="https://mentalmusings6.blogspot.com/" target="_blank" rel="noopener"><img src="/img/blog-musings.jpg" width="320" height="420" loading="lazy" alt="Musings of a Musical Mind, the author's blog"></a>
+          <div>
+            <h3>Musings of a Musical Mind <span class="otag">Blog</span></h3>
+            <p class="osub">Essays, translations and poems on the spiritual and the everyday</p>
+            <p>Over 80 posts: Vedic hymns and stotras explained in English (the Nāsadīya and Hiraṇyagarbha sūktas, the Soundarya and Shivananda Laharīs), the Divine Mother and Tantra, Shiva and Rudra, saints and seers from Kabir and Rumi to Aṣṭāvakra and Śaṅkara, essays that question custom and belief, and original poems, many in Samskṛta. Start with the guided paths.</p>
+            <p class="obuy"><a class="mp-btn" href="https://mentalmusings6.blogspot.com/p/start-here.html" target="_blank" rel="noopener">Start here</a> <a class="mp-btn ghost" href="https://mentalmusings6.blogspot.com/p/all-articles.html" target="_blank" rel="noopener">All posts, A–Z</a></p>
+          </div>
+        </article>
+        <article class="obook">
+          <a href="https://www.youtube.com/@samskrtanandini2679" target="_blank" rel="noopener"><img src="/img/youtube-samskrta-nandini.jpg" width="320" height="320" loading="lazy" alt="Samskrta Nandini, the author's YouTube channel"></a>
+          <div>
+            <h3>Samskrta Nandini <span class="otag">YouTube</span></h3>
+            <p class="osub">Learn Samskṛta the easy way, in English and Kannada</p>
+            <p>Karnataka SSLC (Nandini), CBSE (Shemushi) and 2nd PUC lessons explained chapter by chapter; grammar made easy (varṇamālā, sandhi, śabda-rūpas, numbers, dhātus and verbs); fun in Samskṛta with songs, plays and tongue twisters; and the Bhagavad Gītā, Upaniṣads and stotras with word-by-word meanings and correct pronunciation.</p>
+            <p class="obuy"><a class="mp-btn" href="https://www.youtube.com/@samskrtanandini2679" target="_blank" rel="noopener">Watch on YouTube</a></p>
+          </div>
+        </article>
+      </div>
       <p class="empty-note">More at <a href="https://sudarshanr0.github.io/books.html" target="_blank" rel="noopener">sudarshanr0.github.io</a>.</p>
 
       <div class="panel">
