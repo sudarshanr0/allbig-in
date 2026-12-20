@@ -610,7 +610,7 @@ def build_buy():
           <li>📕 <a href="/downloads/thematic-companion.pdf" download><strong>The Thematic Companion to the Bhagavad Gītā</strong> — the 700 shlokas arranged by theme</a> (PDF)</li>
           <li>📘 <a href="/downloads/qna-with-kna.pdf" download><strong>Q&amp;A with KnA</strong> — the Gītā through questions and solutions</a> (PDF)</li>
         </ul>
-        <p class="empty-note">Prefer <em>Vaamshii</em> on a Kindle or in print? It's on Amazon: <a href="https://amzn.in/d/7sano8X" target="_blank" rel="noopener">get the Kindle / print edition →</a></p>
+        <p class="empty-note">Prefer <em>Vaamshii</em> on a Kindle? It's on Amazon: <a href="https://amzn.in/d/7sano8X" target="_blank" rel="noopener">get the Kindle edition →</a></p>
       </div>
 
       <div class="panel">
@@ -623,15 +623,38 @@ def build_buy():
         </ul>
       </div>
 
-      <div class="panel">
-        <div class="panel-head"><h2>Other works by the author</h2></div>
-        <ul>
-          <li><a href="{NAVA_URL}/"><strong>Nava Vaibhavam</strong></a> — a treasury of rare and unsung Samskṛta words, with modern references and mnemonic cues. <a href="{NAVA_URL}/">Read all 150 Daapas free on its sister site</a>, or buy the printed book on <a href="https://amzn.in/d/09DMq9Ze" target="_blank" rel="noopener">Amazon</a> · <a href="https://www.ziffybees.com/product/nava-vaibhavam-a-treasure-trove-of-uncommon-unsung-words-of-samskrta/" target="_blank" rel="noopener">ZiffyBees</a>.</li>
-          <li><a href="https://amzn.in/d/02sQc7gZ" target="_blank" rel="noopener"><strong>Lalleshwari</strong></a> — arcane verses of Kashmir's mystic poetess, with transliteration and meditative commentary. Buy the paperback on <a href="https://amzn.in/d/02sQc7gZ" target="_blank" rel="noopener">Amazon</a> · <a href="https://www.ziffybees.com/products/lalleshwari-vaaks-arcane-poems-of-the-mystic-enchantress-of-kaashmeera" target="_blank" rel="noopener">ZiffyBees</a>.</li>
-          <li><a href="/maatrika-peetha/"><strong>Panchaashat Peetha Rahasyam</strong></a> — the fifty-one Mātṛkā goddesses guarding the Samskṛta alphabet, in Kannada script for clear pronunciation. <a href="/maatrika-peetha/">Read it here, letter by letter</a>, or download it: <a href="/downloads/panchaashat-peetha-rahasyam-kannada.pdf" download>Kannada edition</a> · <a href="/downloads/panchaashat-peetha-rahasyam-devanagari.pdf" download>Devanagari (Saṃskṛta) edition</a> · <a href="/downloads/panchaashat-peetha-rahasyam.pdf" download>the original book as printed</a>.</li>
-        </ul>
-        <p class="empty-note">More at <a href="https://sudarshanr0.github.io/books.html" target="_blank" rel="noopener">sudarshanr0.github.io</a>.</p>
+      <h2 id="other-books" style="margin-top:28px">Other books by the author</h2>
+      <div class="obooks">
+        <article class="obook">
+          <a href="{NAVA_URL}/"><img src="/img/navavaibhavam-cover.jpg" width="317" height="528" loading="lazy" alt="Front cover of Nava Vaibhavam"></a>
+          <div>
+            <h3>Nava Vaibhavam <span lang="sa">नववैभवम्</span> <span class="otag">Paperback · free online</span></h3>
+            <p class="osub">A treasure trove of uncommon, unsung words of Saṃskṛta</p>
+            <p>150 <em>Daapas</em>, each a bunch of five words (a dhātu, a pratyaya, an avyaya or viśeṣaṇa, a nāmapada and a kriyāpada), 750 words in all, with meanings in English, usages from everyday modern life, fun facts of etymology and improvised verses, and new words coined where Saṃskṛta has none. Its sister site has every Daapa free to read, an English → Saṃskṛta finder, a word every morning, and Pāṇini's dhātus grouped by meaning.</p>
+            <p class="obuy"><a class="mp-btn" href="{NAVA_URL}/">Read free on nv.allbig.in ↗</a> <a class="mp-btn ghost" href="https://amzn.in/d/09DMq9Ze" target="_blank" rel="noopener">Buy on Amazon</a> <a class="mp-btn ghost" href="https://www.ziffybees.com/product/nava-vaibhavam-a-treasure-trove-of-uncommon-unsung-words-of-samskrta/" target="_blank" rel="noopener">Buy on ZiffyBees</a></p>
+          </div>
+        </article>
+        <article class="obook">
+          <a href="https://amzn.in/d/02sQc7gZ" target="_blank" rel="noopener"><img src="/img/lalleshwari-cover.jpg" width="320" height="512" loading="lazy" alt="Front cover of Lalleshwari Vaaks"></a>
+          <div>
+            <h3>Lalleshwari Vaaks <span class="otag">Paperback</span></h3>
+            <p class="osub">Arcane poems of the mystic enchantress of Kaashmeera</p>
+            <p>Lalleshwari (Lal Ded), foremost among the mystic yoginīs of Kashmir, left her wisdom in <em>vaaks</em>: pithy, enigmatic poems pregnant with many spiritual meanings. After a brief introduction to the mystic, a selection of her vaaks is unfolded in free verse, with a commentary grounded in the day-to-day experience of an honest seeker, without the jugglery of philosophical jargon.</p>
+            <p class="obuy"><a class="mp-btn" href="https://amzn.in/d/02sQc7gZ" target="_blank" rel="noopener">Buy on Amazon</a> <a class="mp-btn ghost" href="https://www.ziffybees.com/products/lalleshwari-vaaks-arcane-poems-of-the-mystic-enchantress-of-kaashmeera" target="_blank" rel="noopener">Buy on ZiffyBees</a></p>
+            <p class="empty-note">Clever Fox Publishing, 2024 · ISBN 9789367078488</p>
+          </div>
+        </article>
+        <article class="obook">
+          <a href="/maatrika-peetha/"><img src="/maatrika-peetha/img/cover.jpg" width="401" height="496" loading="lazy" alt="Cover image of Pañcāśat Pīṭha Rahasyam: the Goddess seated on a lotus"></a>
+          <div>
+            <h3>Pañcāśat Pīṭha Rahasyam <span class="otag">Free online · PDF</span></h3>
+            <p class="osub">Mātṛkā Pīṭha: the 51 goddesses of the Saṃskṛta letters</p>
+            <p>The prayers to the Mātṛkā goddesses, one presiding over each letter of the Saṃskṛta alphabet from <span lang="sa">अ</span> to <span lang="sa">क्ष</span>. Each letter has its own page on this site: the goddess's names and bīja, her dhyāna drawing and the verses on her pīṭha, readable in Kannada or Devanagari for clear pronunciation.</p>
+            <p class="obuy"><a class="mp-btn" href="/maatrika-peetha/">Read the 51 letters →</a> <a class="mp-btn ghost" href="/downloads/panchaashat-peetha-rahasyam-kannada.pdf" download>Kannada PDF</a> <a class="mp-btn ghost" href="/downloads/panchaashat-peetha-rahasyam-devanagari.pdf" download>Devanagari PDF</a> <a class="mp-btn ghost" href="/downloads/panchaashat-peetha-rahasyam.pdf" download>Original edition (PDF)</a></p>
+          </div>
+        </article>
       </div>
+      <p class="empty-note">More at <a href="https://sudarshanr0.github.io/books.html" target="_blank" rel="noopener">sudarshanr0.github.io</a>.</p>
 
       <div class="panel">
         <div class="panel-head"><h2>More from the author</h2></div>

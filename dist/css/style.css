@@ -584,3 +584,14 @@ p.l-kn, li.l-kn, h2.l-kn, h3.l-kn, div.l-kn { line-height: 1.8; }
 .lens-nv .lens-dev { color: #6B4FA0; }
 .home-nv { margin-top: 14px; }
 @media (prefers-color-scheme: dark) { .lens-nv .lens-dev { color: #B9A3E3; } }
+/* Books page: other books by the author, with covers */
+.obooks { display: grid; gap: 14px; margin: 10px 0; }
+.obook { display: grid; grid-template-columns: 130px 1fr; gap: 20px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.obook img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); display: block; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.obook h3 { font-family: var(--ui); font-size: 18px; margin: 0 0 2px; }
+.obook h3 [lang="sa"] { font-family: var(--dev); font-weight: 500; color: var(--gold); }
+.obook .osub { font-style: italic; color: var(--muted); margin: 0 0 8px; }
+.obook p { margin: 0 0 10px; }
+.obook .otag { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--gold); border: 1px solid var(--gold); border-radius: 9px; padding: 1px 7px; vertical-align: middle; margin-left: 4px; }
+.obook .obuy { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 560px) { .obook { grid-template-columns: 1fr; padding: 14px; } .obook > a { max-width: 140px; } }
