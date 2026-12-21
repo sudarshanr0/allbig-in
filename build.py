@@ -80,7 +80,8 @@ def meta_desc(text, limit=158):
 NAV_KN = {"Adhyāyas": "ಅಧ್ಯಾಯಗಳು", "Themes": "ವಿಷಯಗಳು", "Get Real": "ಜೀವನದಲ್ಲಿ ಗೀತೆ", "Q&amp;A": "ಪ್ರಶ್ನೋತ್ತರ",
           "Index": "ಸೂಚಿ", "Chanting": "ಪಠಣ", "Mātṛkā Pīṭha": "ಮಾತೃಕಾ ಪೀಠ", "Books": "ಪುಸ್ತಕಗಳು",
           "Reading Room": "ವಾಚನಾಲಯ", "Help &amp; FAQ": "ಸಹಾಯ", "Help": "ಸಹಾಯ", "About": "ನಮ್ಮ ಬಗ್ಗೆ",
-          "Special chandas": "ವಿಶೇಷ ಛಂದಸ್ಸುಗಳು", "Comments": "ಅಭಿಪ್ರಾಯಗಳು"}
+          "Special chandas": "ವಿಶೇಷ ಛಂದಸ್ಸುಗಳು", "Comments": "ಅಭಿಪ್ರಾಯಗಳು",
+          "Nava Vaibhavam ↗": "ನವವೈಭವಮ್ ↗"}
 FOOT_EN = ('<p>Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>The Thematic Companion to the Bhagavad Gītā</em> · <em>Q&amp;A with KnA</em> — by Sudarshan Ravi.</p>',
            '<p class="footnote">🔇 Audio recitation is planned for phase two. Gītā verse numbering follows the Gita Press (Gorakhpur) edition. Everything on this site is free. On Gītā verse pages, use the ← → arrow keys to move between verses.</p>')
 FOOT_KN = ('<p>ಮೂರು ಕೃತಿಗಳು, ಒಂದು ಗ್ರಂಥ: <em>ವಾಂಶೀ</em> (ಉಚ್ಚಾರಣೆ) · <em>The Thematic Companion to the Bhagavad Gītā</em> (ಭಗವದ್ಗೀತೆಯ ವಿಷಯಾನುಸಾರ ಸಂಕಲನ) · <em>Q&amp;A with KnA</em> (ಪ್ರಶ್ನೋತ್ತರ) — ಸುದರ್ಶನ ರವಿ.</p>',
@@ -197,6 +198,7 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n
     {nav("/verses-index/","Index","index")}
     {nav("/pronunciation/","Chanting","pron")}
     {nav("/maatrika-peetha/","Mātṛkā Pīṭha","maatrika")}
+    {nav(NAVA_URL + "/","Nava Vaibhavam ↗","nava")}
     {nav("/buy/","Books","buy")}
     {nav("/reading-room/","Reading Room","reading")}
     {nav("/help/","Help &amp; FAQ","help")}
