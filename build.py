@@ -82,6 +82,35 @@ FOOT_EN = ('<p>Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>T
 FOOT_KN = ('<p>ಮೂರು ಕೃತಿಗಳು, ಒಂದು ಗ್ರಂಥ: <em>ವಾಂಶೀ</em> (ಉಚ್ಚಾರಣೆ) · <em>The Thematic Companion to the Bhagavad Gītā</em> (ಭಗವದ್ಗೀತೆಯ ವಿಷಯಾನುಸಾರ ಸಂಕಲನ) · <em>Q&amp;A with KnA</em> (ಪ್ರಶ್ನೋತ್ತರ) — ಸುದರ್ಶನ ರವಿ.</p>',
            '<p class="footnote">🔇 ಧ್ವನಿ ಪಠಣ ಎರಡನೇ ಹಂತದಲ್ಲಿ ಬರಲಿದೆ. ಗೀತಾ ಶ್ಲೋಕಗಳ ಸಂಖ್ಯಾಕ್ರಮ ಗೀತಾ ಪ್ರೆಸ್ (ಗೋರಖಪುರ) ಆವೃತ್ತಿಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ಈ ಜಾಲತಾಣದಲ್ಲಿ ಎಲ್ಲವೂ ಉಚಿತ. ಗೀತಾ ಶ್ಲೋಕ ಪುಟಗಳಲ್ಲಿ ← → ಬಾಣದ ಕೀಲಿಗಳಿಂದ ಹಿಂದಿನ/ಮುಂದಿನ ಶ್ಲೋಕಕ್ಕೆ ಹೋಗಬಹುದು.</p>')
 
+def visit_box(api, site, label):
+    """Small box counter for the footer: this site's page views as digit tiles, and all three sites together.
+    The same code is in allbig-in/build.py and navavaibhavam/build.py; the counts live at nv.allbig.in/api/hits."""
+    return ('''<div class="vbox" id="vbox" hidden>
+  <div class="vb-l">Visits to ''' + label + '''</div>
+  <div class="vb-d" aria-live="polite"></div>
+  <div class="vb-s"></div>
+</div>
+<style>
+.vbox{display:inline-block;margin:6px 0 12px;padding:10px 14px 9px;border:1px solid rgba(128,128,128,.45);border-radius:10px;background:rgba(128,128,128,.08);text-align:center}
+.vbox[hidden]{display:none}
+.vb-l{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.vb-d{display:flex;gap:3px;justify-content:center}
+.vb-d span{display:inline-block;min-width:20px;padding:3px 0;border-radius:4px;background:#1b1b1b;color:#f4c66b;font:600 18px/1.2 ui-monospace,Menlo,Consolas,monospace;box-shadow:inset 0 -2px 0 rgba(255,255,255,.08)}
+.vb-s{font-size:12px;opacity:.75;margin-top:6px}
+</style>
+<script>
+fetch("''' + api + '''/api/hits?site=''' + site + '''",{method:"POST"}).then(function(r){return r.json();}).then(function(d){
+  if(!d||!d.n)return;
+  var b=document.getElementById("vbox"),s=String(d.n);while(s.length<6)s="0"+s;
+  b.querySelector(".vb-d").innerHTML=s.split("").map(function(c){return "<span>"+c+"</span>";}).join("");
+  b.querySelector(".vb-d").setAttribute("aria-label",d.n+" visits");
+  if(d.all){var t=(d.all.gita||0)+(d.all.matrika||0)+(d.all.nava||0);
+    b.querySelector(".vb-s").textContent="All three sites together: "+t.toLocaleString("en-IN");}
+  b.hidden=false;
+}).catch(function(){});
+</script>''')
+
+
 def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n=False):
     url = SITE + path
     L = (lambda en: T(en, NAV_KN.get(en, en))) if i18n else (lambda en: en)
@@ -93,6 +122,7 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     # visit counter (nv.allbig.in/api/hits): the Mātṛkā Pīṭha pages are counted apart from the Gītā pages
     hit_site, hit_label = ("matrika", "Mātṛkā Pīṭha") if path.startswith("/maatrika-peetha/") else ("gita", "allbig.in")
+    vbox = visit_box(NAVA_URL, hit_site, hit_label)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -146,7 +176,7 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n
 <footer class="footer">
   <div class="footer-inner">
     {foot}
-    <p class="footnote" id="footfall" style="display:none"></p>
+    {vbox}
     <p class="footnote footlinks">{fl("/chapters/","Adhyāyas")} · {fl("/themes/","Themes")} · {fl("/get-real/","Get Real")} · {fl("/qna/","Q&amp;A")} · {fl("/pronunciation/","Chanting")} · {fl("/buy/","Books")} · {fl("/maatrika-peetha/","Mātṛkā Pīṭha")} · <a href="{NAVA_URL}/">Nava Vaibhavam ↗</a> · {fl("/chandas/","Special chandas")} · {fl("/reading-room/","Reading Room")} · {fl("/help/","Help")} · {fl("/comments/","Comments")} · {fl("/about/","About")}</p>
   </div>
 </footer>
@@ -160,11 +190,6 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n
   }});
   window.addEventListener("pageshow",function(){{bar.classList.remove("on");}});
 }})();
-</script>
-<script>
-fetch("{NAVA_URL}/api/hits?site={hit_site}",{{method:"POST"}}).then(function(r){{return r.json();}})
- .then(function(d){{var el=document.getElementById("footfall");if(el&&d.n){{el.textContent="🙏 "+d.n.toLocaleString("en-IN")+" visits to {hit_label}, and counting";el.style.display="block";}}}})
- .catch(function(){{}});
 </script>
 </body>
 </html>"""

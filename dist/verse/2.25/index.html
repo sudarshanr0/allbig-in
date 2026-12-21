@@ -103,7 +103,30 @@ tasmādevaṁ viditvainaṁ nānuśhochitum arhasi</div>
 <footer class="footer">
   <div class="footer-inner">
     <p>Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>The Thematic Companion to the Bhagavad Gītā</em> · <em>Q&amp;A with KnA</em> — by Sudarshan Ravi.</p><p class="footnote">🔇 Audio recitation is planned for phase two. Gītā verse numbering follows the Gita Press (Gorakhpur) edition. Everything on this site is free. On Gītā verse pages, use the ← → arrow keys to move between verses.</p>
-    <p class="footnote" id="footfall" style="display:none"></p>
+    <div class="vbox" id="vbox" hidden>
+  <div class="vb-l">Visits to allbig.in</div>
+  <div class="vb-d" aria-live="polite"></div>
+  <div class="vb-s"></div>
+</div>
+<style>
+.vbox{display:inline-block;margin:6px 0 12px;padding:10px 14px 9px;border:1px solid rgba(128,128,128,.45);border-radius:10px;background:rgba(128,128,128,.08);text-align:center}
+.vbox[hidden]{display:none}
+.vb-l{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+.vb-d{display:flex;gap:3px;justify-content:center}
+.vb-d span{display:inline-block;min-width:20px;padding:3px 0;border-radius:4px;background:#1b1b1b;color:#f4c66b;font:600 18px/1.2 ui-monospace,Menlo,Consolas,monospace;box-shadow:inset 0 -2px 0 rgba(255,255,255,.08)}
+.vb-s{font-size:12px;opacity:.75;margin-top:6px}
+</style>
+<script>
+fetch("https://nv.allbig.in/api/hits?site=gita",{method:"POST"}).then(function(r){return r.json();}).then(function(d){
+  if(!d||!d.n)return;
+  var b=document.getElementById("vbox"),s=String(d.n);while(s.length<6)s="0"+s;
+  b.querySelector(".vb-d").innerHTML=s.split("").map(function(c){return "<span>"+c+"</span>";}).join("");
+  b.querySelector(".vb-d").setAttribute("aria-label",d.n+" visits");
+  if(d.all){var t=(d.all.gita||0)+(d.all.matrika||0)+(d.all.nava||0);
+    b.querySelector(".vb-s").textContent="All three sites together: "+t.toLocaleString("en-IN");}
+  b.hidden=false;
+}).catch(function(){});
+</script>
     <p class="footnote footlinks"><a href="/chapters/">Adhyāyas</a> · <a href="/themes/">Themes</a> · <a href="/get-real/">Get Real</a> · <a href="/qna/">Q&amp;A</a> · <a href="/pronunciation/">Chanting</a> · <a href="/buy/">Books</a> · <a href="/maatrika-peetha/">Mātṛkā Pīṭha</a> · <a href="https://nv.allbig.in/">Nava Vaibhavam ↗</a> · <a href="/chandas/">Special chandas</a> · <a href="/reading-room/">Reading Room</a> · <a href="/help/">Help</a> · <a href="/comments/">Comments</a> · <a href="/about/">About</a></p>
   </div>
 </footer>
@@ -117,11 +140,6 @@ tasmādevaṁ viditvainaṁ nānuśhochitum arhasi</div>
   });
   window.addEventListener("pageshow",function(){bar.classList.remove("on");});
 })();
-</script>
-<script>
-fetch("https://nv.allbig.in/api/hits?site=gita",{method:"POST"}).then(function(r){return r.json();})
- .then(function(d){var el=document.getElementById("footfall");if(el&&d.n){el.textContent="🙏 "+d.n.toLocaleString("en-IN")+" visits to allbig.in, and counting";el.style.display="block";}})
- .catch(function(){});
 </script>
 </body>
 </html>
