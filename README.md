@@ -147,10 +147,13 @@ which verses are missing what.
 - **/comments/** — feedback page. To show an inline Google Form, create one,
   Send → Embed HTML, copy the iframe src URL into `COMMENTS_FORM_EMBED` at the
   top of that section in build.py, and rebuild. Until then it shows the email.
-- **Visit counter**: GoatCounter (free, privacy-friendly, no cookies).
-  Setup: sign up at goatcounter.com with code **allbig** → the site
-  auto-counts and the footer shows "🙏 N visits". If you pick a different
-  code, replace `allbig.goatcounter.com` in build.py (2 places) and rebuild.
+- **Visit counter** (Dec 2026; replaced the GoatCounter tag, whose account was never created): a small
+  box in every footer with this site's page views as digit tiles, plus "all three sites together".
+  The counts live in the Nava Vaibhavam D1 database and are served by `nv.allbig.in/api/hits`
+  (`functions/api/hits.js` in ~/Documents/navavaibhavam). The Gītā pages count as `gita`, the
+  Mātṛkā Pīṭha pages as `matrika`, nv.allbig.in as `nava`. Page views, not people; robots,
+  link previews and other websites are not counted; no IP or cookie is stored. Code: `visit_box()`
+  in build.py (the same function is in the Nava build).
 - **Loading bar**: a thin gold-to-blue bar sweeps at the top during page
   navigation.
 - Drafted study questions now stand as approved content (author's decision);
@@ -241,6 +244,45 @@ used for the per-letter links). Front-matter wording is in `tools/maatrika/devan
 Run it after `extract_maatrika.py`, then `build.py`.
 
 ---
+
+## English | ಕನ್ನಡ switch on the Gītā pages (Dec 2026)
+
+Every Gītā page has an **English | ಕನ್ನಡ** switch in the header. English shows first; the reader's
+choice is remembered in their browser (`localStorage` key `bgLang`). Mātṛkā Pīṭha keeps its own,
+separate switch (`mpLang`). nv.allbig.in is not affected.
+
+**How it works.** `build.py` writes every page in English as before. At the end of the build,
+`tools/kn/kn_i18n.py` walks the Gītā pages, finds each piece of English (a paragraph, heading, list
+item, button, link …), looks it up in **`site/data/kn/ui.json`**, and when there is Kannada it writes
+`<span class="l-en">English</span><span class="l-kn" lang="kn">ಕನ್ನಡ</span>`; CSS shows one or the other
+(`html[data-lang="kn"]`). Numbers in a passage are placeholders `[[0]]`, `[[1]]` …, so "verse 12" and
+"verse 47" share one entry.
+
+**Left in English on purpose:** Devanagari and IAST verses, the Hindi, Swami Gambhīrānanda's
+translation (`.trans-en`) and the word-by-word glosses (`.gloss`), which are other people's work;
+Sanskrit words with diacritics stay as written (the author's rule). Search looks in English and IAST only.
+
+**To correct a translation:** edit its value in `site/data/kn/ui.json` (the key is the English), then
+`python3 build.py` and push. An empty value leaves that passage in English.
+
+**When English text changes or new pages are added**, the old Kannada no longer matches and the
+passage shows in English until translated:
+```bash
+python3 build.py
+python3 tools/kn/extract.py > /tmp/kn_todo.json      # English passages with no Kannada yet
+```
+Translate them following **`tools/kn/STYLE.md`** (tone, fixed vocabulary, what stays unchanged), check
+a batch with `python3 tools/kn/check_batch.py batch.json out.json` (tags, links, placeholders), and add
+it with `python3 tools/kn/merge_all.py out.json`. `KN_OFF=1 python3 build.py` builds English only.
+
+The first full translation (1,902 passages, Dec 2026) was drafted by Claude (Anthropic) for the
+author's review, as the About page says.
+
+## Credits, dates and the part played by Claude
+
+The About page (`/about/#dates`, `/about/#claude`) lists the dates of the books and websites and says
+plainly what the author wrote and what Claude (Anthropic) built, prepared or drafted. Keep it true
+when something new is added.
 
 ## Phase 2 ideas (deliberately not built yet)
 
