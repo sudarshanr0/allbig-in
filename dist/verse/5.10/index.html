@@ -121,10 +121,9 @@ lipyate na sa pāpena padma-patram ivāmbhasā</div>
   window.addEventListener("pageshow",function(){bar.classList.remove("on");});
 })();
 </script>
-<script data-goatcounter="https://allbig.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
-fetch("https://allbig.goatcounter.com/counter//TOTAL.json").then(function(r){return r.json();})
- .then(function(d){var el=document.getElementById("footfall");if(el&&d.count){el.textContent="🙏 "+d.count.trim()+" visits and counting";el.style.display="block";}})
+fetch("https://nv.allbig.in/api/hits?site=gita",{method:"POST"}).then(function(r){return r.json();})
+ .then(function(d){var el=document.getElementById("footfall");if(el&&d.n){el.textContent="🙏 "+d.n.toLocaleString("en-IN")+" visits to allbig.in, and counting";el.style.display="block";}})
  .catch(function(){});
 </script>
 </body>

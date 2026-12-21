@@ -91,6 +91,8 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n
             if i18n else "".join(FOOT_EN))
     fl = lambda href, label: f'<a href="{href}">{L(label)}</a>'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    # visit counter (nv.allbig.in/api/hits): the Mātṛkā Pīṭha pages are counted apart from the Gītā pages
+    hit_site, hit_label = ("matrika", "Mātṛkā Pīṭha") if path.startswith("/maatrika-peetha/") else ("gita", "allbig.in")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -159,10 +161,9 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n
   window.addEventListener("pageshow",function(){{bar.classList.remove("on");}});
 }})();
 </script>
-<script data-goatcounter="https://allbig.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
-fetch("https://allbig.goatcounter.com/counter//TOTAL.json").then(function(r){{return r.json();}})
- .then(function(d){{var el=document.getElementById("footfall");if(el&&d.count){{el.textContent="🙏 "+d.count.trim()+" visits and counting";el.style.display="block";}}}})
+fetch("{NAVA_URL}/api/hits?site={hit_site}",{{method:"POST"}}).then(function(r){{return r.json();}})
+ .then(function(d){{var el=document.getElementById("footfall");if(el&&d.n){{el.textContent="🙏 "+d.n.toLocaleString("en-IN")+" visits to {hit_label}, and counting";el.style.display="block";}}}})
  .catch(function(){{}});
 </script>
 </body>
