@@ -179,7 +179,7 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&amp;family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v={CSS_VER}">
+<link rel="stylesheet" href="/css/style.{CSS_VER}.css">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -1617,6 +1617,8 @@ def main():
     if os.path.exists(DIST): shutil.rmtree(DIST)
     os.makedirs(DIST)
     shutil.copytree("site/css", f"{DIST}/css")
+    # versioned copy: the version is in the file name, so the CDN can never serve an old file under the new name
+    shutil.copy("site/css/style.css", f"{DIST}/css/style.{CSS_VER}.css")
     if os.path.exists("site/downloads"):
         shutil.copytree("site/downloads", f"{DIST}/downloads")
     if os.path.exists("site/icons"):
