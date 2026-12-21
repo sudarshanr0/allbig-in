@@ -15,13 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&amp;family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=72275a72">
+<link rel="stylesheet" href="/css/style.css?v=05e2b2e0">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="theme-color" content="#FBFAF6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
 
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;600&amp;display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("bgLang")==="kn"){var r=document.documentElement;r.setAttribute("data-lang","kn");r.lang="kn";}}catch(e){}</script>
 
 </head>
 <body>
@@ -29,53 +31,56 @@
 <header class="topbar">
   <a href="/" class="wordmark"><span class="om">ॐ</span> allbig<span class="tld">.in</span></a>
   <nav class="nav">
-    <a href="/chapters/">Adhyāyas</a>
-    <a href="/themes/">Themes</a>
-    <a href="/get-real/">Get Real</a>
-    <a href="/qna/">Q&amp;A</a>
-    <a href="/verses-index/">Index</a>
-    <a href="/pronunciation/">Chanting</a>
-    <a href="/maatrika-peetha/">Mātṛkā Pīṭha</a>
-    <a href="/buy/">Books</a>
-    <a href="/reading-room/">Reading Room</a>
-    <a href="/help/">Help &amp; FAQ</a>
-    <a href="/about/">About</a>
+    <a href="/chapters/"><span class="l-en">Adhyāyas</span><span class="l-kn" lang="kn">ಅಧ್ಯಾಯಗಳು</span></a>
+    <a href="/themes/"><span class="l-en">Themes</span><span class="l-kn" lang="kn">ವಿಷಯಗಳು</span></a>
+    <a href="/get-real/"><span class="l-en">Get Real</span><span class="l-kn" lang="kn">ಜೀವನದಲ್ಲಿ ಗೀತೆ</span></a>
+    <a href="/qna/"><span class="l-en">Q&amp;A</span><span class="l-kn" lang="kn">ಪ್ರಶ್ನೋತ್ತರ</span></a>
+    <a href="/verses-index/"><span class="l-en">Index</span><span class="l-kn" lang="kn">ಸೂಚಿ</span></a>
+    <a href="/pronunciation/"><span class="l-en">Chanting</span><span class="l-kn" lang="kn">ಪಠಣ</span></a>
+    <a href="/maatrika-peetha/"><span class="l-en">Mātṛkā Pīṭha</span><span class="l-kn" lang="kn">ಮಾತೃಕಾ ಪೀಠ</span></a>
+    <a href="/buy/"><span class="l-en">Books</span><span class="l-kn" lang="kn">ಪುಸ್ತಕಗಳು</span></a>
+    <a href="/reading-room/"><span class="l-en">Reading Room</span><span class="l-kn" lang="kn">ವಾಚನಾಲಯ</span></a>
+    <a href="/help/"><span class="l-en">Help &amp; FAQ</span><span class="l-kn" lang="kn">ಸಹಾಯ ಮತ್ತು ಪ್ರಶ್ನೆಗಳು</span></a>
+    <a href="/about/"><span class="l-en">About</span><span class="l-kn" lang="kn">ನಮ್ಮ ಬಗ್ಗೆ</span></a>
   </nav>
+  <div class="mp-lang bg-lang no-kn" role="group" aria-label="Language · ಭಾಷೆ"><button type="button" data-l="en">English</button><button type="button" data-l="kn" lang="kn">ಕನ್ನಡ</button></div>
   <form class="navsearch" action="/search/" method="get">
     <input type="search" name="q" placeholder="Search verse, word, theme…" aria-label="Search">
   </form>
 </header>
 <main>
 
-    <div class="prose"><h1 id="s-title">Search</h1><p class="empty-note" id="s-note">Type above and press Enter — searching Sanskrit (IAST), English translations, word glosses, themes and commentary; diacritics optional. Multiple words find results containing all of them, in any order. A verse number like 2.47 jumps straight to it.</p></div>
+    <div class="prose"><h1 id="s-title"><span class="l-en">Search</span><span class="l-kn" lang="kn">ಹುಡುಕಿ</span></h1><p class="empty-note" id="s-note"><span class="l-en">Type above and press Enter — searching Sanskrit (IAST), English translations, word glosses, themes and commentary; diacritics optional. Multiple words find results containing all of them, in any order. A verse number like 2.47 jumps straight to it.</span><span class="l-kn" lang="kn">ಮೇಲೆ ಟೈಪ್ ಮಾಡಿ Enter ಒತ್ತಿ — ಸಂಸ್ಕೃತ (IAST), ಇಂಗ್ಲಿಷ್ ಅನುವಾದಗಳು, ಪದಾರ್ಥಗಳು, ವಿಷಯಗಳು ಮತ್ತು ವ್ಯಾಖ್ಯಾನಗಳಲ್ಲಿ ಹುಡುಕುತ್ತದೆ; ಡಯಾಕ್ರಿಟಿಕ್ ಚಿಹ್ನೆಗಳು ಐಚ್ಛಿಕ. ಹಲವು ಪದಗಳನ್ನು ಕೊಟ್ಟರೆ, ಅವೆಲ್ಲವೂ ಯಾವುದೇ ಕ್ರಮದಲ್ಲಿ ಇರುವ ಫಲಿತಾಂಶಗಳು ಸಿಗುತ್ತವೆ. 2.47 ರೀತಿಯ ಶ್ಲೋಕ ಸಂಖ್ಯೆ ಕೊಟ್ಟರೆ ನೇರವಾಗಿ ಆ ಶ್ಲೋಕಕ್ಕೆ ಹೋಗುತ್ತದೆ.</span></p></div>
     <div id="s-results"></div>
     <script>
     (async function(){
       var q=new URLSearchParams(location.search).get("q");if(!q)return;
       q=q.trim();
-      document.getElementById("s-title").textContent='Search: "'+q+'"';
+      var B=function(en,kn){return '<span class="l-en">'+en+'</span><span class="l-kn" lang="kn">'+kn+'</span>';};
+      var E=function(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+      document.getElementById("s-title").innerHTML=B('Search: "'+E(q)+'"','ಹುಡುಕಾಟ: "'+E(q)+'"');
       if(/^\d{1,2}\.\d{1,2}$/.test(q)){location.replace("/verse/"+q+"/");return;}
       var fold=function(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ṁ|ṃ/g,"m").replace(/ś|ṣ/g,"s").replace(/ṇ/g,"n").replace(/ṭ/g,"t").replace(/ḍ/g,"d").replace(/ḥ/g,"h").replace(/ṛ/g,"r");};
       var tokens=fold(q).split(/\s+/).filter(Boolean);
       var matchAll=function(hay){var fh=fold(hay);return tokens.every(function(t){return fh.indexOf(t)>-1;});};
       var d=await fetch("/search-index.json").then(function(r){return r.json();});
       var out=[];
-      d.themes.forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">Theme</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+t[2]+' verses</a></div>');});
-      (d.getreal||[]).forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">Get Real</span><a class="hit" href="/real/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+t[2]+' verses</a></div>');});
-      var qh=0;d.qna.forEach(function(x){if(qh<40&&matchAll(x[2]+" "+x[3])){qh++;out.push('<div class="result"><span class="where">Q&amp;A · '+x[1]+'</span><a class="hit" href="/verse/'+x[0]+'/"><strong>'+x[2]+'</strong></a></div>');}});
+      d.themes.forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">'+B('Theme','ವಿಷಯ')+'</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+B(t[2]+' verses',t[2]+' ಶ್ಲೋಕಗಳು')+'</a></div>');});
+      (d.getreal||[]).forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">'+B('Get Real','ಜೀವನದಲ್ಲಿ ಗೀತೆ')+'</span><a class="hit" href="/real/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+B(t[2]+' verses',t[2]+' ಶ್ಲೋಕಗಳು')+'</a></div>');});
+      var qh=0;d.qna.forEach(function(x){if(qh<40&&matchAll(x[2]+" "+x[3])){qh++;out.push('<div class="result"><span class="where">'+B('Q&amp;A','ಪ್ರಶ್ನೋತ್ತರ')+' · '+x[1]+'</span><a class="hit" href="/verse/'+x[0]+'/"><strong>'+x[2]+'</strong></a></div>');}});
       var vh=0;d.verses.forEach(function(v){if(vh<40&&matchAll(v[1]+" "+v[2]+" "+v[3])){vh++;
         var snippet=v[2]?(v[2].length>140?v[2].slice(0,140)+"…":v[2]):v[1].slice(0,80);
-        out.push('<div class="result"><span class="where">Verse '+v[0]+'</span><a class="hit" href="/verse/'+v[0]+'/">'+snippet+'</a></div>');}});
-      document.getElementById("s-note").textContent=out.length?out.length+" results":"Nothing found. Try fewer words, an IAST spelling without diacritics, or a verse number like 2.47.";
+        out.push('<div class="result"><span class="where">'+B('Verse','ಶ್ಲೋಕ')+' '+v[0]+'</span><a class="hit" href="/verse/'+v[0]+'/">'+snippet+'</a></div>');}});
+      document.getElementById("s-note").innerHTML=out.length?B(out.length+" results",out.length+" ಫಲಿತಾಂಶಗಳು"):B("Nothing found. Try fewer words, an IAST spelling without diacritics, or a verse number like 2.47.","ಏನೂ ಸಿಗಲಿಲ್ಲ. ಕಡಿಮೆ ಪದಗಳನ್ನು, ಅಥವಾ ಚಿಹ್ನೆಗಳಿಲ್ಲದ IAST ಕಾಗುಣಿತವನ್ನು, ಅಥವಾ 2.47 ಎಂಬಂತಹ ಶ್ಲೋಕ ಸಂಖ್ಯೆಯನ್ನು ಪ್ರಯತ್ನಿಸಿ. (ಹುಡುಕಾಟ ಇಂಗ್ಲಿಷ್ ಮತ್ತು IAST ಪಠ್ಯದಲ್ಲಿ ಮಾತ್ರ.)");
       document.getElementById("s-results").innerHTML=out.join("");
     })();
     </script>
 </main>
 <footer class="footer">
   <div class="footer-inner">
-    <p>Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>The Thematic Companion to the Bhagavad Gītā</em> · <em>Q&amp;A with KnA</em> — by Sudarshan Ravi.</p><p class="footnote">🔇 Audio recitation is planned for phase two. Gītā verse numbering follows the Gita Press (Gorakhpur) edition. Everything on this site is free. On Gītā verse pages, use the ← → arrow keys to move between verses.</p>
+    <p><span class="l-en">Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>The Thematic Companion to the Bhagavad Gītā</em> · <em>Q&amp;A with KnA</em> — by Sudarshan Ravi.</span><span class="l-kn" lang="kn">ಮೂರು ಕೃತಿಗಳು, ಒಂದು ಗ್ರಂಥ: <em>Vaamshii</em> (ಉಚ್ಚಾರಣೆ) · <em>The Thematic Companion to the Bhagavad Gītā</em> (ವಿಷಯಾನುಸಾರ ಸಂಕಲನ) · <em>Q&amp;A with KnA</em> (ಪ್ರಶ್ನೋತ್ತರ) — ಸುದರ್ಶನ ರವಿ.</span></p><p class="footnote"><span class="l-en">🔇 Audio recitation is planned for phase two. Gītā verse numbering follows the Gita Press (Gorakhpur) edition. Everything on this site is free. On Gītā verse pages, use the ← → arrow keys to move between verses.</span><span class="l-kn" lang="kn">🔇 ಧ್ವನಿಮುದ್ರಿತ ಪಠಣವನ್ನು ಎರಡನೆಯ ಹಂತದಲ್ಲಿ ಸೇರಿಸುವ ಯೋಜನೆಯಿದೆ. Gītā ಶ್ಲೋಕಗಳ ಸಂಖ್ಯಾಕ್ರಮವು ಗೀತಾ ಪ್ರೆಸ್ (ಗೋರಖಪುರ) ಆವೃತ್ತಿಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ಈ ತಾಣದಲ್ಲಿರುವುದೆಲ್ಲವೂ ಉಚಿತ. Gītā ಶ್ಲೋಕ ಪುಟಗಳಲ್ಲಿ ಒಂದು ಶ್ಲೋಕದಿಂದ ಇನ್ನೊಂದಕ್ಕೆ ಹೋಗಲು ← → ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಿ.</span></p>
     <div class="vbox" id="vbox" hidden>
-  <div class="vb-l">Visits to allbig.in</div>
+  <div class="vb-l"><span class="l-en">Visits to allbig.in</span><span class="l-kn" lang="kn">allbig.in ಭೇಟಿಗಳು</span></div>
   <div class="vb-d" aria-live="polite"></div>
   <div class="vb-s"></div>
 </div>
@@ -94,11 +99,12 @@ fetch("https://nv.allbig.in/api/hits?site=gita",{method:"POST"}).then(function(r
   b.querySelector(".vb-d").innerHTML=s.split("").map(function(c){return "<span>"+c+"</span>";}).join("");
   b.querySelector(".vb-d").setAttribute("aria-label",d.n+" visits");
   if(d.all){var t=(d.all.gita||0)+(d.all.matrika||0)+(d.all.nava||0);
-    b.querySelector(".vb-s").textContent="All three sites together: "+t.toLocaleString("en-IN");}
+    var tt=t.toLocaleString("en-IN");
+    b.querySelector(".vb-s").innerHTML='<span class="l-en">All three sites together: '+tt+'</span><span class="l-kn" lang="kn">ಮೂರೂ ತಾಣಗಳು ಒಟ್ಟು: '+tt+'</span>';}
   b.hidden=false;
 }).catch(function(){});
 </script>
-    <p class="footnote footlinks"><a href="/chapters/">Adhyāyas</a> · <a href="/themes/">Themes</a> · <a href="/get-real/">Get Real</a> · <a href="/qna/">Q&amp;A</a> · <a href="/pronunciation/">Chanting</a> · <a href="/buy/">Books</a> · <a href="/maatrika-peetha/">Mātṛkā Pīṭha</a> · <a href="https://nv.allbig.in/">Nava Vaibhavam ↗</a> · <a href="/chandas/">Special chandas</a> · <a href="/reading-room/">Reading Room</a> · <a href="/help/">Help</a> · <a href="/comments/">Comments</a> · <a href="/about/">About</a></p>
+    <p class="footnote footlinks"><a href="/chapters/"><span class="l-en">Adhyāyas</span><span class="l-kn" lang="kn">ಅಧ್ಯಾಯಗಳು</span></a> · <a href="/themes/"><span class="l-en">Themes</span><span class="l-kn" lang="kn">ವಿಷಯಗಳು</span></a> · <a href="/get-real/"><span class="l-en">Get Real</span><span class="l-kn" lang="kn">ಜೀವನದಲ್ಲಿ ಗೀತೆ</span></a> · <a href="/qna/"><span class="l-en">Q&amp;A</span><span class="l-kn" lang="kn">ಪ್ರಶ್ನೋತ್ತರ</span></a> · <a href="/pronunciation/"><span class="l-en">Chanting</span><span class="l-kn" lang="kn">ಪಠಣ</span></a> · <a href="/buy/"><span class="l-en">Books</span><span class="l-kn" lang="kn">ಪುಸ್ತಕಗಳು</span></a> · <a href="/maatrika-peetha/"><span class="l-en">Mātṛkā Pīṭha</span><span class="l-kn" lang="kn">ಮಾತೃಕಾ ಪೀಠ</span></a> · <a href="https://nv.allbig.in/"><span class="l-en">Nava Vaibhavam ↗</span><span class="l-kn" lang="kn">ನವವೈಭವಮ್ ↗</span></a> · <a href="/chandas/"><span class="l-en">Special chandas</span><span class="l-kn" lang="kn">ವಿಶೇಷ ಛಂದಸ್ಸುಗಳು</span></a> · <a href="/reading-room/"><span class="l-en">Reading Room</span><span class="l-kn" lang="kn">ವಾಚನಾಲಯ</span></a> · <a href="/help/"><span class="l-en">Help</span><span class="l-kn" lang="kn">ಸಹಾಯ</span></a> · <a href="/comments/"><span class="l-en">Comments</span><span class="l-kn" lang="kn">ಅಭಿಪ್ರಾಯಗಳು</span></a> · <a href="/about/"><span class="l-en">About</span><span class="l-kn" lang="kn">ನಮ್ಮ ಬಗ್ಗೆ</span></a></p>
   </div>
 </footer>
 <script>
@@ -112,5 +118,22 @@ fetch("https://nv.allbig.in/api/hits?site=gita",{method:"POST"}).then(function(r
   window.addEventListener("pageshow",function(){bar.classList.remove("on");});
 })();
 </script>
+<script>(function(){
+  var root=document.documentElement;
+  var PH={"Search verse, word, theme…":"ಶ್ಲೋಕ, ಪದ, ವಿಷಯ ಹುಡುಕಿ…",
+          "Search a verse (2.47), a word, or a theme…":"ಶ್ಲೋಕ (2.47), ಪದ ಅಥವಾ ವಿಷಯವನ್ನು ಹುಡುಕಿ…"};
+  function sync(){
+    var kn=root.getAttribute("data-lang")==="kn";
+    document.querySelectorAll(".bg-lang button").forEach(function(b){b.setAttribute("aria-pressed",String((b.dataset.l==="kn")===kn));});
+    root.lang=kn?"kn":"en";
+    document.querySelectorAll("input[placeholder]").forEach(function(i){
+      if(!i.dataset.phEn)i.dataset.phEn=i.placeholder;
+      i.placeholder=kn&&PH[i.dataset.phEn]?PH[i.dataset.phEn]:i.dataset.phEn;});}
+  document.querySelectorAll(".bg-lang button").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(b.dataset.l==="kn")root.setAttribute("data-lang","kn");else root.removeAttribute("data-lang");
+      try{localStorage.setItem("bgLang",b.dataset.l);}catch(e){}
+      sync();});});
+  sync();})();</script>
 </body>
 </html>

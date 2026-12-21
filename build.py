@@ -68,6 +68,10 @@ def snippet(v):
                   if l.strip() and l.strip() not in SPEAKER_LINES), "")
     return first[:60] + ("…" if len(first) > 60 else "")
 
+def qmd(s):
+    """A Q&A question: escaped, with *word* shown in italics."""
+    return re.sub(r"\*([^*]+?)\*", r"<em>\1</em>", esc(s or ""))
+
 def meta_desc(text, limit=158):
     t = re.sub(r"\s+", " ", re.sub(r"[*#]", "", text or "")).strip()
     return esc(t[:limit].rsplit(" ", 1)[0] + "…" if len(t) > limit else t)
@@ -82,11 +86,11 @@ FOOT_EN = ('<p>Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>T
 FOOT_KN = ('<p>ಮೂರು ಕೃತಿಗಳು, ಒಂದು ಗ್ರಂಥ: <em>ವಾಂಶೀ</em> (ಉಚ್ಚಾರಣೆ) · <em>The Thematic Companion to the Bhagavad Gītā</em> (ಭಗವದ್ಗೀತೆಯ ವಿಷಯಾನುಸಾರ ಸಂಕಲನ) · <em>Q&amp;A with KnA</em> (ಪ್ರಶ್ನೋತ್ತರ) — ಸುದರ್ಶನ ರವಿ.</p>',
            '<p class="footnote">🔇 ಧ್ವನಿ ಪಠಣ ಎರಡನೇ ಹಂತದಲ್ಲಿ ಬರಲಿದೆ. ಗೀತಾ ಶ್ಲೋಕಗಳ ಸಂಖ್ಯಾಕ್ರಮ ಗೀತಾ ಪ್ರೆಸ್ (ಗೋರಖಪುರ) ಆವೃತ್ತಿಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ಈ ಜಾಲತಾಣದಲ್ಲಿ ಎಲ್ಲವೂ ಉಚಿತ. ಗೀತಾ ಶ್ಲೋಕ ಪುಟಗಳಲ್ಲಿ ← → ಬಾಣದ ಕೀಲಿಗಳಿಂದ ಹಿಂದಿನ/ಮುಂದಿನ ಶ್ಲೋಕಕ್ಕೆ ಹೋಗಬಹುದು.</p>')
 
-def visit_box(api, site, label):
+def visit_box(api, site, label, label_kn=None):
     """Small box counter for the footer: this site's page views as digit tiles, and all three sites together.
     The same code is in allbig-in/build.py and navavaibhavam/build.py; the counts live at nv.allbig.in/api/hits."""
     return ('''<div class="vbox" id="vbox" hidden>
-  <div class="vb-l">Visits to ''' + label + '''</div>
+  <div class="vb-l">''' + (('<span class="l-en">Visits to ' + label + '</span><span class="l-kn" lang="kn">' + label_kn + '</span>') if label_kn else ('Visits to ' + label)) + '''</div>
   <div class="vb-d" aria-live="polite"></div>
   <div class="vb-s"></div>
 </div>
@@ -105,11 +109,37 @@ fetch("''' + api + '''/api/hits?site=''' + site + '''",{method:"POST"}).then(fun
   b.querySelector(".vb-d").innerHTML=s.split("").map(function(c){return "<span>"+c+"</span>";}).join("");
   b.querySelector(".vb-d").setAttribute("aria-label",d.n+" visits");
   if(d.all){var t=(d.all.gita||0)+(d.all.matrika||0)+(d.all.nava||0);
-    b.querySelector(".vb-s").textContent="All three sites together: "+t.toLocaleString("en-IN");}
+    var tt=t.toLocaleString("en-IN");
+    b.querySelector(".vb-s").innerHTML=''' + ("'<span class=\"l-en\">All three sites together: '+tt+'</span><span class=\"l-kn\" lang=\"kn\">ಮೂರೂ ತಾಣಗಳು ಒಟ್ಟು: '+tt+'</span>'" if label_kn else "'All three sites together: '+tt") + ''';}
   b.hidden=false;
 }).catch(function(){});
 </script>''')
 
+
+# English | ಕನ್ನಡ switch for the Gītā pages (Mātṛkā Pīṭha keeps its own switch, remembered separately).
+# The Kannada text itself is added after the build by tools/kn/kn_i18n.py from site/data/kn/ui.json.
+BG_LANG_HEAD = ('<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@400;600&amp;display=swap" rel="stylesheet">\n'
+                '<script>try{if(localStorage.getItem("bgLang")==="kn"){var r=document.documentElement;'
+                'r.setAttribute("data-lang","kn");r.lang="kn";}}catch(e){}</script>')
+BG_LANG_TOGGLE = ('<div class="mp-lang bg-lang no-kn" role="group" aria-label="Language · ಭಾಷೆ">'
+                  '<button type="button" data-l="en">English</button><button type="button" data-l="kn" lang="kn">ಕನ್ನಡ</button></div>')
+BG_LANG_JS = """<script>(function(){
+  var root=document.documentElement;
+  var PH={"Search verse, word, theme…":"ಶ್ಲೋಕ, ಪದ, ವಿಷಯ ಹುಡುಕಿ…",
+          "Search a verse (2.47), a word, or a theme…":"ಶ್ಲೋಕ (2.47), ಪದ ಅಥವಾ ವಿಷಯವನ್ನು ಹುಡುಕಿ…"};
+  function sync(){
+    var kn=root.getAttribute("data-lang")==="kn";
+    document.querySelectorAll(".bg-lang button").forEach(function(b){b.setAttribute("aria-pressed",String((b.dataset.l==="kn")===kn));});
+    root.lang=kn?"kn":"en";
+    document.querySelectorAll("input[placeholder]").forEach(function(i){
+      if(!i.dataset.phEn)i.dataset.phEn=i.placeholder;
+      i.placeholder=kn&&PH[i.dataset.phEn]?PH[i.dataset.phEn]:i.dataset.phEn;});}
+  document.querySelectorAll(".bg-lang button").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(b.dataset.l==="kn")root.setAttribute("data-lang","kn");else root.removeAttribute("data-lang");
+      try{localStorage.setItem("bgLang",b.dataset.l);}catch(e){}
+      sync();});});
+  sync();})();</script>"""
 
 def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n=False):
     url = SITE + path
@@ -122,7 +152,13 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     # visit counter (nv.allbig.in/api/hits): the Mātṛkā Pīṭha pages are counted apart from the Gītā pages
     hit_site, hit_label = ("matrika", "Mātṛkā Pīṭha") if path.startswith("/maatrika-peetha/") else ("gita", "allbig.in")
-    vbox = visit_box(NAVA_URL, hit_site, hit_label)
+    vbox = visit_box(NAVA_URL, hit_site, hit_label,
+                     None if path.startswith("/maatrika-peetha/") else "allbig.in ಭೇಟಿಗಳು")
+    gita = not path.startswith("/maatrika-peetha/")
+    if gita:
+        head_extra = BG_LANG_HEAD + "\n" + head_extra
+    lang_toggle = BG_LANG_TOGGLE if gita else ""
+    lang_js = BG_LANG_JS if gita else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -166,6 +202,7 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n
     {nav("/help/","Help &amp; FAQ","help")}
     {nav("/about/","About","about")}
   </nav>
+  {lang_toggle}
   <form class="navsearch" action="/search/" method="get">
     <input type="search" name="q" placeholder="Search verse, word, theme…" aria-label="Search">
   </form>
@@ -191,6 +228,7 @@ def page(*, path, title, desc, body, jsonld=None, active="", head_extra="", i18n
   window.addEventListener("pageshow",function(){{bar.classList.remove("on");}});
 }})();
 </script>
+{lang_js}
 </body>
 </html>"""
 
@@ -377,11 +415,11 @@ def build_verse(v):
     </div>"""
     if v["qnaIds"]:
         qhtml = "".join(
-            f'<div class="qna-entry"><div class="qna-q"><span class="ref">{esc(qmap[q]["refRaw"])}</span>{esc(qmap[q]["question"])}</div>'
+            f'<div class="qna-entry"><div class="qna-q"><span class="ref">{esc(qmap[q]["refRaw"])}</span>{qmd(qmap[q]["question"])}</div>'
             f'<div class="qna-a">{md(qmap[q]["answer"])}</div></div>' for q in v["qnaIds"])
     elif v.get("draftQ") and tr.get("en"):
         qhtml = (f'<div class="qna-entry"><div class="qna-q"><span class="ref">{v["id"]}</span>{esc(v["draftQ"])}</div>'
-                 f'<div class="qna-a"><p>{esc(tr["en"])}</p></div>'
+                 f'<div class="qna-a"><p class="trans-en">{esc(tr["en"])}</p></div>'
                  f'<div class="note">The verse itself, in Swami Gambhīrānanda\'s rendering, is the answer. For reasoned solutions to knotty verses, browse <a href="/qna/">the Q&amp;A index</a>.</div></div>')
     else:
         qhtml = (f'<p class="empty-note">Browse <a href="/qna/">the full Q&amp;A index</a> or read this adhyāya\'s <a href="/chapter/{v["chapter"]}/">overview</a>.</p>')
@@ -532,7 +570,7 @@ def build_qna_index():
         c = cmap[ch]
         items = "".join(f'<a class="chap-verse-row" href="/verse/{q["verseIds"][0]}/">'
                         f'<span class="vid">{esc(q["refRaw"])}</span>'
-                        f'<span style="font-family:var(--lat)">{esc(q["question"])}</span></a>' for q in by[ch])
+                        f'<span style="font-family:var(--lat)">{qmd(q["question"])}</span></a>' for q in by[ch])
         sections += f'<div class="section-label">Canto {ch} — {esc(c["english"])}</div>{items}'
     body = f"""
     <div class="prose"><h1>Questions and solutions</h1>
@@ -769,20 +807,22 @@ def build_search():
     (async function(){
       var q=new URLSearchParams(location.search).get("q");if(!q)return;
       q=q.trim();
-      document.getElementById("s-title").textContent='Search: "'+q+'"';
+      var B=function(en,kn){return '<span class="l-en">'+en+'</span><span class="l-kn" lang="kn">'+kn+'</span>';};
+      var E=function(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+      document.getElementById("s-title").innerHTML=B('Search: "'+E(q)+'"','ಹುಡುಕಾಟ: "'+E(q)+'"');
       if(/^\\d{1,2}\\.\\d{1,2}$/.test(q)){location.replace("/verse/"+q+"/");return;}
       var fold=function(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ṁ|ṃ/g,"m").replace(/ś|ṣ/g,"s").replace(/ṇ/g,"n").replace(/ṭ/g,"t").replace(/ḍ/g,"d").replace(/ḥ/g,"h").replace(/ṛ/g,"r");};
       var tokens=fold(q).split(/\\s+/).filter(Boolean);
       var matchAll=function(hay){var fh=fold(hay);return tokens.every(function(t){return fh.indexOf(t)>-1;});};
       var d=await fetch("/search-index.json").then(function(r){return r.json();});
       var out=[];
-      d.themes.forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">Theme</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+t[2]+' verses</a></div>');});
-      (d.getreal||[]).forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">Get Real</span><a class="hit" href="/real/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+t[2]+' verses</a></div>');});
-      var qh=0;d.qna.forEach(function(x){if(qh<40&&matchAll(x[2]+" "+x[3])){qh++;out.push('<div class="result"><span class="where">Q&amp;A · '+x[1]+'</span><a class="hit" href="/verse/'+x[0]+'/"><strong>'+x[2]+'</strong></a></div>');}});
+      d.themes.forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">'+B('Theme','ವಿಷಯ')+'</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+B(t[2]+' verses',t[2]+' ಶ್ಲೋಕಗಳು')+'</a></div>');});
+      (d.getreal||[]).forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">'+B('Get Real','ಜೀವನದಲ್ಲಿ ಗೀತೆ')+'</span><a class="hit" href="/real/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+B(t[2]+' verses',t[2]+' ಶ್ಲೋಕಗಳು')+'</a></div>');});
+      var qh=0;d.qna.forEach(function(x){if(qh<40&&matchAll(x[2]+" "+x[3])){qh++;out.push('<div class="result"><span class="where">'+B('Q&amp;A','ಪ್ರಶ್ನೋತ್ತರ')+' · '+x[1]+'</span><a class="hit" href="/verse/'+x[0]+'/"><strong>'+x[2]+'</strong></a></div>');}});
       var vh=0;d.verses.forEach(function(v){if(vh<40&&matchAll(v[1]+" "+v[2]+" "+v[3])){vh++;
         var snippet=v[2]?(v[2].length>140?v[2].slice(0,140)+"…":v[2]):v[1].slice(0,80);
-        out.push('<div class="result"><span class="where">Verse '+v[0]+'</span><a class="hit" href="/verse/'+v[0]+'/">'+snippet+'</a></div>');}});
-      document.getElementById("s-note").textContent=out.length?out.length+" results":"Nothing found. Try fewer words, an IAST spelling without diacritics, or a verse number like 2.47.";
+        out.push('<div class="result"><span class="where">'+B('Verse','ಶ್ಲೋಕ')+' '+v[0]+'</span><a class="hit" href="/verse/'+v[0]+'/">'+snippet+'</a></div>');}});
+      document.getElementById("s-note").innerHTML=out.length?B(out.length+" results",out.length+" ಫಲಿತಾಂಶಗಳು"):B("Nothing found. Try fewer words, an IAST spelling without diacritics, or a verse number like 2.47.","ಏನೂ ಸಿಗಲಿಲ್ಲ. ಕಡಿಮೆ ಪದಗಳನ್ನು, ಅಥವಾ ಚಿಹ್ನೆಗಳಿಲ್ಲದ IAST ಕಾಗುಣಿತವನ್ನು, ಅಥವಾ 2.47 ಎಂಬಂತಹ ಶ್ಲೋಕ ಸಂಖ್ಯೆಯನ್ನು ಪ್ರಯತ್ನಿಸಿ. (ಹುಡುಕಾಟ ಇಂಗ್ಲಿಷ್ ಮತ್ತು IAST ಪಠ್ಯದಲ್ಲಿ ಮಾತ್ರ.)");
       document.getElementById("s-results").innerHTML=out.join("");
     })();
     </script>"""
@@ -1600,8 +1640,12 @@ def main():
     for i, t in enumerate(themes): build_theme(t, i)
     for i, b in enumerate(getreal): build_getreal_bucket(b, i)
     for v in verses: build_verse(v)
+    # Kannada for the Gītā pages: wrap each English passage that has a Kannada version in site/data/kn/ui.json
+    import sys; sys.path.insert(0, "tools/kn")
+    from kn_i18n import apply_dir
+    kf, ku = (0, 0) if os.environ.get("KN_OFF") else apply_dir(DIST, f"{DATA}/kn/ui.json")
     n = sum(len(fs) for _, _, fs in os.walk(DIST))
-    print(f"built {n} files -> {DIST}/  (site url: {SITE})")
+    print(f"built {n} files -> {DIST}/  (site url: {SITE}); Kannada added to {ku} passages on {kf} pages")
 
 if __name__ == "__main__":
     main()

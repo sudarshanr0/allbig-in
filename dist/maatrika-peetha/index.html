@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&amp;family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=72275a72">
+<link rel="stylesheet" href="/css/style.css?v=05e2b2e0">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -42,6 +42,7 @@
     <a href="/help/"><span class="l-en">Help &amp; FAQ</span><span class="l-kn" lang="kn">ಸಹಾಯ</span></a>
     <a href="/about/"><span class="l-en">About</span><span class="l-kn" lang="kn">ನಮ್ಮ ಬಗ್ಗೆ</span></a>
   </nav>
+  
   <form class="navsearch" action="/search/" method="get">
     <input type="search" name="q" placeholder="Search verse, word, theme…" aria-label="Search">
   </form>
@@ -217,7 +218,8 @@ fetch("https://nv.allbig.in/api/hits?site=matrika",{method:"POST"}).then(functio
   b.querySelector(".vb-d").innerHTML=s.split("").map(function(c){return "<span>"+c+"</span>";}).join("");
   b.querySelector(".vb-d").setAttribute("aria-label",d.n+" visits");
   if(d.all){var t=(d.all.gita||0)+(d.all.matrika||0)+(d.all.nava||0);
-    b.querySelector(".vb-s").textContent="All three sites together: "+t.toLocaleString("en-IN");}
+    var tt=t.toLocaleString("en-IN");
+    b.querySelector(".vb-s").innerHTML='All three sites together: '+tt;}
   b.hidden=false;
 }).catch(function(){});
 </script>
@@ -235,5 +237,6 @@ fetch("https://nv.allbig.in/api/hits?site=matrika",{method:"POST"}).then(functio
   window.addEventListener("pageshow",function(){bar.classList.remove("on");});
 })();
 </script>
+
 </body>
 </html>

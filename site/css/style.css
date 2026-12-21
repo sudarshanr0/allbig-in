@@ -601,3 +601,7 @@ table.dates th, table.dates td { text-align: left; padding: 7px 10px; border-bot
 table.dates th { font-weight: 600; }
 table.dates td:last-child { white-space: nowrap; }
 @media (max-width: 600px) { table.dates td:last-child { white-space: normal; } table.dates { font-size: 14px; } }
+/* English | ಕನ್ನಡ switch in the header of the Gītā pages */
+.bg-lang { flex: none; }
+.bg-lang button { padding: 4px 11px; font-size: 13px; }
+@media (max-width: 720px) { .bg-lang { order: 2; } }
