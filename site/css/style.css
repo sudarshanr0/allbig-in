@@ -595,3 +595,9 @@ p.l-kn, li.l-kn, h2.l-kn, h3.l-kn, div.l-kn { line-height: 1.8; }
 .obook .otag { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--gold); border: 1px solid var(--gold); border-radius: 9px; padding: 1px 7px; vertical-align: middle; margin-left: 4px; }
 .obook .obuy { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 560px) { .obook { grid-template-columns: 1fr; padding: 14px; } .obook > a { max-width: 140px; } }
+/* About page: dates of the books and websites */
+table.dates { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.dates th, table.dates td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line, #3334); vertical-align: top; }
+table.dates th { font-weight: 600; }
+table.dates td:last-child { white-space: nowrap; }
+@media (max-width: 600px) { table.dates td:last-child { white-space: normal; } table.dates { font-size: 14px; } }

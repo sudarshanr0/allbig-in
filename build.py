@@ -474,6 +474,7 @@ def build_getreal_index():
     <div class="panel" style="margin-top:32px">
       <div class="panel-head"><h2>Why a second arrangement</h2></div>
       <p>The <a href="/themes/">thirty Themes</a> follow the soul's inward pilgrimage — the long ascent from Arjuna's crisis to the great synthesis. That is the Gītā read as a spiritual journey. But the Gītā is also, relentlessly, a practical book: it was spoken to a working man in the middle of the worst day of his job, and it has something exact to say about money, about your boss, about what to eat, about dying. <em>Get Real</em> is that second reading — the Gītā met exactly where you stand, in the ordinary departments of a life. Nothing here is watered down; each verse links back to its full text, pronunciation and commentary.</p>
+      <p class="empty-note">The essays and the choice of verses in Get Real were drafted with Claude, an AI model made by Anthropic, and reviewed and approved by the author. See <a href="/about/#claude">About</a>.</p>
     </div>"""
     write("get-real/index.html", page(path="/get-real/",
         title="Get Real — the Bhagavad Gītā on money, work, death & daily life — allbig.in",
@@ -587,10 +588,39 @@ def build_static_pages():
       <p>The reasoning: many proposed prakaraṇas fail to thread the sequence from one shloka to the next in a logically convincing way; the connective tissue is often supplied by the commentator rather than found in the text. A theme-wise classification — much as the vyākaraṇa sūtras are organised by topic rather than by narrative — proves more useful in practice, and ends up building the storyline and context better than a forced verse-to-verse chain. Readers who prefer the traditional sequential reading lose nothing: the <a href="/chapters/">Adhyāyas</a> pages present every chapter in canonical order.</p>
       <h2>Credits</h2>
       <p><strong>Author</strong> — Sudarshan Ravi: the Vaamshii style, the thematic arrangement, and the Q&amp;A commentary are his work across three books.</p>
-      <p><strong>Website</strong> — designed and engineered with Claude (Anthropic AI), as a collaboration between author and machine — the content entirely human, the plumbing entirely grateful.</p>
+      <p><strong>Website</strong> — designed and built with <strong>Claude</strong>, an AI model made by <a href="https://www.anthropic.com/" target="_blank" rel="noopener">Anthropic</a>; what Claude did is set out in full <a href="#claude">below</a>.</p>
       <p><strong>With gratitude</strong> — to Darshana Kamte, who guided and accompanied the Vaamshii project, meticulously typing many adhyāyas, proofreading, and providing expert critical remarks to uphold the integrity of the style; to Dr. Pushpalata, Samskṛta teacher, for allowing the fountain of knowledge to gracefully flow; to Veda Brahma Shri Sampige Srinivasa Murthy, Veda Guru, for the blessing of the Vedic style of recitation; to Deepika, sister and indispensable cheerleader; and above all to the author's dearest parents, Nalinakshi and Ravi, to whom the work is dedicated.</p>
       <p>This study stands on the shoulders of the long paramparā of teachers, seen and unseen — the great ācāryas, above all Śrī Ādi Śaṅkarācārya, and the modern masters Swami Chinmayānanda and Swami Tejomayānanda — through whom this understanding was received rather than invented. And to every fellow-seeker who pressed a doubt hard enough that it had to be properly answered: a good question, honestly pressed, is its own kind of teaching.</p>
       <p><strong>Standing on</strong> — Gita Press, Gorakhpur (the mūla text and numbering); <a href="https://ashtadhyayi.com/" target="_blank" rel="noopener">ashtadhyayi.com</a> (the design inspiration for this site); the open <a href="https://github.com/gita/gita" target="_blank" rel="noopener">gita/gita</a> dataset (Devanagari text, IAST, glosses and translations); <a href="https://sanskrit.iitk.ac.in/" target="_blank" rel="noopener">Chandojnanam, IIT Kanpur</a> (chandas verification).</p>
+      <p><strong>Fonts</strong> — Noto Serif Devanagari and Noto Serif Kannada (Google), Gentium Book Plus (SIL International) and Inter (Rasmus Andersson), all under the SIL Open Font License, served by Google Fonts. <strong>Hosting</strong> — Cloudflare Pages.</p>
+
+      <h2 id="dates">Dates: the books came first, the websites later</h2>
+      <p>The books were written and published first; the websites came later, to put them online free of charge.</p>
+      <div class="mp-tablewrap"><table class="dates">
+        <tr><th>Work</th><th>Form</th><th>Published</th></tr>
+        <tr><td><em>Pañcāśat Pīṭha Rahasyam</em></td><td>Paperback, the author's transliteration into Kannada script</td><td>2024</td></tr>
+        <tr><td><em>Vaamshii</em></td><td>Kindle e-book (Amazon)</td><td>12 December 2024</td></tr>
+        <tr><td><em>Lalleshwari Vaaks</em></td><td>Paperback, Clever Fox Publishing</td><td>26 December 2024</td></tr>
+        <tr><td><em>Nava Vaibhavam</em></td><td>Paperback, Clever Fox Publishing (preface dated 8 January 2025)</td><td>29 January 2025</td></tr>
+        <tr><td>Samskrta Nandini</td><td>YouTube channel</td><td>since 6 April 2020</td></tr>
+        <tr><td>Musings of a Musical Mind</td><td>Blog, <a href="https://mentalmusings6.blogspot.com/" target="_blank" rel="noopener">mentalmusings6.blogspot.com</a></td><td>since 7 December 2024</td></tr>
+        <tr><td>allbig.in</td><td>This website: <em>Vaamshii</em>, the <em>Thematic Companion</em> and <em>Q&amp;A with KnA</em></td><td>16 July 2026</td></tr>
+        <tr><td>Get Real</td><td>Section of allbig.in</td><td>22 July 2026</td></tr>
+        <tr><td>Mātṛkā Pīṭha</td><td>Section of allbig.in, with new Kannada and Devanagari PDF editions</td><td>16 December 2026</td></tr>
+        <tr><td>nv.allbig.in</td><td>Website of <em>Nava Vaibhavam</em></td><td>18 December 2026</td></tr>
+      </table></div>
+      <p class="empty-note">Book dates are the release dates; website dates are the day each first went up.</p>
+
+      <h2 id="claude">The part played by Claude (Anthropic AI)</h2>
+      <p>This website was built with <strong>Claude</strong>, an AI model made by <a href="https://www.anthropic.com/" target="_blank" rel="noopener">Anthropic</a>, working under the author's direction in many sessions between July and December 2026. To be plain about who did what:</p>
+      <ul>
+        <li><strong>The author's own work:</strong> the books — <em>Vaamshii</em>, the <em>Thematic Companion</em>, <em>Q&amp;A with KnA</em> and <em>Pañcāśat Pīṭha Rahasyam</em> — and every decision about what the site should say and show.</li>
+        <li><strong>Built by Claude:</strong> the design and all the code of the site — its pages, search, the English ⇄ Kannada switch, the books pages and the visit counter.</li>
+        <li><strong>Prepared by Claude:</strong> the verse pages, from the open sources credited above; and, from the author's files, the Kannada text of <em>Pañcāśat Pīṭha Rahasyam</em>, recovered from its PDF and proofread, and its new Kannada and Devanagari PDF editions. The author settled every doubtful reading.</li>
+        <li><strong>Drafted by Claude:</strong> the essays of <a href="/get-real/">Get Real</a> and the choice of verses under each, and the introductory texts — “Why Advaita?”, “About the name” and the Mātṛkā Pīṭha's “Why read”.</li>
+        <li><strong>Reviewed:</strong> the author read and approved everything Claude drafted before it went live.</li>
+      </ul>
+      <p>If you find a mistake anywhere, please <a href="mailto:samskrta.nandini10@gmail.com">write in</a>; it will be corrected.</p>
       <p style="text-align:center;color:var(--muted)"><em>Śrī Kṛṣṇārpaṇam astu.</em></p>
       <p class="empty-note">Built as a static site — no accounts, no tracking, no paywall. Audio recitation is planned for phase two.</p>
     </div>"""
@@ -642,7 +672,7 @@ def build_buy():
             <p class="osub">Arcane poems of the mystic enchantress of Kaashmeera</p>
             <p>Lalleshwari (Lal Ded), foremost among the mystic yoginīs of Kashmir, left her wisdom in <em>vaaks</em>: pithy, enigmatic poems pregnant with many spiritual meanings. After a brief introduction to the mystic, a selection of her vaaks is unfolded in free verse, with a commentary grounded in the day-to-day experience of an honest seeker, without the jugglery of philosophical jargon.</p>
             <p class="obuy"><a class="mp-btn" href="https://amzn.in/d/02sQc7gZ" target="_blank" rel="noopener">Buy on Amazon</a> <a class="mp-btn ghost" href="https://www.ziffybees.com/products/lalleshwari-vaaks-arcane-poems-of-the-mystic-enchantress-of-kaashmeera" target="_blank" rel="noopener">Buy on ZiffyBees</a></p>
-            <p class="empty-note">Clever Fox Publishing, 2024 · ISBN 9789367078488</p>
+            <p class="empty-note">Clever Fox Publishing, 26 December 2024 · ISBN 9789367078488</p>
           </div>
         </article>
         <article class="obook">
@@ -1306,6 +1336,7 @@ def _mp_sources():
           <li><em>Pāṇinīya Śikṣā</em>, ed. Manomohan Ghosh, Calcutta 1938 (Ṛk recension, vv. 32–33, 41–42, 52); <em>Taittirīya Upaniṣad</em> 1.2; <em>Maitrāyaṇī Upaniṣad</em> 6.22; Bhartṛhari, <em>Vākyapadīya</em> 1.1; <em>Śiva Sūtra</em> 1.4; <em>Devī Māhātmya</em> 8.13–21; Śaṅkara (attr.), <em>Annapūrṇā Stotram</em>.</li>
         </ul>
       </details>
+      {TB("p", "<em>This section, like the rest of the website, was prepared with Claude, an AI model made by Anthropic, and reviewed by the author. Who did what is set out on the <a href=\"/about/#claude\">About</a> page.</em>", "<em>ಈ ವಿಭಾಗವನ್ನೂ, ಜಾಲತಾಣದ ಉಳಿದ ಭಾಗದಂತೆ, Anthropic ಸಂಸ್ಥೆಯ AI ಮಾದರಿ Claude ನೆರವಿನಿಂದ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ; ಲೇಖಕರು ಪರಿಶೀಲಿಸಿದ್ದಾರೆ. ಯಾರು ಏನು ಮಾಡಿದರು ಎಂಬುದು <a href=\"/about/#claude\">ಕುರಿತು</a> ಪುಟದಲ್ಲಿದೆ.</em>")}
     </div>"""
 
 
