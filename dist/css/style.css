@@ -605,3 +605,4 @@ table.dates td:last-child { white-space: nowrap; }
 .bg-lang { flex: none; }
 .bg-lang button { padding: 4px 11px; font-size: 13px; }
 @media (max-width: 720px) { .bg-lang { order: 2; } }
+.trans-kn { font-size: 17px; line-height: 1.85; }

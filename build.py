@@ -42,6 +42,8 @@ for _b in getreal:
     for _vid in _b["verseIds"]:
         vgmap.setdefault(_vid, []).append(_b["code"])
 cmap = {c["n"]: c for c in chapters}
+# fresh Kannada meanings of the verses (artha) and of each word (pada), drafted from the Sanskrit; see tools/kn/VERSE_STYLE.md
+vkn = json.load(open(f"{DATA}/kn/verses.json", encoding="utf-8")) if os.path.exists(f"{DATA}/kn/verses.json") else {}
 maatrika = json.load(open(f"{DATA}/maatrika.json", encoding="utf-8")) if os.path.exists(f"{DATA}/maatrika.json") else None
 if maatrika and os.path.exists(f"{DATA}/maatrika_kannada_pages.json"):
     _kp = json.load(open(f"{DATA}/maatrika_kannada_pages.json"))
@@ -382,6 +384,11 @@ def build_chapter(c):
     write(f"chapter/{n}/index.html", page(path=f"/chapter/{n}/",
         title=f'Adhyāya {n} — {c["sanskrit"]} — allbig.in', desc=desc, body=body, active="chapters"))
 
+def _dual_trans(en, kn):
+    """Gambhīrānanda's English in English mode; the fresh Kannada meaning (from the Sanskrit) in Kannada mode."""
+    p = f'<p class="trans-en">{esc(en)}</p>'
+    return f'<div class="l-en">{p}</div><div class="l-kn" lang="kn"><p class="trans-kn">{esc(kn)}</p></div>' if kn else p
+
 def build_verse(v):
     vid = v["id"]; c = cmap[v["chapter"]]
     idx = verses.index(v)
@@ -396,6 +403,7 @@ def build_verse(v):
         '<span class="flag" title="prosody or grammar transgression in the original text — not a Vaamshii error">(!!)</span>') + "</div>"
         for l in v["vaamshii"]["splitLines"])
     tr = v.get("translation") or {}
+    kv = vkn.get(vid) or {}
     trans = ""
     if tr.get("en"):
         hi = (f'<details class="hi-details"><summary>हिन्दी अनुवाद — Swami Tejomayānanda</summary>'
@@ -403,13 +411,15 @@ def build_verse(v):
         trans = f"""
     <div class="panel">
       <div class="panel-head"><h2>Translation</h2><span class="from">Swami Gambhīrānanda · follows Śaṅkara-bhāṣya</span></div>
-      <p class="trans-en">{esc(tr["en"])}</p>
+      {_dual_trans(tr["en"], kv.get("artha"))}
       {hi}
     </div>"""
     gloss = ""
     if v["gloss"]:
-        rows = "".join(f'<div class="gloss-row"><span class="gw">{esc(w)}</span><span class="gm">{esc(m)}</span></div>'
-                       for w, m in v["gloss"])
+        kp = kv.get("pada") if len(kv.get("pada") or []) == len(v["gloss"]) else None
+        rows = "".join(f'<div class="gloss-row"><span class="gw">{esc(w)}</span><span class="gm">'
+                       + (f'<span class="l-en">{esc(m)}</span><span class="l-kn" lang="kn">{esc(kp[i])}</span>' if kp else esc(m))
+                       + '</span></div>' for i, (w, m) in enumerate(v["gloss"]))
         gloss = f"""
     <div class="panel">
       <div class="panel-head"><h2>Word by word</h2><span class="from">padārtha</span></div>
@@ -421,7 +431,7 @@ def build_verse(v):
             f'<div class="qna-a">{md(qmap[q]["answer"])}</div></div>' for q in v["qnaIds"])
     elif v.get("draftQ") and tr.get("en"):
         qhtml = (f'<div class="qna-entry"><div class="qna-q"><span class="ref">{v["id"]}</span>{esc(v["draftQ"])}</div>'
-                 f'<div class="qna-a"><p class="trans-en">{esc(tr["en"])}</p></div>'
+                 f'<div class="qna-a">{_dual_trans(tr["en"], kv.get("artha"))}</div>'
                  f'<div class="note">The verse itself, in Swami Gambhīrānanda\'s rendering, is the answer. For reasoned solutions to knotty verses, browse <a href="/qna/">the Q&amp;A index</a>.</div></div>')
     else:
         qhtml = (f'<p class="empty-note">Browse <a href="/qna/">the full Q&amp;A index</a> or read this adhyāya\'s <a href="/chapter/{v["chapter"]}/">overview</a>.</p>')
@@ -684,6 +694,7 @@ def build_static_pages():
         <li><strong>Prepared by Claude:</strong> the verse pages, from the open sources credited above; and, from the author's files, the Kannada text of <em>Pañcāśat Pīṭha Rahasyam</em>, recovered from its PDF and proofread, and its new Kannada and Devanagari PDF editions. The author settled every doubtful reading.</li>
         <li><strong>Drafted by Claude:</strong> the essays of <a href="/get-real/">Get Real</a> and the choice of verses under each, and the introductory texts — “Why Advaita?”, “About the name” and the Mātṛkā Pīṭha's “Why read”.</li>
         <li><strong>Reviewed:</strong> the author read and approved everything Claude drafted before it went live.</li>
+        <li><strong>In Kannada (December 2026):</strong> the English | ಕನ್ನಡ switch, and all the Kannada text of these pages, were drafted by Claude at the author's request and are being reviewed by the author. The Kannada meaning of each verse and of each word is a fresh rendering made directly from the Sanskrit, following Śaṅkara's reading; it is not a translation of Swami Gambhīrānanda's English, which stays as it is in English mode.</li>
       </ul>
       <p>If you find a mistake anywhere, please <a href="mailto:samskrta.nandini10@gmail.com">write in</a>; it will be corrected.</p>
       <p style="text-align:center;color:var(--muted)"><em>Śrī Kṛṣṇārpaṇam astu.</em></p>

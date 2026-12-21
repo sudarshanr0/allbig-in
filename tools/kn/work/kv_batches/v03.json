@@ -1,0 +1,797 @@
+[
+ {
+  "id": "3.2",
+  "devanagari": "व्यामिश्रेणेव वाक्येन बुद्धिं मोहयसीव मे।\nतदेकं वद निश्िचत्य येन श्रेयोऽहमाप्नुयाम्",
+  "iast": "vyāmiśhreṇeva vākyena buddhiṁ mohayasīva me\ntad ekaṁ vada niśhchitya yena śhreyo ’ham āpnuyām",
+  "words": [
+   "vyāmiśhreṇa iva",
+   "vākyena",
+   "buddhim",
+   "mohayasi",
+   "iva",
+   "me",
+   "tat",
+   "ekam",
+   "vada",
+   "niśhchitya",
+   "yena",
+   "śhreyaḥ",
+   "aham",
+   "āpnuyām"
+  ]
+ },
+ {
+  "id": "3.3",
+  "devanagari": "श्री भगवानुवाच\nलोकेऽस्मिन्द्विविधा निष्ठा पुरा प्रोक्ता मयानघ।\nज्ञानयोगेन सांख्यानां कर्मयोगेन योगिनाम्",
+  "iast": "śhrī bhagavān uvācha\nloke’smin dvi-vidhā niṣhṭhā purā proktā mayānagha\njñāna-yogena sāṅkhyānāṁ karma-yogena yoginām",
+  "words": [
+   "śhrī-bhagavān uvācha",
+   "loke",
+   "asmin",
+   "dvi-vidhā",
+   "niṣhṭhā",
+   "purā",
+   "proktā",
+   "mayā",
+   "anagha",
+   "jñāna-yogena",
+   "sānkhyānām",
+   "karma-yogena",
+   "yoginām"
+  ]
+ },
+ {
+  "id": "3.4",
+  "devanagari": "न कर्मणामनारम्भान्नैष्कर्म्यं पुरुषोऽश्नुते।\nन च संन्यसनादेव सिद्धिं समधिगच्छति",
+  "iast": "na karmaṇām anārambhān naiṣhkarmyaṁ puruṣho ’śhnute\nna cha sannyasanād eva siddhiṁ samadhigachchhati",
+  "words": [
+   "na",
+   "karmaṇām",
+   "anārambhāt",
+   "naiṣhkarmyam",
+   "puruṣhaḥ",
+   "aśhnute",
+   "na",
+   "cha",
+   "sannyasanāt",
+   "eva",
+   "siddhim",
+   "samadhigachchhati"
+  ]
+ },
+ {
+  "id": "3.5",
+  "devanagari": "न हि कश्िचत्क्षणमपि जातु तिष्ठत्यकर्मकृत्।\nकार्यते ह्यवशः कर्म सर्वः प्रकृतिजैर्गुणैः",
+  "iast": "na hi kaśhchit kṣhaṇam api jātu tiṣhṭhatyakarma-kṛit\nkāryate hyavaśhaḥ karma sarvaḥ prakṛiti-jair guṇaiḥ",
+  "words": [
+   "na",
+   "hi",
+   "kaśhchit",
+   "kṣhaṇam",
+   "api",
+   "jātu",
+   "tiṣhṭhati",
+   "akarma-kṛit",
+   "kāryate",
+   "hi",
+   "avaśhaḥ",
+   "karma",
+   "sarvaḥ",
+   "prakṛiti-jaiḥ",
+   "guṇaiḥ"
+  ]
+ },
+ {
+  "id": "3.6",
+  "devanagari": "कर्मेन्द्रियाणि संयम्य य आस्ते मनसा स्मरन्।\nइन्द्रियार्थान्विमूढात्मा मिथ्याचारः स उच्यते",
+  "iast": "karmendriyāṇi sanyamya ya āste manasā smaran\nindriyārthān vimūḍhātmā mithyāchāraḥ sa uchyate",
+  "words": [
+   "karma-indriyāṇi",
+   "sanyamya",
+   "yaḥ",
+   "āste",
+   "manasā",
+   "smaran",
+   "indriya-arthān",
+   "vimūḍha-ātmā",
+   "mithyā-āchāraḥ",
+   "saḥ",
+   "uchyate"
+  ]
+ },
+ {
+  "id": "3.7",
+  "devanagari": "यस्त्विन्द्रियाणि मनसा नियम्यारभतेऽर्जुन।\nकर्मेन्द्रियैः कर्मयोगमसक्तः स विशिष्यते",
+  "iast": "yas tvindriyāṇi manasā niyamyārabhate ’rjuna\nkarmendriyaiḥ karma-yogam asaktaḥ sa viśhiṣhyate",
+  "words": [
+   "yaḥ",
+   "tu",
+   "indriyāṇi",
+   "manasā",
+   "niyamya",
+   "ārabhate",
+   "arjuna",
+   "karma-indriyaiḥ",
+   "karma-yogam",
+   "asaktaḥ",
+   "saḥ",
+   "viśhiṣhyate"
+  ]
+ },
+ {
+  "id": "3.8",
+  "devanagari": "नियतं कुरु कर्म त्वं कर्म ज्यायो ह्यकर्मणः।\nशरीरयात्रापि च ते न प्रसिद्ध्येदकर्मणः",
+  "iast": "niyataṁ kuru karma tvaṁ karma jyāyo hyakarmaṇaḥ\nśharīra-yātrāpi cha te na prasiddhyed akarmaṇaḥ",
+  "words": [
+   "niyatam",
+   "kuru",
+   "karma",
+   "tvam",
+   "karma",
+   "jyāyaḥ",
+   "hi",
+   "akarmaṇaḥ",
+   "śharīra",
+   "yātrā",
+   "api",
+   "cha",
+   "te",
+   "na prasiddhyet",
+   "akarmaṇaḥ"
+  ]
+ },
+ {
+  "id": "3.9",
+  "devanagari": "यज्ञार्थात्कर्मणोऽन्यत्र लोकोऽयं कर्मबन्धनः।\nतदर्थं कर्म कौन्तेय मुक्तसंगः समाचर",
+  "iast": "yajñārthāt karmaṇo ’nyatra loko ’yaṁ karma-bandhanaḥ\ntad-arthaṁ karma kaunteya mukta-saṅgaḥ samāchara",
+  "words": [
+   "yajña-arthāt",
+   "karmaṇaḥ",
+   "anyatra",
+   "lokaḥ",
+   "ayam",
+   "karma-bandhanaḥ",
+   "tat",
+   "artham",
+   "karma",
+   "kaunteya",
+   "mukta-saṅgaḥ",
+   "samāchara"
+  ]
+ },
+ {
+  "id": "3.10",
+  "devanagari": "सहयज्ञाः प्रजाः सृष्ट्वा पुरोवाच प्रजापतिः।\nअनेन प्रसविष्यध्वमेष वोऽस्त्विष्टकामधुक्",
+  "iast": "saha-yajñāḥ prajāḥ sṛiṣhṭvā purovācha prajāpatiḥ\nanena prasaviṣhyadhvam eṣha vo ’stviṣhṭa-kāma-dhuk",
+  "words": [
+   "saha",
+   "yajñāḥ",
+   "prajāḥ",
+   "sṛiṣhṭvā",
+   "purā",
+   "uvācha",
+   "prajā-patiḥ",
+   "anena",
+   "prasaviṣhyadhvam",
+   "eṣhaḥ",
+   "vaḥ",
+   "astu",
+   "iṣhṭa-kāma-dhuk"
+  ]
+ },
+ {
+  "id": "3.11",
+  "devanagari": "देवान्भावयतानेन ते देवा भावयन्तु वः।\nपरस्परं भावयन्तः श्रेयः परमवाप्स्यथ",
+  "iast": "devān bhāvayatānena te devā bhāvayantu vaḥ\nparasparaṁ bhāvayantaḥ śhreyaḥ param avāpsyatha",
+  "words": [
+   "devān",
+   "bhāvayatā",
+   "anena",
+   "te",
+   "devāḥ",
+   "bhāvayantu",
+   "vaḥ",
+   "parasparam",
+   "bhāvayantaḥ",
+   "śhreyaḥ",
+   "param",
+   "avāpsyatha"
+  ]
+ },
+ {
+  "id": "3.12",
+  "devanagari": "इष्टान्भोगान्हि वो देवा दास्यन्ते यज्ञभाविताः।\nतैर्दत्तानप्रदायैभ्यो यो भुङ्क्ते स्तेन एव सः",
+  "iast": "iṣhṭān bhogān hi vo devā dāsyante yajña-bhāvitāḥ\ntair dattān apradāyaibhyo yo bhuṅkte stena eva saḥ",
+  "words": [
+   "iṣhṭān",
+   "bhogān",
+   "hi",
+   "vaḥ",
+   "devāḥ",
+   "dāsyante",
+   "yajña-bhāvitāḥ",
+   "taiḥ",
+   "dattān",
+   "apradāya",
+   "ebhyaḥ",
+   "yaḥ",
+   "bhuṅkte",
+   "stenaḥ",
+   "eva",
+   "saḥ"
+  ]
+ },
+ {
+  "id": "3.13",
+  "devanagari": "यज्ञशिष्टाशिनः सन्तो मुच्यन्ते सर्वकिल्बिषैः।\nभुञ्जते ते त्वघं पापा ये पचन्त्यात्मकारणात्",
+  "iast": "yajña-śhiṣhṭāśhinaḥ santo muchyante sarva-kilbiṣhaiḥ\nbhuñjate te tvaghaṁ pāpā ye pachantyātma-kāraṇāt",
+  "words": [
+   "yajña-śhiṣhṭa",
+   "aśhinaḥ",
+   "santaḥ",
+   "muchyante",
+   "sarva",
+   "kilbiṣhaiḥ",
+   "bhuñjate",
+   "te",
+   "tu",
+   "agham",
+   "pāpāḥ",
+   "ye",
+   "pachanti",
+   "ātma-kāraṇāt"
+  ]
+ },
+ {
+  "id": "3.14",
+  "devanagari": "अन्नाद्भवन्ति भूतानि पर्जन्यादन्नसम्भवः।\nयज्ञाद्भवति पर्जन्यो यज्ञः कर्मसमुद्भवः",
+  "iast": "annād bhavanti bhūtāni parjanyād anna-sambhavaḥ\nyajñād bhavati parjanyo yajñaḥ karma-samudbhavaḥ",
+  "words": [
+   "annāt",
+   "bhavanti",
+   "bhūtāni",
+   "parjanyāt",
+   "anna",
+   "sambhavaḥ",
+   "yajñāt",
+   "bhavati",
+   "parjanyaḥ",
+   "yajñaḥ",
+   "karma",
+   "samudbhavaḥ"
+  ]
+ },
+ {
+  "id": "3.15",
+  "devanagari": "कर्म ब्रह्मोद्भवं विद्धि ब्रह्माक्षरसमुद्भवम्।\nतस्मात्सर्वगतं ब्रह्म नित्यं यज्ञे प्रतिष्ठितम्",
+  "iast": "karma brahmodbhavaṁ viddhi brahmākṣhara-samudbhavam\ntasmāt sarva-gataṁ brahma nityaṁ yajñe pratiṣhṭhitam",
+  "words": [
+   "karma",
+   "brahma",
+   "udbhavam",
+   "viddhi",
+   "brahma",
+   "akṣhara",
+   "samudbhavam",
+   "tasmāt",
+   "sarva-gatam",
+   "brahma",
+   "nityam",
+   "yajñe",
+   "pratiṣhṭhitam"
+  ]
+ },
+ {
+  "id": "3.16",
+  "devanagari": "एवं प्रवर्तितं चक्रं नानुवर्तयतीह यः।\nअघायुरिन्द्रियारामो मोघं पार्थ स जीवति",
+  "iast": "evaṁ pravartitaṁ chakraṁ nānuvartayatīha yaḥ\naghāyur indriyārāmo moghaṁ pārtha sa jīvati",
+  "words": [
+   "evam",
+   "pravartitam",
+   "chakram",
+   "na",
+   "anuvartayati",
+   "iha",
+   "yaḥ",
+   "agha-āyuḥ",
+   "indriya-ārāmaḥ",
+   "mogham",
+   "pārtha",
+   "saḥ",
+   "jīvati"
+  ]
+ },
+ {
+  "id": "3.17",
+  "devanagari": "यस्त्वात्मरतिरेव स्यादात्मतृप्तश्च मानवः।\nआत्मन्येव च सन्तुष्टस्तस्य कार्यं न विद्यते",
+  "iast": "yas tvātma-ratir eva syād ātma-tṛiptaśh cha mānavaḥ\nātmanyeva cha santuṣhṭas tasya kāryaṁ na vidyate",
+  "words": [
+   "yaḥ",
+   "tu",
+   "ātma-ratiḥ",
+   "eva",
+   "syāt",
+   "ātma-tṛiptaḥ",
+   "cha",
+   "mānavaḥ",
+   "ātmani",
+   "eva",
+   "cha",
+   "santuṣhṭaḥ",
+   "tasya",
+   "kāryam",
+   "na",
+   "vidyate"
+  ]
+ },
+ {
+  "id": "3.18",
+  "devanagari": "नैव तस्य कृतेनार्थो नाकृतेनेह कश्चन।\nन चास्य सर्वभूतेषु कश्िचदर्थव्यपाश्रयः",
+  "iast": "naiva tasya kṛitenārtho nākṛiteneha kaśhchana\nna chāsya sarva-bhūteṣhu kaśhchid artha-vyapāśhrayaḥ",
+  "words": [
+   "na",
+   "eva",
+   "tasya",
+   "kṛitena",
+   "arthaḥ",
+   "na",
+   "akṛitena",
+   "iha",
+   "kaśhchana",
+   "na",
+   "cha",
+   "asya",
+   "sarva-bhūteṣhu",
+   "kaśhchit",
+   "artha",
+   "vyapāśhrayaḥ"
+  ]
+ },
+ {
+  "id": "3.19",
+  "devanagari": "तस्मादसक्तः सततं कार्यं कर्म समाचर।\nअसक्तो ह्याचरन्कर्म परमाप्नोति पूरुषः",
+  "iast": "tasmād asaktaḥ satataṁ kāryaṁ karma samāchara\nasakto hyācharan karma param āpnoti pūruṣhaḥ",
+  "words": [
+   "tasmāt",
+   "asaktaḥ",
+   "satatam",
+   "kāryam",
+   "karma",
+   "samāchara",
+   "asaktaḥ",
+   "hi",
+   "ācharan",
+   "karma",
+   "param",
+   "āpnoti",
+   "pūruṣhaḥ"
+  ]
+ },
+ {
+  "id": "3.20",
+  "devanagari": "कर्मणैव हि संसिद्धिमास्थिता जनकादयः।\nलोकसंग्रहमेवापि संपश्यन्कर्तुमर्हसि",
+  "iast": "karmaṇaiva hi sansiddhim āsthitā janakādayaḥ\nloka-saṅgraham evāpi sampaśhyan kartum arhasi",
+  "words": [
+   "karmaṇā",
+   "eva",
+   "hi",
+   "sansiddhim",
+   "āsthitāḥ",
+   "janaka-ādayaḥ",
+   "loka-saṅgraham",
+   "eva api",
+   "sampaśhyan",
+   "kartum",
+   "arhasi"
+  ]
+ },
+ {
+  "id": "3.21",
+  "devanagari": "यद्यदाचरति श्रेष्ठस्तत्तदेवेतरो जनः।\nस यत्प्रमाणं कुरुते लोकस्तदनुवर्तते",
+  "iast": "yad yad ācharati śhreṣhṭhas tat tad evetaro janaḥ\nsa yat pramāṇaṁ kurute lokas tad anuvartate",
+  "words": [
+   "yat yat",
+   "ācharati",
+   "śhreṣhṭhaḥ",
+   "tat tat",
+   "eva",
+   "itaraḥ",
+   "janaḥ",
+   "saḥ",
+   "yat",
+   "pramāṇam",
+   "kurute",
+   "lokaḥ",
+   "tat",
+   "anuvartate"
+  ]
+ },
+ {
+  "id": "3.22",
+  "devanagari": "न मे पार्थास्ति कर्तव्यं त्रिषु लोकेषु किञ्चन।\nनानवाप्तमवाप्तव्यं वर्त एव च कर्मणि",
+  "iast": "na me pārthāsti kartavyaṁ triṣhu lokeṣhu kiñchana\nnānavāptam avāptavyaṁ varta eva cha karmaṇi",
+  "words": [
+   "na",
+   "me",
+   "pārtha",
+   "asti",
+   "kartavyam",
+   "triṣhu",
+   "lokeṣhu",
+   "kiñchana",
+   "na",
+   "anavāptam",
+   "avāptavyam",
+   "varte",
+   "eva",
+   "cha",
+   "karmaṇi"
+  ]
+ },
+ {
+  "id": "3.23",
+  "devanagari": "यदि ह्यहं न वर्तेयं जातु कर्मण्यतन्द्रितः।\nमम वर्त्मानुवर्तन्ते मनुष्याः पार्थ सर्वशः",
+  "iast": "yadi hyahaṁ na varteyaṁ jātu karmaṇyatandritaḥ\nmama vartmānuvartante manuṣhyāḥ pārtha sarvaśhaḥ",
+  "words": [
+   "yadi",
+   "hi",
+   "aham",
+   "na",
+   "varteyam",
+   "jātu",
+   "karmaṇi",
+   "atandritaḥ",
+   "mama",
+   "vartma",
+   "anuvartante",
+   "manuṣhyāḥ",
+   "pārtha",
+   "sarvaśhaḥ"
+  ]
+ },
+ {
+  "id": "3.24",
+  "devanagari": "उत्सीदेयुरिमे लोका न कुर्यां कर्म चेदहम्।\nसङ्करस्य च कर्ता स्यामुपहन्यामिमाः प्रजाः",
+  "iast": "utsīdeyur ime lokā na kuryāṁ karma ched aham\nsankarasya cha kartā syām upahanyām imāḥ prajāḥ",
+  "words": [
+   "utsīdeyuḥ",
+   "ime",
+   "lokāḥ",
+   "na",
+   "kuryām",
+   "karma",
+   "chet",
+   "aham",
+   "sankarasya",
+   "cha",
+   "kartā",
+   "syām",
+   "upahanyām",
+   "imāḥ",
+   "prajāḥ"
+  ]
+ },
+ {
+  "id": "3.25",
+  "devanagari": "सक्ताः कर्मण्यविद्वांसो यथा कुर्वन्ति भारत।\nकुर्याद्विद्वांस्तथासक्तश्िचकीर्षुर्लोकसंग्रहम्",
+  "iast": "saktāḥ karmaṇyavidvānso yathā kurvanti bhārata\nkuryād vidvāns tathāsaktaśh chikīrṣhur loka-saṅgraham",
+  "words": [
+   "saktāḥ",
+   "karmaṇi",
+   "avidvānsaḥ",
+   "yathā",
+   "kurvanti",
+   "bhārata",
+   "kuryāt",
+   "vidvān",
+   "tathā",
+   "asaktaḥ",
+   "chikīrṣhuḥ",
+   "loka-saṅgraham"
+  ]
+ },
+ {
+  "id": "3.26",
+  "devanagari": "न बुद्धिभेदं जनयेदज्ञानां कर्मसङ्गिनाम्।\nजोषयेत्सर्वकर्माणि विद्वान् युक्तः समाचरन्",
+  "iast": "na buddhi-bhedaṁ janayed ajñānāṁ karma-saṅginām\njoṣhayet sarva-karmāṇi vidvān yuktaḥ samācharan",
+  "words": [
+   "na",
+   "buddhi-bhedam",
+   "janayet",
+   "ajñānām",
+   "karma-saṅginām",
+   "joṣhayet",
+   "sarva",
+   "karmāṇi",
+   "vidvān",
+   "yuktaḥ",
+   "samācharan"
+  ]
+ },
+ {
+  "id": "3.27",
+  "devanagari": "प्रकृतेः क्रियमाणानि गुणैः कर्माणि सर्वशः।\nअहङ्कारविमूढात्मा कर्ताऽहमिति मन्यते",
+  "iast": "prakṛiteḥ kriyamāṇāni guṇaiḥ karmāṇi sarvaśhaḥ\nahankāra-vimūḍhātmā kartāham iti manyate",
+  "words": [
+   "prakṛiteḥ",
+   "kriyamāṇāni",
+   "guṇaiḥ",
+   "karmāṇi",
+   "sarvaśhaḥ",
+   "ahankāra-vimūḍha-ātmā",
+   "kartā",
+   "aham",
+   "iti",
+   "manyate"
+  ]
+ },
+ {
+  "id": "3.28",
+  "devanagari": "तत्त्ववित्तु महाबाहो गुणकर्मविभागयोः।\nगुणा गुणेषु वर्तन्त इति मत्वा न सज्जते",
+  "iast": "tattva-vit tu mahā-bāho guṇa-karma-vibhāgayoḥ\nguṇā guṇeṣhu vartanta iti matvā na sajjate",
+  "words": [
+   "tattva-vit",
+   "tu",
+   "mahā-bāho",
+   "guṇa-karma",
+   "vibhāgayoḥ",
+   "guṇāḥ",
+   "guṇeṣhu",
+   "vartante",
+   "iti",
+   "matvā",
+   "na",
+   "sajjate"
+  ]
+ },
+ {
+  "id": "3.29",
+  "devanagari": "प्रकृतेर्गुणसम्मूढाः सज्जन्ते गुणकर्मसु।\nतानकृत्स्नविदो मन्दान्कृत्स्नविन्न विचालयेत्",
+  "iast": "prakṛiter guṇa-sammūḍhāḥ sajjante guṇa-karmasu\ntān akṛitsna-vido mandān kṛitsna-vin na vichālayet",
+  "words": [
+   "prakṛiteḥ",
+   "guṇa",
+   "sammūḍhāḥ",
+   "sajjante",
+   "guṇa-karmasu",
+   "tān",
+   "akṛitsna-vidaḥ",
+   "mandān",
+   "kṛitsna-vit",
+   "na vichālayet"
+  ]
+ },
+ {
+  "id": "3.30",
+  "devanagari": "मयि सर्वाणि कर्माणि संन्यस्याध्यात्मचेतसा।\nनिराशीर्निर्ममो भूत्वा युध्यस्व विगतज्वरः",
+  "iast": "mayi sarvāṇi karmāṇi sannyasyādhyātma-chetasā\nnirāśhīr nirmamo bhūtvā yudhyasva vigata-jvaraḥ",
+  "words": [
+   "mayi",
+   "sarvāṇi",
+   "karmāṇi",
+   "sannyasya",
+   "adhyātma-chetasā",
+   "nirāśhīḥ",
+   "nirmamaḥ",
+   "bhūtvā",
+   "yudhyasva",
+   "vigata-jvaraḥ"
+  ]
+ },
+ {
+  "id": "3.31",
+  "devanagari": "ये मे मतमिदं नित्यमनुतिष्ठन्ति मानवाः।\nश्रद्धावन्तोऽनसूयन्तो मुच्यन्ते तेऽपि कर्मभिः",
+  "iast": "ye me matam idaṁ nityam anutiṣhṭhanti mānavāḥ\nśhraddhāvanto ’nasūyanto muchyante te ’pi karmabhiḥ",
+  "words": [
+   "ye",
+   "me",
+   "matam",
+   "idam",
+   "nityam",
+   "anutiṣhṭhanti",
+   "mānavāḥ",
+   "śhraddhā-vantaḥ",
+   "anasūyantaḥ",
+   "muchyante",
+   "te",
+   "api",
+   "karmabhiḥ"
+  ]
+ },
+ {
+  "id": "3.32",
+  "devanagari": "ये त्वेतदभ्यसूयन्तो नानुतिष्ठन्ति मे मतम्।\nसर्वज्ञानविमूढांस्तान्विद्धि नष्टानचेतसः",
+  "iast": "ye tvetad abhyasūyanto nānutiṣhṭhanti me matam\nsarva-jñāna-vimūḍhāns tān viddhi naṣhṭān achetasaḥ",
+  "words": [
+   "ye",
+   "tu",
+   "etat",
+   "abhyasūyantaḥ",
+   "na",
+   "anutiṣhṭhanti",
+   "me",
+   "matam",
+   "sarva-jñāna",
+   "vimūḍhān",
+   "tān",
+   "viddhi",
+   "naṣhṭān",
+   "achetasaḥ"
+  ]
+ },
+ {
+  "id": "3.33",
+  "devanagari": "सदृशं चेष्टते स्वस्याः प्रकृतेर्ज्ञानवानपि।\nप्रकृतिं यान्ति भूतानि निग्रहः किं करिष्यति",
+  "iast": "sadṛiśhaṁ cheṣhṭate svasyāḥ prakṛiter jñānavān api\nprakṛitiṁ yānti bhūtāni nigrahaḥ kiṁ kariṣhyati",
+  "words": [
+   "sadṛiśham",
+   "cheṣhṭate",
+   "svasyāḥ",
+   "prakṛiteḥ",
+   "jñāna-vān",
+   "api",
+   "prakṛitim",
+   "yānti",
+   "bhūtāni",
+   "nigrahaḥ",
+   "kim",
+   "kariṣhyati"
+  ]
+ },
+ {
+  "id": "3.34",
+  "devanagari": "इन्द्रियस्येन्द्रियस्यार्थे रागद्वेषौ व्यवस्थितौ।\nतयोर्न वशमागच्छेत्तौ ह्यस्य परिपन्थिनौ",
+  "iast": "indriyasyendriyasyārthe rāga-dveṣhau vyavasthitau\ntayor na vaśham āgachchhet tau hyasya paripanthinau",
+  "words": [
+   "indriyasya",
+   "indriyasya arthe",
+   "rāga",
+   "dveṣhau",
+   "vyavasthitau",
+   "tayoḥ",
+   "na",
+   "vaśham",
+   "āgachchhet",
+   "tau",
+   "hi",
+   "asya",
+   "paripanthinau"
+  ]
+ },
+ {
+  "id": "3.35",
+  "devanagari": "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात्।\nस्वधर्मे निधनं श्रेयः परधर्मो भयावहः",
+  "iast": "śhreyān swa-dharmo viguṇaḥ para-dharmāt sv-anuṣhṭhitāt\nswa-dharme nidhanaṁ śhreyaḥ para-dharmo bhayāvahaḥ",
+  "words": [
+   "śhreyān",
+   "swa-dharmaḥ",
+   "viguṇaḥ",
+   "para-dharmāt",
+   "su-anuṣhṭhitāt",
+   "swa-dharme",
+   "nidhanam",
+   "śhreyaḥ",
+   "para-dharmaḥ",
+   "bhaya-āvahaḥ"
+  ]
+ },
+ {
+  "id": "3.36",
+  "devanagari": "अर्जुन उवाच\nअथ केन प्रयुक्तोऽयं पापं चरति पूरुषः।\nअनिच्छन्नपि वार्ष्णेय बलादिव नियोजितः",
+  "iast": "arjuna uvācha\natha kena prayukto ’yaṁ pāpaṁ charati pūruṣhaḥ\nanichchhann api vārṣhṇeya balād iva niyojitaḥ",
+  "words": [
+   "arjunaḥ uvācha",
+   "atha",
+   "kena",
+   "prayuktaḥ",
+   "ayam",
+   "pāpam",
+   "charati",
+   "pūruṣhaḥ",
+   "anichchhan",
+   "api",
+   "vārṣhṇeya",
+   "balāt",
+   "iva",
+   "niyojitaḥ"
+  ]
+ },
+ {
+  "id": "3.37",
+  "devanagari": "श्री भगवानुवाच\nकाम एष क्रोध एष रजोगुणसमुद्भवः।\nमहाशनो महापाप्मा विद्ध्येनमिह वैरिणम्",
+  "iast": "śhrī bhagavān uvācha\nkāma eṣha krodha eṣha rajo-guṇa-samudbhavaḥ\nmahāśhano mahā-pāpmā viddhyenam iha vairiṇam",
+  "words": [
+   "śhri-bhagavān uvācha",
+   "kāmaḥ",
+   "eṣhaḥ",
+   "krodhaḥ",
+   "eṣhaḥ",
+   "rajaḥ-guṇa",
+   "samudbhavaḥ",
+   "mahā-aśhanaḥ",
+   "mahā-pāpmā",
+   "viddhi",
+   "enam",
+   "iha",
+   "vairiṇam"
+  ]
+ },
+ {
+  "id": "3.38",
+  "devanagari": "धूमेनाव्रियते वह्निर्यथाऽऽदर्शो मलेन च।\nयथोल्बेनावृतो गर्भस्तथा तेनेदमावृतम्",
+  "iast": "dhūmenāvriyate vahnir yathādarśho malena cha\nyatholbenāvṛito garbhas tathā tenedam āvṛitam",
+  "words": [
+   "dhūmena",
+   "āvriyate",
+   "vahniḥ",
+   "yathā",
+   "ādarśhaḥ",
+   "malena",
+   "cha",
+   "yathā",
+   "ulbena",
+   "āvṛitaḥ",
+   "garbhaḥ",
+   "tathā",
+   "tena",
+   "idam",
+   "āvṛitam"
+  ]
+ },
+ {
+  "id": "3.39",
+  "devanagari": "आवृतं ज्ञानमेतेन ज्ञानिनो नित्यवैरिणा।\nकामरूपेण कौन्तेय दुष्पूरेणानलेन च",
+  "iast": "āvṛitaṁ jñānam etena jñānino nitya-vairiṇā\nkāma-rūpeṇa kaunteya duṣhpūreṇānalena cha",
+  "words": [
+   "āvṛitam",
+   "jñānam",
+   "etena",
+   "jñāninaḥ",
+   "nitya-vairiṇā",
+   "kāma-rūpeṇa",
+   "kaunteya",
+   "duṣhpūreṇa",
+   "analena",
+   "cha"
+  ]
+ },
+ {
+  "id": "3.40",
+  "devanagari": "इन्द्रियाणि मनो बुद्धिरस्याधिष्ठानमुच्यते।\nएतैर्विमोहयत्येष ज्ञानमावृत्य देहिनम्",
+  "iast": "indriyāṇi mano buddhir asyādhiṣhṭhānam uchyate\netair vimohayatyeṣha jñānam āvṛitya dehinam",
+  "words": [
+   "indriyāṇi",
+   "manaḥ",
+   "buddhiḥ",
+   "asya",
+   "adhiṣhṭhānam",
+   "uchyate",
+   "etaiḥ",
+   "vimohayati",
+   "eṣhaḥ",
+   "jñānam",
+   "āvṛitya",
+   "dehinam"
+  ]
+ },
+ {
+  "id": "3.41",
+  "devanagari": "तस्मात्त्वमिन्द्रियाण्यादौ नियम्य भरतर्षभ।\nपाप्मानं प्रजहि ह्येनं ज्ञानविज्ञाननाशनम्",
+  "iast": "tasmāt tvam indriyāṇyādau niyamya bharatarṣhabha\npāpmānaṁ prajahi hyenaṁ jñāna-vijñāna-nāśhanam",
+  "words": [
+   "tasmāt",
+   "tvam",
+   "indriyāṇi",
+   "ādau",
+   "niyamya",
+   "bharata-ṛiṣhabha",
+   "pāpmānam",
+   "prajahi",
+   "hi",
+   "enam",
+   "jñāna",
+   "vijñāna",
+   "nāśhanam"
+  ]
+ }
+]

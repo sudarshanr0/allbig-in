@@ -1,0 +1,775 @@
+[
+ {
+  "id": "1.1",
+  "devanagari": "धृतराष्ट्र उवाच\nधर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः।\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय",
+  "iast": "dhṛitarāśhtra uvācha\ndharma-kṣhetre kuru-kṣhetre samavetā yuyutsavaḥ\nmāmakāḥ pāṇḍavāśhchaiva kimakurvata sañjaya",
+  "words": [
+   "dhṛitarāśhtraḥ uvācha",
+   "dharma-kṣhetre",
+   "kuru-kṣhetre",
+   "samavetāḥ",
+   "yuyutsavaḥ",
+   "māmakāḥ",
+   "pāṇḍavāḥ",
+   "cha",
+   "eva",
+   "kim",
+   "akurvata",
+   "sañjaya"
+  ]
+ },
+ {
+  "id": "1.2",
+  "devanagari": "सञ्जय उवाच\nदृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा।\nआचार्यमुपसङ्गम्य राजा वचनमब्रवीत्",
+  "iast": "sañjaya uvācha\ndṛiṣhṭvā tu pāṇḍavānīkaṁ vyūḍhaṁ duryodhanastadā\nāchāryamupasaṅgamya rājā vachanamabravīt",
+  "words": [
+   "sanjayaḥ uvācha",
+   "dṛiṣhṭvā",
+   "tu",
+   "pāṇḍava-anīkam",
+   "vyūḍham",
+   "duryodhanaḥ",
+   "tadā",
+   "āchāryam",
+   "upasaṅgamya",
+   "rājā",
+   "vachanam",
+   "abravīt"
+  ]
+ },
+ {
+  "id": "1.3",
+  "devanagari": "पश्यैतां पाण्डुपुत्राणामाचार्य महतीं चमूम्।\nव्यूढां द्रुपदपुत्रेण तव शिष्येण धीमता",
+  "iast": "paśhyaitāṁ pāṇḍu-putrāṇām āchārya mahatīṁ chamūm\nvyūḍhāṁ drupada-putreṇa tava śhiṣhyeṇa dhīmatā",
+  "words": [
+   "paśhya",
+   "etām",
+   "pāṇḍu-putrāṇām",
+   "āchārya",
+   "mahatīm",
+   "chamūm",
+   "vyūḍhām",
+   "drupada-putreṇa",
+   "tava",
+   "śhiṣhyeṇa",
+   "dhī-matā"
+  ]
+ },
+ {
+  "id": "1.4",
+  "devanagari": "अत्र शूरा महेष्वासा भीमार्जुनसमा युधि।\nयुयुधानो विराटश्च द्रुपदश्च महारथः",
+  "iast": "atra śhūrā maheṣhvāsā bhīmārjuna-samā yudhi\nyuyudhāno virāṭaśhcha drupadaśhcha mahā-rathaḥ",
+  "words": [
+   "atra",
+   "śhūrāḥ",
+   "mahā-iṣhu-āsāḥ",
+   "bhīma-arjuna-samāḥ",
+   "yudhi",
+   "yuyudhānaḥ",
+   "virāṭaḥ",
+   "cha",
+   "drupadaḥ",
+   "cha",
+   "mahā-rathaḥ"
+  ]
+ },
+ {
+  "id": "1.5",
+  "devanagari": "धृष्टकेतुश्चेकितानः काशिराजश्च वीर्यवान्।\nपुरुजित्कुन्तिभोजश्च शैब्यश्च नरपुङ्गवः",
+  "iast": "dhṛiṣhṭaketuśhchekitānaḥ kāśhirājaśhcha vīryavān\npurujit kuntibhojaśhcha śhaibyaśhcha nara-puṅgavaḥ\nyudhāmanyuśhcha vikrānta uttamaujāśhcha vīryavān",
+  "words": [
+   "dhṛiṣhṭaketuḥ",
+   "chekitānaḥ",
+   "kāśhirājaḥ",
+   "cha",
+   "vīrya-vān",
+   "purujit",
+   "kuntibhojaḥ",
+   "cha",
+   "śhaibyaḥ",
+   "cha",
+   "nara-puṅgavaḥ",
+   "yudhāmanyuḥ",
+   "cha",
+   "vikrāntaḥ",
+   "uttamaujāḥ",
+   "cha",
+   "vīrya-vān"
+  ]
+ },
+ {
+  "id": "1.6",
+  "devanagari": "युधामन्युश्च विक्रान्त उत्तमौजाश्च वीर्यवान्।\nसौभद्रो द्रौपदेयाश्च सर्व एव महारथाः",
+  "iast": "saubhadro draupadeyāśhcha sarva eva mahā-rathāḥ",
+  "words": [
+   "saubhadraḥ",
+   "draupadeyāḥ",
+   "cha",
+   "sarve",
+   "eva",
+   "mahā-rathāḥ"
+  ]
+ },
+ {
+  "id": "1.7",
+  "devanagari": "अस्माकं तु विशिष्टा ये तान्निबोध द्विजोत्तम।\nनायका मम सैन्यस्य संज्ञार्थं तान्ब्रवीमि ते",
+  "iast": "asmākaṁ tu viśhiṣhṭā ye tānnibodha dwijottama\nnāyakā mama sainyasya sanjñārthaṁ tānbravīmi te",
+  "words": [
+   "asmākam",
+   "tu",
+   "viśhiṣhṭāḥ",
+   "ye",
+   "tān",
+   "nibodha",
+   "dwija-uttama",
+   "nāyakāḥ",
+   "mama",
+   "sainyasya",
+   "sanjñā-artham",
+   "tān",
+   "bravīmi",
+   "te"
+  ]
+ },
+ {
+  "id": "1.8",
+  "devanagari": "भवान्भीष्मश्च कर्णश्च कृपश्च समितिञ्जयः।\nअश्वत्थामा विकर्णश्च सौमदत्तिस्तथैव च",
+  "iast": "bhavānbhīṣhmaśhcha karṇaśhcha kṛipaśhcha samitiñjayaḥ\naśhvatthāmā vikarṇaśhcha saumadattis tathaiva cha",
+  "words": [
+   "bhavān",
+   "bhīṣhmaḥ",
+   "cha",
+   "karṇaḥ",
+   "cha",
+   "kṛipaḥ",
+   "cha",
+   "samitim-jayaḥ",
+   "aśhvatthāmā",
+   "vikarṇaḥ",
+   "cha",
+   "saumadattiḥ",
+   "tathā",
+   "eva",
+   "cha"
+  ]
+ },
+ {
+  "id": "1.9",
+  "devanagari": "अन्ये च बहवः शूरा मदर्थे त्यक्तजीविताः।\nनानाशस्त्रप्रहरणाः सर्वे युद्धविशारदाः",
+  "iast": "anye cha bahavaḥ śhūrā madarthe tyaktajīvitāḥ\nnānā-śhastra-praharaṇāḥ sarve yuddha-viśhāradāḥ",
+  "words": [
+   "anye",
+   "cha",
+   "bahavaḥ",
+   "śhūrāḥ",
+   "mat-arthe",
+   "tyakta-jīvitāḥ",
+   "nānā-śhastra-praharaṇāḥ",
+   "sarve",
+   "yuddha-viśhāradāḥ"
+  ]
+ },
+ {
+  "id": "1.10",
+  "devanagari": "अपर्याप्तं तदस्माकं बलं भीष्माभिरक्षितम्।\nपर्याप्तं त्विदमेतेषां बलं भीमाभिरक्षितम्",
+  "iast": "aparyāptaṁ tadasmākaṁ balaṁ bhīṣhmābhirakṣhitam\nparyāptaṁ tvidameteṣhāṁ balaṁ bhīmābhirakṣhitam",
+  "words": [
+   "aparyāptam",
+   "tat",
+   "asmākam",
+   "balam",
+   "bhīṣhma",
+   "abhirakṣhitam",
+   "paryāptam",
+   "tu",
+   "idam",
+   "eteṣhām",
+   "balam",
+   "bhīma",
+   "abhirakṣhitam"
+  ]
+ },
+ {
+  "id": "1.11",
+  "devanagari": "अयनेषु च सर्वेषु यथाभागमवस्थिताः।\nभीष्ममेवाभिरक्षन्तु भवन्तः सर्व एव हि",
+  "iast": "ayaneṣhu cha sarveṣhu yathā-bhāgamavasthitāḥ\nbhīṣhmamevābhirakṣhantu bhavantaḥ sarva eva hi",
+  "words": [
+   "ayaneṣhu",
+   "cha",
+   "sarveṣhu",
+   "yathā-bhāgam",
+   "avasthitāḥ",
+   "bhīṣhmam",
+   "eva",
+   "abhirakṣhantu",
+   "bhavantaḥ",
+   "sarve",
+   "eva hi"
+  ]
+ },
+ {
+  "id": "1.12",
+  "devanagari": "तस्य संजनयन्हर्षं कुरुवृद्धः पितामहः।\nसिंहनादं विनद्योच्चैः शङ्खं दध्मौ प्रतापवान्",
+  "iast": "tasya sañjanayan harṣhaṁ kuru-vṛiddhaḥ pitāmahaḥ\nsiṁha-nādaṁ vinadyochchaiḥ śhaṅkhaṁ dadhmau pratāpavān",
+  "words": [
+   "tasya",
+   "sañjanayan",
+   "harṣham",
+   "kuru-vṛiddhaḥ",
+   "pitāmahaḥ",
+   "sinha-nādam",
+   "vinadya",
+   "uchchaiḥ",
+   "śhaṅkham",
+   "dadhmau",
+   "pratāpa-vān"
+  ]
+ },
+ {
+  "id": "1.13",
+  "devanagari": "ततः शङ्खाश्च भेर्यश्च पणवानकगोमुखाः।\nसहसैवाभ्यहन्यन्त स शब्दस्तुमुलोऽभवत्",
+  "iast": "tataḥ śhaṅkhāśhcha bheryaśhcha paṇavānaka-gomukhāḥ\nsahasaivābhyahanyanta sa śhabdastumulo ’bhavat",
+  "words": [
+   "tataḥ",
+   "śhaṅkhāḥ",
+   "cha",
+   "bheryaḥ",
+   "cha",
+   "paṇava-ānaka",
+   "go-mukhāḥ",
+   "sahasā",
+   "eva",
+   "abhyahanyanta",
+   "saḥ",
+   "śhabdaḥ",
+   "tumulaḥ",
+   "abhavat"
+  ]
+ },
+ {
+  "id": "1.14",
+  "devanagari": "ततः श्वेतैर्हयैर्युक्ते महति स्यन्दने स्थितौ।\nमाधवः पाण्डवश्चैव दिव्यौ शङ्खौ प्रदध्मतुः",
+  "iast": "tataḥ śhvetairhayairyukte mahati syandane sthitau\nmādhavaḥ pāṇḍavaśhchaiva divyau śhaṅkhau pradadhmatuḥ",
+  "words": [
+   "tataḥ",
+   "śhvetaiḥ",
+   "hayaiḥ",
+   "yukte",
+   "mahati",
+   "syandane",
+   "sthitau",
+   "mādhavaḥ",
+   "pāṇḍavaḥ",
+   "cha",
+   "eva",
+   "divyau",
+   "śhaṅkhau",
+   "pradadhmatuḥ"
+  ]
+ },
+ {
+  "id": "1.15",
+  "devanagari": "पाञ्चजन्यं हृषीकेशो देवदत्तं धनंजयः।\nपौण्ड्रं दध्मौ महाशङ्खं भीमकर्मा वृकोदरः",
+  "iast": "pāñchajanyaṁ hṛiṣhīkeśho devadattaṁ dhanañjayaḥ\npauṇḍraṁ dadhmau mahā-śhaṅkhaṁ bhīma-karmā vṛikodaraḥ",
+  "words": [
+   "pāñchajanyam",
+   "hṛiṣhīka-īśhaḥ",
+   "devadattam",
+   "dhanam-jayaḥ",
+   "pauṇḍram",
+   "dadhmau",
+   "mahā-śhaṅkham",
+   "bhīma-karmā",
+   "vṛika-udaraḥ"
+  ]
+ },
+ {
+  "id": "1.16",
+  "devanagari": "अनन्तविजयं राजा कुन्तीपुत्रो युधिष्ठिरः।\nनकुलः सहदेवश्च सुघोषमणिपुष्पकौ",
+  "iast": "anantavijayaṁ rājā kuntī-putro yudhiṣhṭhiraḥ\nnakulaḥ sahadevaśhcha sughoṣha-maṇipuṣhpakau",
+  "words": [
+   "ananta-vijayam",
+   "rājā",
+   "kuntī-putraḥ",
+   "yudhiṣhṭhiraḥ",
+   "nakulaḥ",
+   "sahadevaḥ",
+   "cha",
+   "sughoṣha-maṇipuṣhpakau"
+  ]
+ },
+ {
+  "id": "1.17",
+  "devanagari": "काश्यश्च परमेष्वासः शिखण्डी च महारथः।\nधृष्टद्युम्नो विराटश्च सात्यकिश्चापराजितः",
+  "iast": "kāśhyaśhcha parameṣhvāsaḥ śhikhaṇḍī cha mahā-rathaḥ\ndhṛiṣhṭadyumno virāṭaśhcha sātyakiśh chāparājitaḥ",
+  "words": [
+   "kāśhyaḥ",
+   "cha",
+   "parama-iṣhu-āsaḥ",
+   "śhikhaṇḍī",
+   "cha",
+   "mahā-rathaḥ",
+   "dhṛiṣhṭadyumnaḥ",
+   "virāṭaḥ",
+   "cha",
+   "sātyakiḥ",
+   "cha",
+   "aparājitaḥ"
+  ]
+ },
+ {
+  "id": "1.18",
+  "devanagari": "द्रुपदो द्रौपदेयाश्च सर्वशः पृथिवीपते।\nसौभद्रश्च महाबाहुः शङ्खान्दध्मुः पृथक्पृथक्",
+  "iast": "drupado draupadeyāśhcha sarvaśhaḥ pṛithivī-pate\nsaubhadraśhcha mahā-bāhuḥ śhaṅkhāndadhmuḥ pṛithak pṛithak",
+  "words": [
+   "drupadaḥ",
+   "draupadeyāḥ",
+   "cha",
+   "sarvaśhaḥ",
+   "pṛithivī-pate",
+   "saubhadraḥ",
+   "cha",
+   "mahā-bāhuḥ",
+   "śhaṅkhān",
+   "dadhmuḥ",
+   "pṛithak pṛithak"
+  ]
+ },
+ {
+  "id": "1.19",
+  "devanagari": "स घोषो धार्तराष्ट्राणां हृदयानि व्यदारयत्।\nनभश्च पृथिवीं चैव तुमुलो व्यनुनादयन्",
+  "iast": "sa ghoṣho dhārtarāṣhṭrāṇāṁ hṛidayāni vyadārayat\nnabhaśhcha pṛithivīṁ chaiva tumulo nunādayan",
+  "words": [
+   "saḥ",
+   "ghoṣhaḥ",
+   "dhārtarāṣhṭrāṇām",
+   "hṛidayāni",
+   "vyadārayat",
+   "nabhaḥ",
+   "cha",
+   "pṛithivīm",
+   "cha",
+   "eva",
+   "tumulaḥ",
+   "abhyanunādayan"
+  ]
+ },
+ {
+  "id": "1.20",
+  "devanagari": "अथ व्यवस्थितान् दृष्ट्वा धार्तराष्ट्रान्कपिध्वजः।\nप्रवृत्ते शस्त्रसंपाते धनुरुद्यम्य पाण्डवः",
+  "iast": "atha vyavasthitān dṛiṣhṭvā dhārtarāṣhṭrān kapi-dhwajaḥ\npravṛitte śhastra-sampāte dhanurudyamya pāṇḍavaḥ\nhṛiṣhīkeśhaṁ tadā vākyam idam āha mahī-pate",
+  "words": [
+   "atha",
+   "vyavasthitān",
+   "dṛiṣhṭvā",
+   "dhārtarāṣhṭrān",
+   "kapi-dwajaḥ",
+   "pravṛitte",
+   "śhastra-sampāte",
+   "dhanuḥ",
+   "udyamya",
+   "pāṇḍavaḥ",
+   "hṛiṣhīkeśham",
+   "tadā",
+   "vākyam",
+   "idam",
+   "āha",
+   "mahī-pate"
+  ]
+ },
+ {
+  "id": "1.21",
+  "devanagari": "अर्जुन उवाच\nहृषीकेशं तदा वाक्यमिदमाह महीपते।\nसेनयोरुभयोर्मध्ये रथं स्थापय मेऽच्युत",
+  "iast": "arjuna uvācha\nsenayor ubhayor madhye rathaṁ sthāpaya me ’chyuta",
+  "words": [
+   "arjunaḥ uvācha",
+   "senayoḥ",
+   "ubhayoḥ",
+   "madhye",
+   "ratham",
+   "sthāpaya",
+   "me",
+   "achyuta"
+  ]
+ },
+ {
+  "id": "1.22",
+  "devanagari": "यावदेतान्निरीक्षेऽहं योद्धुकामानवस्थितान्।\nकैर्मया सह योद्धव्यमस्मिन्रणसमुद्यमे",
+  "iast": "yāvadetān nirīkṣhe ’haṁ yoddhu-kāmān avasthitān\nkairmayā saha yoddhavyam asmin raṇa-samudyame",
+  "words": [
+   "yāvat",
+   "etān",
+   "nirīkṣhe",
+   "aham",
+   "yoddhu-kāmān",
+   "avasthitān",
+   "kaiḥ",
+   "mayā",
+   "saha",
+   "yoddhavyam",
+   "asmin",
+   "raṇa-samudyame"
+  ]
+ },
+ {
+  "id": "1.23",
+  "devanagari": "योत्स्यमानानवेक्षेऽहं य एतेऽत्र समागताः।\nधार्तराष्ट्रस्य दुर्बुद्धेर्युद्धे प्रियचिकीर्षवः",
+  "iast": "yotsyamānān avekṣhe ’haṁ ya ete ’tra samāgatāḥ\ndhārtarāṣhṭrasya durbuddher yuddhe priya-chikīrṣhavaḥ",
+  "words": [
+   "yotsyamānān",
+   "avekṣhe aham",
+   "ye",
+   "ete",
+   "atra",
+   "samāgatāḥ",
+   "dhārtarāṣhṭrasya",
+   "durbuddheḥ",
+   "yuddhe",
+   "priya-chikīrṣhavaḥ"
+  ]
+ },
+ {
+  "id": "1.24",
+  "devanagari": "संजय उवाच\nएवमुक्तो हृषीकेशो गुडाकेशेन भारत।\nसेनयोरुभयोर्मध्ये स्थापयित्वा रथोत्तमम्",
+  "iast": "sañjaya uvācha\nevam ukto hṛiṣhīkeśho guḍākeśhena bhārata\nsenayor ubhayor madhye sthāpayitvā rathottamam",
+  "words": [
+   "sañjayaḥ uvācha",
+   "evam",
+   "uktaḥ",
+   "hṛiṣhīkeśhaḥ",
+   "guḍākeśhena",
+   "bhārata",
+   "senayoḥ",
+   "ubhayoḥ",
+   "madhye",
+   "sthāpayitvā",
+   "ratha-uttamam"
+  ]
+ },
+ {
+  "id": "1.25",
+  "devanagari": "भीष्मद्रोणप्रमुखतः सर्वेषां च महीक्षिताम्।\nउवाच पार्थ पश्यैतान्समवेतान्कुरूनिति",
+  "iast": "bhīṣhma-droṇa-pramukhataḥ sarveṣhāṁ cha mahī-kṣhitām\nuvācha pārtha paśhyaitān samavetān kurūn iti",
+  "words": [
+   "bhīṣhma",
+   "droṇa",
+   "pramukhataḥ",
+   "sarveṣhām",
+   "cha",
+   "mahī-kṣhitām",
+   "uvācha",
+   "pārtha",
+   "paśhya",
+   "etān",
+   "samavetān",
+   "kurūn",
+   "iti"
+  ]
+ },
+ {
+  "id": "1.26",
+  "devanagari": "तत्रापश्यत्स्थितान्पार्थः पितृ़नथ पितामहान्।\nआचार्यान्मातुलान्भ्रातृ़न्पुत्रान्पौत्रान्सखींस्तथा",
+  "iast": "tatrāpaśhyat sthitān pārthaḥ pitṝīn atha pitāmahān\nāchāryān mātulān bhrātṝīn putrān pautrān sakhīṁs tathā\nśhvaśhurān suhṛidaśh chaiva senayor ubhayor api",
+  "words": [
+   "tatra",
+   "apaśhyat",
+   "sthitān",
+   "pārthaḥ",
+   "pitṝīn",
+   "atha",
+   "pitāmahān",
+   "āchāryān",
+   "mātulān",
+   "bhrātṝīn",
+   "putrān",
+   "pautrān",
+   "sakhīn",
+   "tathā",
+   "śhvaśhurān",
+   "suhṛidaḥ",
+   "cha",
+   "eva",
+   "senayoḥ",
+   "ubhayoḥ",
+   "api"
+  ]
+ },
+ {
+  "id": "1.27",
+  "devanagari": "श्वशुरान्सुहृदश्चैव सेनयोरुभयोरपि।\nतान्समीक्ष्य स कौन्तेयः सर्वान्बन्धूनवस्थितान्",
+  "iast": "tān samīkṣhya sa kaunteyaḥ sarvān bandhūn avasthitān\nkṛipayā parayāviṣhṭo viṣhīdann idam abravīt",
+  "words": [
+   "tān",
+   "samīkṣhya",
+   "saḥ",
+   "kaunteyaḥ",
+   "sarvān",
+   "bandhūn",
+   "avasthitān",
+   "kṛipayā",
+   "parayā",
+   "āviṣhṭaḥ",
+   "viṣhīdan",
+   "idam",
+   "abravīt"
+  ]
+ },
+ {
+  "id": "1.28",
+  "devanagari": "अर्जुन उवाच\nकृपया परयाऽऽविष्टो विषीदन्निदमब्रवीत्।\nदृष्ट्वेमं स्वजनं कृष्ण युयुत्सुं समुपस्थितम्",
+  "iast": "arjuna uvācha\ndṛiṣhṭvemaṁ sva-janaṁ kṛiṣhṇa yuyutsuṁ samupasthitam",
+  "words": [
+   "arjunaḥ uvācha",
+   "dṛiṣhṭvā",
+   "imam",
+   "sva-janam",
+   "kṛiṣhṇa",
+   "yuyutsum",
+   "samupasthitam"
+  ]
+ },
+ {
+  "id": "1.29",
+  "devanagari": "सीदन्ति मम गात्राणि मुखं च परिशुष्यति।\nवेपथुश्च शरीरे मे रोमहर्षश्च जायते",
+  "iast": "sīdanti mama gātrāṇi mukhaṁ cha pariśhuṣhyati\nvepathuśh cha śharīre me roma-harṣhaśh cha jāyate",
+  "words": [
+   "sīdanti",
+   "mama",
+   "gātrāṇi",
+   "mukham",
+   "cha",
+   "pariśhuṣhyati",
+   "cha",
+   "śharīre",
+   "me",
+   "roma-harṣhaḥ",
+   "cha",
+   "jāyate"
+  ]
+ },
+ {
+  "id": "1.30",
+  "devanagari": "गाण्डीवं स्रंसते हस्तात्त्वक्चैव परिदह्यते।\nन च शक्नोम्यवस्थातुं भ्रमतीव च मे मनः",
+  "iast": "gāṇḍīvaṁ sraṁsate hastāt tvak chaiva paridahyate\nna cha śhaknomy avasthātuṁ bhramatīva cha me manaḥ",
+  "words": [
+   "gāṇḍīvam",
+   "sraṁsate",
+   "hastāt",
+   "tvak",
+   "cha",
+   "eva",
+   "paridahyate",
+   "na",
+   "cha",
+   "śhaknomi",
+   "avasthātum",
+   "bhramati iva",
+   "cha",
+   "me",
+   "manaḥ"
+  ]
+ },
+ {
+  "id": "1.31",
+  "devanagari": "निमित्तानि च पश्यामि विपरीतानि केशव।\nन च श्रेयोऽनुपश्यामि हत्वा स्वजनमाहवे",
+  "iast": "nimittāni cha paśhyāmi viparītāni keśhava\nna cha śhreyo ’nupaśhyāmi hatvā sva-janam āhave",
+  "words": [
+   "nimittāni",
+   "cha",
+   "paśhyāmi",
+   "viparītāni",
+   "keśhava",
+   "na",
+   "cha",
+   "śhreyaḥ",
+   "anupaśhyāmi",
+   "hatvā",
+   "sva-janam",
+   "āhave"
+  ]
+ },
+ {
+  "id": "1.32",
+  "devanagari": "न काङ्क्षे विजयं कृष्ण न च राज्यं सुखानि च।\nकिं नो राज्येन गोविन्द किं भोगैर्जीवितेन वा",
+  "iast": "na kāṅkṣhe vijayaṁ kṛiṣhṇa na cha rājyaṁ sukhāni cha\nkiṁ no rājyena govinda kiṁ bhogair jīvitena vā",
+  "words": [
+   "na",
+   "kāṅkṣhe",
+   "vijayam",
+   "kṛiṣhṇa",
+   "na",
+   "cha",
+   "rājyam",
+   "sukhāni",
+   "cha",
+   "kim",
+   "naḥ",
+   "rājyena",
+   "govinda",
+   "kim",
+   "bhogaiḥ",
+   "jīvitena",
+   "vā"
+  ]
+ },
+ {
+  "id": "1.33",
+  "devanagari": "येषामर्थे काङ्क्षितं नो राज्यं भोगाः सुखानि च।\nत इमेऽवस्थिता युद्धे प्राणांस्त्यक्त्वा धनानि च",
+  "iast": "yeṣhām arthe kāṅkṣhitaṁ no rājyaṁ bhogāḥ sukhāni cha\nta ime ’vasthitā yuddhe prāṇāṁs tyaktvā dhanāni cha",
+  "words": [
+   "yeṣhām",
+   "arthe",
+   "kāṅkṣhitam",
+   "naḥ",
+   "rājyam",
+   "bhogāḥ",
+   "sukhāni",
+   "cha",
+   "te",
+   "ime",
+   "avasthitāḥ",
+   "yuddhe",
+   "prāṇān",
+   "tyaktvā",
+   "dhanāni",
+   "cha"
+  ]
+ },
+ {
+  "id": "1.34",
+  "devanagari": "आचार्याः पितरः पुत्रास्तथैव च पितामहाः।\nमातुलाः श्चशुराः पौत्राः श्यालाः सम्बन्धिनस्तथा",
+  "iast": "āchāryāḥ pitaraḥ putrās tathaiva cha pitāmahāḥ\nmātulāḥ śhvaśhurāḥ pautrāḥ śhyālāḥ sambandhinas tathā",
+  "words": [
+   "āchāryāḥ",
+   "pitaraḥ",
+   "putrāḥ",
+   "tathā",
+   "eva",
+   "cha",
+   "pitāmahāḥ",
+   "mātulāḥ",
+   "śhvaśhurāḥ",
+   "pautrāḥ",
+   "śhyālāḥ",
+   "sambandhinaḥ",
+   "tathā"
+  ]
+ },
+ {
+  "id": "1.35",
+  "devanagari": "एतान्न हन्तुमिच्छामि घ्नतोऽपि मधुसूदन।\nअपि त्रैलोक्यराज्यस्य हेतोः किं नु महीकृते",
+  "iast": "etān na hantum ichchhāmi ghnato ’pi madhusūdana\napi trailokya-rājyasya hetoḥ kiṁ nu mahī-kṛite",
+  "words": [
+   "etān",
+   "na",
+   "hantum",
+   "ichchhāmi",
+   "ghnataḥ",
+   "api",
+   "madhusūdana",
+   "api",
+   "trai-lokya-rājyasya",
+   "hetoḥ",
+   "kim nu",
+   "mahī-kṛite"
+  ]
+ },
+ {
+  "id": "1.36",
+  "devanagari": "निहत्य धार्तराष्ट्रान्नः का प्रीतिः स्याज्जनार्दन।\nपापमेवाश्रयेदस्मान्हत्वैतानाततायिनः",
+  "iast": "nihatya dhārtarāṣhṭrān naḥ kā prītiḥ syāj janārdana\npāpam evāśhrayed asmān hatvaitān ātatāyinaḥ",
+  "words": [
+   "nihatya",
+   "dhārtarāṣhṭrān",
+   "naḥ",
+   "kā",
+   "prītiḥ",
+   "syāt",
+   "janārdana",
+   "pāpam",
+   "eva",
+   "āśhrayet",
+   "asmān",
+   "hatvā",
+   "etān",
+   "ātatāyinaḥ"
+  ]
+ },
+ {
+  "id": "1.37",
+  "devanagari": "तस्मान्नार्हा वयं हन्तुं धार्तराष्ट्रान्स्वबान्धवान्।\nस्वजनं हि कथं हत्वा सुखिनः स्याम माधव",
+  "iast": "tasmān nārhā vayaṁ hantuṁ dhārtarāṣhṭrān sa-bāndhavān \nsva-janaṁ hi kathaṁ hatvā sukhinaḥ syāma mādhava",
+  "words": [
+   "tasmāt",
+   "na",
+   "arhāḥ",
+   "vayam",
+   "hantum",
+   "dhārtarāṣhṭrān",
+   "sva-bāndhavān",
+   "sva-janam",
+   "hi",
+   "katham",
+   "hatvā",
+   "sukhinaḥ",
+   "syāma",
+   "mādhava"
+  ]
+ },
+ {
+  "id": "1.38",
+  "devanagari": "यद्यप्येते न पश्यन्ति लोभोपहतचेतसः।\nकुलक्षयकृतं दोषं मित्रद्रोहे च पातकम्",
+  "iast": "yady apy ete na paśhyanti lobhopahata-chetasaḥ\nkula-kṣhaya-kṛitaṁ doṣhaṁ mitra-drohe cha pātakam",
+  "words": [
+   "yadi api",
+   "ete",
+   "na",
+   "paśhyanti",
+   "lobha",
+   "upahata",
+   "chetasaḥ",
+   "kula-kṣhaya-kṛitam",
+   "doṣham",
+   "mitra-drohe",
+   "cha",
+   "pātakam"
+  ]
+ },
+ {
+  "id": "1.39",
+  "devanagari": "कथं न ज्ञेयमस्माभिः पापादस्मान्निवर्तितुम्।\nकुलक्षयकृतं दोषं प्रपश्यद्भिर्जनार्दन",
+  "iast": "kathaṁ na jñeyam asmābhiḥ pāpād asmān nivartitum\nkula-kṣhaya-kṛitaṁ doṣhaṁ prapaśhyadbhir janārdana",
+  "words": [
+   "katham",
+   "na",
+   "jñeyam",
+   "asmābhiḥ",
+   "pāpāt",
+   "asmāt",
+   "nivartitum",
+   "kula-kṣhaya",
+   "kṛitam",
+   "doṣham",
+   "prapaśhyadbhiḥ",
+   "janārdana"
+  ]
+ },
+ {
+  "id": "1.40",
+  "devanagari": "कुलक्षये प्रणश्यन्ति कुलधर्माः सनातनाः।\nधर्मे नष्टे कुलं कृत्स्नमधर्मोऽभिभवत्युत",
+  "iast": "kula-kṣhaye praṇaśhyanti kula-dharmāḥ sanātanāḥ\ndharme naṣhṭe kulaṁ kṛitsnam adharmo ’bhibhavaty uta",
+  "words": [
+   "kula-kṣhaye",
+   "praṇaśhyanti",
+   "kula-dharmāḥ",
+   "sanātanāḥ",
+   "dharme",
+   "naṣhṭe",
+   "kulam",
+   "kṛitsnam",
+   "adharmaḥ",
+   "abhibhavati",
+   "uta"
+  ]
+ }
+]
