@@ -563,6 +563,9 @@ html[data-script="dev"] .kn-t { display: none !important; }
 }
 
 /* Mātṛkā Pīṭha — English / Kannada language switch */
+/* the English/Kannada wrapper spans pass their children straight through, so links inside a flex row
+   (theme sequence, chips, filter bars) still wrap one by one */
+span.l-en, span.l-kn { display: contents; }
 html:not([data-lang="kn"]) .l-kn { display: none !important; }
 html[data-lang="kn"] .l-en { display: none !important; }
 .l-kn[lang="kn"] { font-family: var(--kn); }
@@ -600,7 +603,8 @@ table.dates { width: 100%; border-collapse: collapse; font-size: 15px; }
 table.dates th, table.dates td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line, #3334); vertical-align: top; }
 table.dates th { font-weight: 600; }
 table.dates td:last-child { white-space: nowrap; }
-@media (max-width: 600px) { table.dates td:last-child { white-space: normal; } table.dates { font-size: 14px; } }
+.dates-wrap { overflow-x: auto; margin: 8px 0 10px; }
+@media (max-width: 600px) { table.dates td:last-child { white-space: normal; } table.dates { font-size: 14px; } table.dates th, table.dates td { padding: 6px 6px; } }
 /* English | ಕನ್ನಡ switch in the header of the Gītā pages */
 .bg-lang { flex: none; }
 .bg-lang button { padding: 4px 11px; font-size: 13px; }

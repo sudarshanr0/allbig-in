@@ -671,7 +671,7 @@ def build_static_pages():
 
       <h2 id="dates">Dates: the books came first, the websites later</h2>
       <p>The books were written and published first; the websites came later, to put them online free of charge.</p>
-      <div class="mp-tablewrap"><table class="dates">
+      <div class="dates-wrap"><table class="dates">
         <tr><th>Work</th><th>Form</th><th>Published</th></tr>
         <tr><td><em>Pañcāśat Pīṭha Rahasyam</em></td><td>Paperback, the author's transliteration into Kannada script</td><td>2024</td></tr>
         <tr><td><em>Vaamshii</em></td><td>Kindle e-book (Amazon)</td><td>12 December 2024</td></tr>
