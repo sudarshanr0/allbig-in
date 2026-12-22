@@ -14,7 +14,9 @@ and JSON-LD structured data. No dependencies — pure Python 3.
 Usage:  python3 build.py            (outputs to dist/)
         SITE_URL=https://allbig.in python3 build.py
 """
-import json, os, re, shutil, html, hashlib, unicodedata
+import json, os, re, shutil, html, hashlib, unicodedata, sys
+sys.path.insert(0, "tools/kn")
+from kn_script import gloss_kn   # a word of the word-by-word list in Kannada script (Kannada mode)
 
 DATA = "site/data"
 DIST = os.environ.get("DIST_DIR", "dist")
@@ -406,7 +408,7 @@ def build_verse(v):
     kv = vkn.get(vid) or {}
     trans = ""
     if tr.get("en"):
-        hi = (f'<details class="hi-details"><summary>हिन्दी अनुवाद — Swami Tejomayānanda</summary>'
+        hi = (f'<details class="hi-details"><summary><span lang="hi">हिन्दी अनुवाद</span> — Swami Tejomayānanda</summary>'
               f'<p class="hi-text" lang="hi">{esc(tr["hi"])}</p></details>') if tr.get("hi") else ""
         trans = f"""
     <div class="panel">
@@ -417,7 +419,8 @@ def build_verse(v):
     gloss = ""
     if v["gloss"]:
         kp = kv.get("pada") if len(kv.get("pada") or []) == len(v["gloss"]) else None
-        rows = "".join(f'<div class="gloss-row"><span class="gw">{esc(w)}</span><span class="gm">'
+        rows = "".join(f'<div class="gloss-row"><span class="gw"><span class="l-en">{esc(w)}</span>'
+                       f'<span class="l-kn" lang="sa-Knda">{esc(gloss_kn(w, v["devanagari"]))}</span></span><span class="gm">'
                        + (f'<span class="l-en">{esc(m)}</span><span class="l-kn" lang="kn">{esc(kp[i])}</span>' if kp else esc(m))
                        + '</span></div>' for i, (w, m) in enumerate(v["gloss"]))
         gloss = f"""
@@ -452,7 +455,7 @@ def build_verse(v):
     <div class="panel">
       <div class="panel-head"><h2>Mūla — the verse</h2><span class="from">Gita Press numbering</span></div>
       <div class="devanagari-full" lang="sa">{esc(v["devanagari"])}</div>
-      {f'<div class="iast" lang="sa-Latn">{esc(v["iast"])}</div>' if v["iast"] else ''}
+      {f'<div class="iast l-en" lang="sa-Latn">{esc(v["iast"])}</div>' if v["iast"] else ''}
       <div class="chips">{meter}{flag}</div>
     </div>
     {trans}
@@ -694,7 +697,7 @@ def build_static_pages():
         <li><strong>Prepared by Claude:</strong> the verse pages, from the open sources credited above; and, from the author's files, the Kannada text of <em>Pañcāśat Pīṭha Rahasyam</em>, recovered from its PDF and proofread, and its new Kannada and Devanagari PDF editions. The author settled every doubtful reading.</li>
         <li><strong>Drafted by Claude:</strong> the essays of <a href="/get-real/">Get Real</a> and the choice of verses under each, and the introductory texts — “Why Advaita?”, “About the name” and the Mātṛkā Pīṭha's “Why read”.</li>
         <li><strong>Reviewed:</strong> the author read and approved everything Claude drafted before it went live.</li>
-        <li><strong>In Kannada (December 2026):</strong> the English | ಕನ್ನಡ switch, and all the Kannada text of these pages, were drafted by Claude at the author's request and are being reviewed by the author. The Kannada meaning of each verse and of each word is a fresh rendering made directly from the Sanskrit, following Śaṅkara's reading; it is not a translation of Swami Gambhīrānanda's English, which stays as it is in English mode.</li>
+        <li><strong>In Kannada (December 2026):</strong> the English | ಕನ್ನಡ switch, and all the Kannada text of these pages, were drafted by Claude at the author's request and are being reviewed by the author. The Kannada meaning of each verse and of each word is a fresh rendering made directly from the Sanskrit, following Śaṅkara's reading; it is not a translation of Swami Gambhīrānanda's English, which stays as it is in English mode. In Kannada mode the ślokas themselves — the mūla, the Vaamshii splits and the words of the word-by-word list — are shown in Kannada script, converted letter for letter from the Devanagari (and the IAST) by a small program Claude wrote and checked word by word against each verse.</li>
       </ul>
       <p>If you find a mistake anywhere, please <a href="mailto:samskrta.nandini10@gmail.com">write in</a>; it will be corrected.</p>
       <p style="text-align:center;color:var(--muted)"><em>Śrī Kṛṣṇārpaṇam astu.</em></p>
@@ -1656,11 +1659,14 @@ def main():
     for i, b in enumerate(getreal): build_getreal_bucket(b, i)
     for v in verses: build_verse(v)
     # Kannada for the Gītā pages: wrap each English passage that has a Kannada version in site/data/kn/ui.json
-    import sys; sys.path.insert(0, "tools/kn")
     from kn_i18n import apply_dir
     kf, ku = (0, 0) if os.environ.get("KN_OFF") else apply_dir(DIST, f"{DATA}/kn/ui.json")
+    # ... then the Saṃskṛta in Kannada script: each Devanagari śloka, line or letter gets a Kannada-script twin
+    import kn_script
+    sf, su = (0, 0) if os.environ.get("KN_OFF") else kn_script.apply_dir(DIST)
     n = sum(len(fs) for _, _, fs in os.walk(DIST))
-    print(f"built {n} files -> {DIST}/  (site url: {SITE}); Kannada added to {ku} passages on {kf} pages")
+    print(f"built {n} files -> {DIST}/  (site url: {SITE}); Kannada added to {ku} passages on {kf} pages; "
+          f"Kannada script to {su} Saṃskṛta passages on {sf} pages")
 
 if __name__ == "__main__":
     main()

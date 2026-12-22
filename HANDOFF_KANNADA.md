@@ -1,5 +1,26 @@
 # HANDOFF: fresh Kannada verse meanings on allbig.in
 
+**Update 2026-12-22: the ślokas in Kannada script.** In Kannada mode all the Saṃskṛta is now in Kannada script:
+the mūla, the Vaamshii splits, speakers, verse numbers (೪೭), the first lines in every list, the letters of the
+verse index, the home page's Devanagari labels. The word-by-word list is converted from its IAST. The IAST line
+is hidden in Kannada mode; English mode keeps Devanagari and IAST.
+- **Code:** `tools/kn/kn_script.py`, run by `build.py` after `kn_i18n.py`. README → "The ślokas in Kannada script".
+- **Check:** `python3 tools/kn/check_script.py` (and `--strict`). Every word of every word list is found in its verse.
+- **Source slips found and fixed** by `tools/kn/fix_text_slips.py`, which lists each one:
+  - Devanagari:
+    - ि typed before its cluster in 26 places (निश्िचतं), which showed as a broken letter in English mode too;
+    - श्रृ for शृ in 13 places;
+    - 1.34 श्चशुराः, 2.33 चैत्, 11.54 दृष्टुं;
+    - 5.8 श्रृणवन्.
+  - 5.8 carried all of 5.9 in its IAST, word list and Kannada pada. These were cut back; the artha stays,
+    since 5.8–9 is one sentence.
+  - IAST: 10.33 had a stray Devanagari line; 11.19 was Devanagari and is now written in IAST.
+  - Word lists: 19 wrong words, e.g. 10.3 "verseyaḥ" → yaḥ and 10.7 avikalpena → avikampena.
+- **Status:** built and checked locally. No overflow at 360px in either mode on all 700 verse pages and the list
+  pages. Committed and pushed (deployed) on 22 Dec 2026, on the author's "deploy now".
+- **For the author:** Vaamshii writes a short ॆ in 11.10 (अनॆक) and a short ॊ in 5.8 (करॊमी). In Kannada these
+  show as ಅನೆಕ and ಕರೊಮೀ. They are probably typos for े and ो, but were left as in the book.
+
 **Update 2026-12-21 (afternoon): finished.** All 700 verses are done. v09's last 10 verses (10.19–10.28) were written by hand.
 - Kannada: `site/data/kn/verses.json`.
 - The spills were fixed by `tools/kn/fix_verse_spills.py`: iast and gloss now match the Devanagari, and the affected Kannada meanings were rewritten.

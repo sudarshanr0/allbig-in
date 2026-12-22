@@ -570,6 +570,10 @@ html:not([data-lang="kn"]) .l-kn { display: none !important; }
 html[data-lang="kn"] .l-en { display: none !important; }
 .l-kn[lang="kn"] { font-family: var(--kn); }
 p.l-kn, li.l-kn, h2.l-kn, h3.l-kn, div.l-kn { line-height: 1.8; }
+/* Gītā pages in Kannada mode: the Saṃskṛta in Kannada script (tools/kn/kn_script.py); upright, not italic */
+.gw .l-kn { font-style: normal; }
+/* a sandhi chain longer than a phone line, with no avagraha to break at, may wrap anywhere rather than spill */
+.devanagari-full .l-kn, .paada .l-kn, .dev-snippet .l-kn, .speaker .l-kn { overflow-wrap: anywhere; }
 .mp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 14px; }
 .mp-tools .mp-tl { font-family: var(--ui); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .mp-tools .mp-tl .l-kn { text-transform: none; letter-spacing: 0; font-size: 13px; }

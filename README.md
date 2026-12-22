@@ -258,9 +258,35 @@ item, button, link …), looks it up in **`site/data/kn/ui.json`**, and when the
 (`html[data-lang="kn"]`). Numbers in a passage are placeholders `[[0]]`, `[[1]]` …, so "verse 12" and
 "verse 47" share one entry.
 
-**Left in English on purpose:** Devanagari and IAST verses, the Hindi, Swami Gambhīrānanda's
-translation (`.trans-en`) and the word-by-word glosses (`.gloss`), which are other people's work;
-Sanskrit words with diacritics stay as written (the author's rule). Search looks in English and IAST only.
+**Left as they are on purpose:** the Hindi, and Swami Gambhīrānanda's English translation
+(`.trans-en`), which is other people's work. Sanskrit words with diacritics inside the English text stay
+as written (the author's rule). Search looks in English and IAST only.
+
+**The meaning of each verse and of each word (ಅರ್ಥ, ಪದಶಃ ಅರ್ಥ)** in Kannada mode is a fresh Kannada
+rendering made directly from the Sanskrit, not a translation of Gambhīrānanda's English. It is kept in
+**`site/data/kn/verses.json`** as `{"2.47": {"artha": "…", "pada": ["…", …]}}`, with one `pada` item for
+each word of the verse's word list (`gloss` in `site/data/verses.json`); a list of a different length falls
+back to English. How it was written: `tools/kn/VERSE_STYLE.md`; checker: `tools/kn/check_verses.py`.
+
+**The ślokas in Kannada script (22 Dec 2026).** In Kannada mode the Saṃskṛta itself is shown in Kannada
+script: the mūla, the Vaamshii splits, speakers and verse numbers (೪೭), the first lines in every list,
+letters and names; the IAST line is hidden (English mode keeps Devanagari and IAST). This is done at
+the end of the build by **`tools/kn/kn_script.py`**, after `kn_i18n.py`:
+- every piece of Devanagari outside the two language layers gets a twin,
+  `<span class="l-en">धर्म</span><span class="l-kn" lang="sa-Knda">ಧರ್ಮ</span>`; Devanagari inside the
+  Kannada layer is converted in place; Hindi (`lang="hi"`), the ॐ of the logo (`.om`) and anything marked
+  `class="no-ks"` are left alone;
+- Devanagari → Kannada is letter for letter (Kannada = Devanagari + 0x380), with ॐ → ಓಂ and the dandas
+  । ॥ kept (they belong to both scripts);
+- the words of the word-by-word list are converted from their IAST in `build.py` (`gloss_kn`), which
+  also mends the dataset's habits (n before ś/s/h is the anusvāra, ś + t is ष्ट …) and spells a nasal as
+  the verse above it does (ಅಹಂಕಾರ / ಅಹಙ್ಕಾರ);
+- a line break may fall after an avagraha (ಽ), so long sandhi chains fit on a phone.
+
+Check it after changing the data: `python3 tools/kn/check_script.py` (every word of every word list must
+be found in its own verse; `--strict` also checks the first akṣara). Slips this check found in the source
+text (the vowel sign ि typed before its cluster, श्रृ for शृ, wrong words in the word lists) were fixed
+in the data by `tools/kn/fix_text_slips.py`, which lists each one.
 
 **To correct a translation:** edit its value in `site/data/kn/ui.json` (the key is the English), then
 `python3 build.py` and push. An empty value leaves that passage in English.
