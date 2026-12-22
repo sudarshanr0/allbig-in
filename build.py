@@ -17,6 +17,7 @@ Usage:  python3 build.py            (outputs to dist/)
 import json, os, re, shutil, html, hashlib, unicodedata, sys
 sys.path.insert(0, "tools/kn")
 from kn_script import gloss_kn   # a word of the word-by-word list in Kannada script (Kannada mode)
+from kn_iast import label_to_kn  # a Saṃskṛta label (a meter name) in Kannada script (Kannada mode)
 
 DATA = "site/data"
 DIST = os.environ.get("DIST_DIR", "dist")
@@ -348,6 +349,10 @@ def build_home():
         desc="All 700 verses of the Bhagavad Gītā in three lenses: Vaamshii pronunciation splits with chandas, 30 thematic threads, and the Q&A with KnA commentary. Free.",
         body=body, jsonld=jsonld))
 
+def kn_label(s):
+    """A Saṃskṛta label written in IAST (a meter name): IAST in English mode, Kannada script in Kannada mode."""
+    return f'<span class="l-en">{esc(s)}</span><span class="l-kn" lang="sa-Knda">{esc(label_to_kn(s))}</span>'
+
 def build_chapters_index():
     rows = "".join(
         f'<a class="chaptile" href="/chapter/{c["n"]}/"><div class="n">Adhyāya {c["n"]}</div>'
@@ -366,7 +371,7 @@ def build_chapter(c):
         if v["qnaIds"]:
             badges += '<span class="dot q" title="has commentary"></span>'
         if v["vaamshii"]["chandas"] != "Anuṣṭubh":
-            badges += f'<span class="chip meter" style="font-size:11px;padding:2px 8px">{esc(v["vaamshii"]["chandas"].split(" ")[0])}</span>'
+            badges += f'<span class="chip meter" style="font-size:11px;padding:2px 8px">{kn_label(v["vaamshii"]["chandas"].split(" ")[0])}</span>'
         rows.append(f'<a class="chap-verse-row" href="/verse/{v["id"]}/"><span class="vid">{v["id"]}</span>'
                     f'<span class="dev-snippet">{esc(snippet(v))}</span><span class="row-badges">{badges}</span></a>')
     prev = f'<a href="/chapter/{n-1}/">← Adhyāya {n-1}</a>' if n > 1 else ""
@@ -438,7 +443,7 @@ def build_verse(v):
                  f'<div class="note">The verse itself, in Swami Gambhīrānanda\'s rendering, is the answer. For reasoned solutions to knotty verses, browse <a href="/qna/">the Q&amp;A index</a>.</div></div>')
     else:
         qhtml = (f'<p class="empty-note">Browse <a href="/qna/">the full Q&amp;A index</a> or read this adhyāya\'s <a href="/chapter/{v["chapter"]}/">overview</a>.</p>')
-    meter = f'<span class="chip meter">{esc(v["vaamshii"]["chandas"])}</span>'
+    meter = f'<span class="chip meter">{kn_label(v["vaamshii"]["chandas"])}</span>'
     flag = ('<span class="chip flagged" title="The original text itself transgresses prosody or Paninian grammar here">(!!) irregular in source</span>'
             if v["vaamshii"]["prosodyFlag"] else "")
     speaker = f'<div class="speaker">{esc(v["vaamshii"]["speaker"])}</div>' if v["vaamshii"]["speaker"] else ""
@@ -697,7 +702,7 @@ def build_static_pages():
         <li><strong>Prepared by Claude:</strong> the verse pages, from the open sources credited above; and, from the author's files, the Kannada text of <em>Pañcāśat Pīṭha Rahasyam</em>, recovered from its PDF and proofread, and its new Kannada and Devanagari PDF editions. The author settled every doubtful reading.</li>
         <li><strong>Drafted by Claude:</strong> the essays of <a href="/get-real/">Get Real</a> and the choice of verses under each, and the introductory texts — “Why Advaita?”, “About the name” and the Mātṛkā Pīṭha's “Why read”.</li>
         <li><strong>Reviewed:</strong> the author read and approved everything Claude drafted before it went live.</li>
-        <li><strong>In Kannada (December 2026):</strong> the English | ಕನ್ನಡ switch, and all the Kannada text of these pages, were drafted by Claude at the author's request and are being reviewed by the author. The Kannada meaning of each verse and of each word is a fresh rendering made directly from the Sanskrit, following Śaṅkara's reading; it is not a translation of Swami Gambhīrānanda's English, which stays as it is in English mode. In Kannada mode the ślokas themselves — the mūla, the Vaamshii splits and the words of the word-by-word list — are shown in Kannada script, converted letter for letter from the Devanagari (and the IAST) by a small program Claude wrote and checked word by word against each verse.</li>
+        <li><strong>In Kannada (December 2026):</strong> the English | ಕನ್ನಡ switch, and all the Kannada text of these pages, were drafted by Claude at the author's request and are being reviewed by the author. The Kannada meaning of each verse and of each word is a fresh rendering made directly from the Sanskrit, following Śaṅkara's reading; it is not a translation of Swami Gambhīrānanda's English, which stays as it is in English mode. In Kannada mode the ślokas themselves — the mūla, the Vaamshii splits and the words of the word-by-word list — are shown in Kannada script, converted letter for letter from the Devanagari (and the IAST) by a small program Claude wrote and checked word by word against each verse; and every Saṃskṛta word inside the Kannada text is in Kannada script too (since 22 December 2026, at the author's request).</li>
       </ul>
       <p>If you find a mistake anywhere, please <a href="mailto:samskrta.nandini10@gmail.com">write in</a>; it will be corrected.</p>
       <p style="text-align:center;color:var(--muted)"><em>Śrī Kṛṣṇārpaṇam astu.</em></p>
@@ -806,14 +811,20 @@ def build_buy():
         body=body, active="buy"))
 
 def build_search():
+    try:
+        kn_ui = json.load(open(f"{DATA}/kn/ui.json", encoding="utf-8"))
+    except (OSError, ValueError):
+        kn_ui = {}
+    knname = lambda n: kn_ui.get(n) or kn_ui.get(esc(n)) or ""
     # compact index the search page fetches — full text (not truncated), so a
     # word anywhere in a translation, gloss or essay is actually findable.
     idx = {
         "verses": [[v["id"], v["iast"] or "", (v.get("translation") or {}).get("en") or "",
                     " ".join(f"{w} — {m}" for w, m in (v.get("gloss") or []))] for v in verses],
         "qna": [[q["verseIds"][0], q["refRaw"], q["question"], q["answer"]] for q in qna],
-        "themes": [[t["code"], t["name"], len(t["verseIds"]), t["essay"]] for t in themes],
-        "getreal": [[b["code"], b["name"], len(b["verseIds"]), b["tag"] + " " + b["essay"]] for b in getreal],
+        # the 5th field: the name in Kannada (from site/data/kn/ui.json), shown in Kannada mode and searchable
+        "themes": [[t["code"], t["name"], len(t["verseIds"]), t["essay"], knname(t["name"])] for t in themes],
+        "getreal": [[b["code"], b["name"], len(b["verseIds"]), b["tag"] + " " + b["essay"], knname(b["name"])] for b in getreal],
     }
     write("search-index.json", json.dumps(idx, ensure_ascii=False))
     body = """
@@ -832,8 +843,9 @@ def build_search():
       var matchAll=function(hay){var fh=fold(hay);return tokens.every(function(t){return fh.indexOf(t)>-1;});};
       var d=await fetch("/search-index.json").then(function(r){return r.json();});
       var out=[];
-      d.themes.forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">'+B('Theme','ವಿಷಯ')+'</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+B(t[2]+' verses',t[2]+' ಶ್ಲೋಕಗಳು')+'</a></div>');});
-      (d.getreal||[]).forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">'+B('Get Real','ಜೀವನದಲ್ಲಿ ಗೀತೆ')+'</span><a class="hit" href="/real/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+B(t[2]+' verses',t[2]+' ಶ್ಲೋಕಗಳು')+'</a></div>');});
+      var N=function(t){return t[4]?B(t[1],t[4]):t[1];};
+      d.themes.forEach(function(t){if(matchAll(t[1]+" "+t[3]+" "+(t[4]||"")))out.push('<div class="result"><span class="where">'+B('Theme','ವಿಷಯ')+'</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+N(t)+'</strong> — '+B(t[2]+' verses',t[2]+' ಶ್ಲೋಕಗಳು')+'</a></div>');});
+      (d.getreal||[]).forEach(function(t){if(matchAll(t[1]+" "+t[3]+" "+(t[4]||"")))out.push('<div class="result"><span class="where">'+B('Get Real','ಜೀವನದಲ್ಲಿ ಗೀತೆ')+'</span><a class="hit" href="/real/'+t[0]+'/"><strong>'+N(t)+'</strong> — '+B(t[2]+' verses',t[2]+' ಶ್ಲೋಕಗಳು')+'</a></div>');});
       var qh=0;d.qna.forEach(function(x){if(qh<40&&matchAll(x[2]+" "+x[3])){qh++;out.push('<div class="result"><span class="where">'+B('Q&amp;A','ಪ್ರಶ್ನೋತ್ತರ')+' · '+x[1]+'</span><a class="hit" href="/verse/'+x[0]+'/"><strong>'+x[2]+'</strong></a></div>');}});
       var vh=0;d.verses.forEach(function(v){if(vh<40&&matchAll(v[1]+" "+v[2]+" "+v[3])){vh++;
         var snippet=v[2]?(v[2].length>140?v[2].slice(0,140)+"…":v[2]):v[1].slice(0,80);
@@ -906,7 +918,7 @@ def build_chandas():
             cur = v["chapter"]
             rows += f'<div class="section-label">Adhyāya {cur} — {esc(cmap[cur]["sanskrit"])}</div>'
         kk = kinds(v)
-        chips = "".join(f'<span class="chip meter" style="font-size:11px;padding:2px 8px">{esc(v["vaamshii"]["chandas"])}</span>' if v["vaamshii"]["chandas"]!="Anuṣṭubh" else "" for _ in [0])
+        chips = "".join(f'<span class="chip meter" style="font-size:11px;padding:2px 8px">{kn_label(v["vaamshii"]["chandas"])}</span>' if v["vaamshii"]["chandas"]!="Anuṣṭubh" else "" for _ in [0])
         flagchip = '<span class="chip flagged" style="font-size:11px;padding:2px 8px">(!!)</span>' if v["vaamshii"]["prosodyFlag"] else ""
         rows += (f'<a class="chap-verse-row" data-kinds="{esc(",".join(kk))}" href="/verse/{v["id"]}/">'
                  f'<span class="vid">{v["id"]}</span>'
@@ -1048,14 +1060,25 @@ def build_reading_room():
         return "\n".join(f"<p>{_html.escape(para)}</p>" for para in paras)
 
     def gloss(raw):
+        # one entry per "Term — meaning (refs)." (also those without verse references, which used to run on);
+        # Kannada mode shows the term in Kannada script and the meaning in Kannada (site/data/kn/glossary.json)
+        kn = {}
+        if os.path.exists(f"{DATA}/kn/glossary.json"):
+            kn = {k: v for k, v in json.load(open(f"{DATA}/kn/glossary.json", encoding="utf-8")).items() if not k.startswith("_")}
         rows = []
-        entries = _re.split(r"(?<=\))\. (?=[A-Z\u0100-\u017F])", raw)
+        entries = _re.split(r"(?<=\.) (?=[A-Z\u0100-\u017F\u1E00-\u1EFF][^.\u2014]{0,40} \u2014 )", raw)
         for e in entries:
             e = e.strip().rstrip(".")
             if " \u2014 " in e:
                 term, rest = e.split(" \u2014 ", 1)
+                term = term.strip()
                 defn = _re.sub(r"\s*\([\d.,\s\u2013-]+\)\s*$","",rest).strip()
-                rows.append(f'<div class="gloss-row"><span class="gw" lang="sa-Latn">{_html.escape(term.strip())}</span><span class="gm">{_html.escape(defn)}</span></div>')
+                k_term, k_defn = kn.get(term, (None, None))
+                tw = (f'<span class="l-en" lang="sa-Latn">{_html.escape(term)}</span><span class="l-kn" lang="sa-Knda">{_html.escape(k_term)}</span>'
+                      if k_term else _html.escape(term))
+                tm = (f'<span class="l-en">{_html.escape(defn)}</span><span class="l-kn" lang="kn">{_html.escape(k_defn)}</span>'
+                      if k_defn else _html.escape(defn))
+                rows.append(f'<div class="gloss-row"><span class="gw">{tw}</span><span class="gm">{tm}</span></div>')
         return "\n".join(rows)
 
     body = f"""

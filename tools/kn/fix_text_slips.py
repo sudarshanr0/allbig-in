@@ -9,6 +9,7 @@
     verse stays: 5.8-9 are one sentence, and Gambhīrānanda's English (and the Kannada) render them together.
   * 10.33: the IAST began with a stray Devanagari line. 11.19: the IAST was a Devanagari half-line; it is written.
   * Word lists (IAST): wrong words, each checked against the verse.
+  * Vaamshii: अनॆक (11.10) and करॊमी (5.8) had a short e / short o sign; the author confirmed अनेक, करोमी.
 
 Run once: python3 tools/kn/fix_text_slips.py   (it checks before each change, so a second run changes nothing).
 Written by Claude (Anthropic)."""
@@ -84,6 +85,13 @@ for vid, old, new in WORDS:
         if g[0] == old:
             g[0] = new
             log.append(f"{vid}: {old} -> {new}")
+
+# 5. Vaamshii: a short e / short o sign where the long one is meant (the author confirmed, 22 Dec 2026)
+for vid, old, new in [("11.10", "अन" + chr(0x946) + "क", "अनेक"), ("5.8", "कर" + chr(0x94A) + "मी", "करोमी")]:
+    lines = idx[vid]["vaamshii"]["splitLines"]
+    if any(old in l for l in lines):
+        idx[vid]["vaamshii"]["splitLines"] = [l.replace(old, new) for l in lines]
+        log.append(f"{vid}: Vaamshii {new}")
 
 open(VP, "w", encoding="utf-8").write(json.dumps(V, ensure_ascii=False))          # the files' own layout
 open(KP, "w", encoding="utf-8").write(json.dumps(K, ensure_ascii=False, indent=1))

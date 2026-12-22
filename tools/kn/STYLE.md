@@ -17,15 +17,37 @@ calque of the English, and not stiff. Keep the author's tone: warm, direct, some
 - HTML entities such as `&amp;`, `&#x27;`: keep them as entities (or write the plain character `'`).
 - Anything in Devanagari, and anything inside `<span lang="sa...">`: unchanged.
 
-## Sanskrit words
-- Words written in IAST with diacritics (Kṛṣṇa, Arjuna's *viṣāda*, Sāṅkhya Yogaḥ, ātman, saṅkalpa, Adhyāya, Mātṛkā,
-  Śaṅkara-bhāṣya): **leave them exactly as written, in roman letters with their diacritics.** This is the author's
-  rule. Chapter names (… Yogaḥ) and theme names that are Sanskrit (Jñāna, Karman, Bhakti …) stay as they are.
-- The same applies to names of people written with diacritics (Swami Gambhīrānanda, Ādi Śaṅkarācārya).
-- Common names written in plain English spelling (Arjuna, Krishna, Gita, Bhagavad Gita, Duryodhana) are written in
-  Kannada script: ಅರ್ಜುನ, ಕೃಷ್ಣ, ಗೀತೆ, ಭಗವದ್ಗೀತೆ, ದುರ್ಯೋಧನ.
-- Book titles stay in English and italic: *Vaamshii*, *The Thematic Companion to the Bhagavad Gītā*, *Q&A with KnA*,
-  *Nava Vaibhavam*. Site names stay: allbig.in, nv.allbig.in.
+## Sanskrit words: in Kannada script (the author's decision, 22 Dec 2026)
+Until 22 Dec 2026 the rule was to leave IAST words in roman letters. Now **every Saṃskṛta word written in roman
+letters (with or without diacritics) is written in Kannada script**, in the form a good Kannada book uses.
+`tools/kn/kn_iast.py` gives a letter-for-letter spelling of any word (`iast_word_to_kn`) and finds the roman
+words still left in a passage (`roman_words`).
+
+1. **Inside a Kannada sentence** (a name or a term), use the natural Kannada form, joined to its Kannada ending:
+   Kṛṣṇaನನ್ನು → ಕೃಷ್ಣನನ್ನು; guṇaಗಳು → ಗುಣಗಳು; Prakṛtiಯ → ಪ್ರಕೃತಿಯ; Gītā → ಗೀತೆ, Gītā-ಯ / Gītāದ → ಗೀತೆಯ;
+   Bhagavad Gītā → ಭಗವದ್ಗೀತೆ; Māyā → ಮಾಯೆ (Māyāಳ → ಮಾಯೆಯ); śraddhā → ಶ್ರದ್ಧೆ; ātman → ಆತ್ಮ; Brahman → ಬ್ರಹ್ಮ
+   (Brahmā, the creator, → ಬ್ರಹ್ಮದೇವ where the two could be confused); rajas, tamas, manas, tapas → ರಜಸ್ಸು,
+   ತಮಸ್ಸು, ಮನಸ್ಸು, ತಪಸ್ಸು; Yogin → ಯೋಗಿ; Upaniṣad → ಉಪನಿಷತ್ತು (ಉಪನಿಷತ್ತುಗಳು, ಉಪನಿಷತ್ತಿನ); English plurals
+   become Kannada ones (guṇas → ಗುಣಗಳು, devas → ದೇವತೆಗಳು); a roman word joined to a Kannada one takes its sandhi
+   (Brahman-ಆನಂದ → ಬ್ರಹ್ಮಾನಂದ). Śrī Kṛṣṇa → ಶ್ರೀಕೃಷ್ಣ.
+2. **A nasal before a consonant of its own group is the anusvāra**, as Kannada writes it: ಶಂಕರ, ಗಂಭೀರಾನಂದ, ಸಾಂಖ್ಯ,
+   ಸಂಜಯ, ಸಂನ್ಯಾಸ (`iast_word_to_kn` already does this).
+3. **Quoted Saṃskṛta** (a phrase or line from a text, a word cited as a word, usually in `<em>` or quotation
+   marks): letter for letter, with its own endings: vāsudevaḥ sarvam iti → ವಾಸುದೇವಃ ಸರ್ವಮ್ ಇತಿ; priyo’si →
+   ಪ್ರಿಯೋಽಸಿ (’ is ಽ). A compound's hyphen goes where the next member begins with a consonant (sarva-bhūta →
+   ಸರ್ವಭೂತ).
+4. **People:** ಸ್ವಾಮಿ ಗಂಭೀರಾನಂದ, ಸ್ವಾಮಿ ತೇಜೋಮಯಾನಂದ, ಸ್ವಾಮಿ ಚಿನ್ಮಯಾನಂದ, ಆದಿ ಶಂಕರಾಚಾರ್ಯ, ಜ್ಞಾನೇಶ್ವರ, ಪಾಣಿನಿ.
+5. **Titles:** Saṃskṛta titles in Kannada script: ವಾಂಶೀ (*Vaamshii*), ನವವೈಭವಮ್ (*Nava Vaibhavam*), ಪಞ್ಚಾಶತ್ ಪೀಠ
+   ರಹಸ್ಯಮ್ (*Pañcāśat Pīṭha Rahasyam*, the book's own spelling), chapter names (ಸಾಂಖ್ಯ ಯೋಗಃ), theme names, meter
+   names (ಅನುಷ್ಟುಭ್, ತ್ರಿಷ್ಟುಭ್, ಇಂದ್ರವಜ್ರಾ, ಉಪೇಂದ್ರವಜ್ರಾ, ಶಾಲಿನೀ). English titles stay as they are: *Q&A with
+   KnA*, *The Thematic Companion to the Bhagavad Gītā*, *Lalleshwari Vaaks*, *Musings of a Musical Mind*.
+6. **Stays in roman letters:** English words and names (PDF, IAST, YouTube, Claude, Anthropic, Google …), site names
+   and addresses (allbig.in, URLs, e-mail), brands (Samskrta Nandini, Clever Fox Publishing), Latin (*Ficus
+   religiosa*), single letters used as symbols (the meter codes I u s, the sounds p ph k kh in the Vaamshii note),
+   and roman spellings that are themselves the subject: search examples (*krsna* finds kṛṣṇa) and the examples in
+   the note on IAST (ā, ī, ū; Kṛṣṇa, Śaṅkara).
+7. Common names already in English spelling (Arjuna, Krishna, Gita, Duryodhana) are written in Kannada script too:
+   ಅರ್ಜುನ, ಕೃಷ್ಣ, ಗೀತೆ, ದುರ್ಯೋಧನ. Site names stay: allbig.in, nv.allbig.in.
 
 ## Fixed words (use these every time)
 | English | Kannada |

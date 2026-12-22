@@ -1,5 +1,46 @@
 # HANDOFF: fresh Kannada verse meanings on allbig.in
 
+**Update 2026-12-22 (evening): every Saṃskṛta word in the Kannada text in Kannada script.** This was the author's
+decision, replacing the old rule of leaving IAST in roman letters (tools/kn/STYLE.md, "Sanskrit words"). In
+Kannada mode, roman letters are now left only in:
+- English titles (*Q&A with KnA*, the full English book titles on the About page);
+- the note on IAST and the search tips, which are about roman spelling itself;
+- brands, addresses and English words.
+
+- **What changed:**
+  - **880 Kannada passages in ui.json**, in 11 batches. Each passed `tools/kn/check_iast.py` and was written with
+    `--apply`. Inside a sentence words take natural forms (ಕೃಷ್ಣನನ್ನು, ಗೀತೆಯ, ಮಾಯೆಯ, ಗುಣಗಳು); quotations are
+    letter for letter.
+  - **Labels:** 162 labels (chapter, theme and meter names, ವಾಂಶೀ, ಪದಾರ್ಥ). The meter chips are made bilingual
+    in build.py (`kn_label`).
+  - **Search:** theme names in search results are shown and searchable in Kannada.
+  - **Reading Room glossary:** now Kannada too (`site/data/kn/glossary.json`). Its parser now splits every entry;
+    before, entries without a verse reference ran into the previous one, in both languages.
+  - **Clean-up:** seams the batches could not reach were fixed by `tools/kn/tidy_iast.py`.
+  - **CSS:** no fake italics for Kannada in `<em>`.
+  - **Vaamshii:** अनेक (11.10) and करोमी (5.8), as the author confirmed (fix_text_slips.py).
+- **Status:** checked as below; committed and pushed (deployed) on 22 Dec 2026, on the author's "deploy now".
+  - Every built page was scanned in Kannada mode: only the roman text listed above is left.
+  - No page overflows at 360px.
+- **House decisions:**
+  - Brahman → ಬ್ರಹ್ಮ, neuter (ಬ್ರಹ್ಮದ, ಬ್ರಹ್ಮವನ್ನು). Brahmā → ಬ್ರಹ್ಮ, or ಬ್ರಹ್ಮದೇವ where the two could be confused.
+  - Gītā → ಗೀತೆ; ಗೀತಾ only at the start of a compound.
+  - A nasal before its own group is written as the anusvāra (ಶಂಕರ, ಗಂಭೀರಾನಂದ).
+  - The theme Aham → ಅಹಮ್ (ಮಾಂ-ಶ್ಲೋಕಗಳು).
+  - Two question titles whose sense lay in roman capitals are glossed:
+    - ಬ್ರಹ್ಮ (ಪರಮತತ್ತ್ವ) ಮತ್ತು ಬ್ರಹ್ಮ (ವೇದ);
+    - ಆತ್ಮ (ತಾನು), ಆತ್ಮ (ಜೀವ) ಮತ್ತು ಆತ್ಮ (ಪರಮಾತ್ಮ).
+- **For the author's review:**
+  - **Citations in the Q&A that do not match the verse, in English too:**
+    - the answer cites "trividhā brahmaṇaḥ niḥśabdaḥ", but 17.23 reads nirdeśo brahmaṇas trividhaḥ smṛtaḥ;
+    - "mayy eva niveśayasva" is cited, but 12.8 has niveśaya, and "you shall live in Me" is nivasiṣyasi mayy eva;
+    - one answer says "five Sanskrit words" for a three-word quotation.
+  - **Choices to confirm:**
+    - ವಿವಸ್ವಂತ for Vivasvān;
+    - ರಾಜಸಿಕ/ತಾಮಸಿಕ kept where the author wrote rājasika/tāmasika;
+    - brackets giving a verse's own form after the Kannada word were kept as quotations (ಆತ್ಮ (ಆತ್ಮಾ));
+    - the glossary meanings are drafted.
+
 **Update 2026-12-22: the ślokas in Kannada script.** In Kannada mode all the Saṃskṛta is now in Kannada script:
 the mūla, the Vaamshii splits, speakers, verse numbers (೪೭), the first lines in every list, the letters of the
 verse index, the home page's Devanagari labels. The word-by-word list is converted from its IAST. The IAST line

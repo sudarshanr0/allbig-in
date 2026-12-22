@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&amp;family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.f8ef106a.css">
+<link rel="stylesheet" href="/css/style.97c6c213.css">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -66,8 +66,9 @@
       var matchAll=function(hay){var fh=fold(hay);return tokens.every(function(t){return fh.indexOf(t)>-1;});};
       var d=await fetch("/search-index.json").then(function(r){return r.json();});
       var out=[];
-      d.themes.forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">'+B('Theme','ವಿಷಯ')+'</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+B(t[2]+' verses',t[2]+' ಶ್ಲೋಕಗಳು')+'</a></div>');});
-      (d.getreal||[]).forEach(function(t){if(matchAll(t[1]+" "+t[3]))out.push('<div class="result"><span class="where">'+B('Get Real','ಜೀವನದಲ್ಲಿ ಗೀತೆ')+'</span><a class="hit" href="/real/'+t[0]+'/"><strong>'+t[1]+'</strong> — '+B(t[2]+' verses',t[2]+' ಶ್ಲೋಕಗಳು')+'</a></div>');});
+      var N=function(t){return t[4]?B(t[1],t[4]):t[1];};
+      d.themes.forEach(function(t){if(matchAll(t[1]+" "+t[3]+" "+(t[4]||"")))out.push('<div class="result"><span class="where">'+B('Theme','ವಿಷಯ')+'</span><a class="hit" href="/theme/'+t[0]+'/"><strong>'+N(t)+'</strong> — '+B(t[2]+' verses',t[2]+' ಶ್ಲೋಕಗಳು')+'</a></div>');});
+      (d.getreal||[]).forEach(function(t){if(matchAll(t[1]+" "+t[3]+" "+(t[4]||"")))out.push('<div class="result"><span class="where">'+B('Get Real','ಜೀವನದಲ್ಲಿ ಗೀತೆ')+'</span><a class="hit" href="/real/'+t[0]+'/"><strong>'+N(t)+'</strong> — '+B(t[2]+' verses',t[2]+' ಶ್ಲೋಕಗಳು')+'</a></div>');});
       var qh=0;d.qna.forEach(function(x){if(qh<40&&matchAll(x[2]+" "+x[3])){qh++;out.push('<div class="result"><span class="where">'+B('Q&amp;A','ಪ್ರಶ್ನೋತ್ತರ')+' · '+x[1]+'</span><a class="hit" href="/verse/'+x[0]+'/"><strong>'+x[2]+'</strong></a></div>');}});
       var vh=0;d.verses.forEach(function(v){if(vh<40&&matchAll(v[1]+" "+v[2]+" "+v[3])){vh++;
         var snippet=v[2]?(v[2].length>140?v[2].slice(0,140)+"…":v[2]):v[1].slice(0,80);
@@ -79,7 +80,7 @@
 </main>
 <footer class="footer">
   <div class="footer-inner">
-    <p><span class="l-en">Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>The Thematic Companion to the Bhagavad Gītā</em> · <em>Q&amp;A with KnA</em> — by Sudarshan Ravi.</span><span class="l-kn" lang="kn">ಮೂರು ಕೃತಿಗಳು, ಒಂದು ಗ್ರಂಥ: <em>Vaamshii</em> (ಉಚ್ಚಾರಣೆ) · <em>The Thematic Companion to the Bhagavad Gītā</em> (ವಿಷಯಾನುಸಾರ ಸಂಕಲನ) · <em>Q&amp;A with KnA</em> (ಪ್ರಶ್ನೋತ್ತರ) — ಸುದರ್ಶನ ರವಿ.</span></p><p class="footnote"><span class="l-en">🔇 Audio recitation is planned for phase two. Gītā verse numbering follows the Gita Press (Gorakhpur) edition. Everything on this site is free. On Gītā verse pages, use the ← → arrow keys to move between verses.</span><span class="l-kn" lang="kn">🔇 ಧ್ವನಿಮುದ್ರಿತ ಪಠಣವನ್ನು ಎರಡನೆಯ ಹಂತದಲ್ಲಿ ಸೇರಿಸುವ ಯೋಜನೆಯಿದೆ. Gītā ಶ್ಲೋಕಗಳ ಸಂಖ್ಯಾಕ್ರಮವು ಗೀತಾ ಪ್ರೆಸ್ (ಗೋರಖಪುರ) ಆವೃತ್ತಿಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ಈ ತಾಣದಲ್ಲಿರುವುದೆಲ್ಲವೂ ಉಚಿತ. Gītā ಶ್ಲೋಕ ಪುಟಗಳಲ್ಲಿ ಒಂದು ಶ್ಲೋಕದಿಂದ ಇನ್ನೊಂದಕ್ಕೆ ಹೋಗಲು ← → ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಿ.</span></p>
+    <p><span class="l-en">Three works, one text: <em>Vaamshii</em> (pronunciation) · <em>The Thematic Companion to the Bhagavad Gītā</em> · <em>Q&amp;A with KnA</em> — by Sudarshan Ravi.</span><span class="l-kn" lang="kn">ಮೂರು ಕೃತಿಗಳು, ಒಂದು ಗ್ರಂಥ: <em>ವಾಂಶೀ</em> (ಉಚ್ಚಾರಣೆ) · <em>The Thematic Companion to the Bhagavad Gītā</em> (ವಿಷಯಾನುಸಾರ ಸಂಕಲನ) · <em>Q&amp;A with KnA</em> (ಪ್ರಶ್ನೋತ್ತರ) — ಸುದರ್ಶನ ರವಿ.</span></p><p class="footnote"><span class="l-en">🔇 Audio recitation is planned for phase two. Gītā verse numbering follows the Gita Press (Gorakhpur) edition. Everything on this site is free. On Gītā verse pages, use the ← → arrow keys to move between verses.</span><span class="l-kn" lang="kn">🔇 ಧ್ವನಿಮುದ್ರಿತ ಪಠಣವನ್ನು ಎರಡನೆಯ ಹಂತದಲ್ಲಿ ಸೇರಿಸುವ ಯೋಜನೆಯಿದೆ. ಗೀತಾ ಶ್ಲೋಕಗಳ ಸಂಖ್ಯಾಕ್ರಮವು ಗೀತಾ ಪ್ರೆಸ್ (ಗೋರಖಪುರ) ಆವೃತ್ತಿಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ಈ ತಾಣದಲ್ಲಿರುವುದೆಲ್ಲವೂ ಉಚಿತ. ಗೀತಾ ಶ್ಲೋಕ ಪುಟಗಳಲ್ಲಿ ಒಂದು ಶ್ಲೋಕದಿಂದ ಇನ್ನೊಂದಕ್ಕೆ ಹೋಗಲು ← → ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಿ.</span></p>
     <div class="vbox" id="vbox" hidden>
   <div class="vb-l"><span class="l-en">Visits to allbig.in</span><span class="l-kn" lang="kn">allbig.in ಭೇಟಿಗಳು</span></div>
   <div class="vb-d" aria-live="polite"></div>

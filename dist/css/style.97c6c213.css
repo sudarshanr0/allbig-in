@@ -572,6 +572,9 @@ html[data-lang="kn"] .l-en { display: none !important; }
 p.l-kn, li.l-kn, h2.l-kn, h3.l-kn, div.l-kn { line-height: 1.8; }
 /* Gītā pages in Kannada mode: the Saṃskṛta in Kannada script (tools/kn/kn_script.py); upright, not italic */
 .gw .l-kn { font-style: normal; }
+/* Kannada has no italic: no slanted fake italic anywhere in the Kannada text, whether from <em> or from a class
+   such as a pull-quote (Kannada print keeps it upright); inherited by everything inside */
+.l-kn, [lang="sa-Knda"] { font-synthesis: weight; }
 /* a sandhi chain longer than a phone line, with no avagraha to break at, may wrap anywhere rather than spill */
 .devanagari-full .l-kn, .paada .l-kn, .dev-snippet .l-kn, .speaker .l-kn { overflow-wrap: anywhere; }
 .mp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 14px; }

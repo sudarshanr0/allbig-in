@@ -259,8 +259,23 @@ item, button, link …), looks it up in **`site/data/kn/ui.json`**, and when the
 "verse 47" share one entry.
 
 **Left as they are on purpose:** the Hindi, and Swami Gambhīrānanda's English translation
-(`.trans-en`), which is other people's work. Sanskrit words with diacritics inside the English text stay
-as written (the author's rule). Search looks in English and IAST only.
+(`.trans-en`), which is other people's work. Search looks in English and IAST only.
+
+**Saṃskṛta words inside the Kannada text are in Kannada script** (the author's decision, 22 Dec 2026; until
+then they stayed in IAST): ಕೃಷ್ಣನನ್ನು, ಗುಣಗಳು, ಭಗವದ್ಗೀತೆ, ಸಾಂಖ್ಯ ಯೋಗಃ, ಸ್ವಾಮಿ ಗಂಭೀರಾನಂದ. The rules are in
+`tools/kn/STYLE.md` ("Sanskrit words"). English words and titles, brands and addresses stay in roman letters.
+- `tools/kn/kn_iast.py` spells any IAST word in Kannada letter for letter (`iast_word_to_kn`), converts short
+  labels (`label_to_kn`; `build.py` uses it for the meter chips) and lists the roman Saṃskṛta still left in a
+  passage (`roman_words`).
+- The 880 passages that had such words were converted batch by batch (natural Kannada forms inside a sentence,
+  letter for letter in quotations), each batch passed by `tools/kn/check_iast.py BATCH OUT` (tags,
+  placeholders and every other letter untouched; no roman Saṃskṛta left) and written with `--apply`.
+- `tools/kn/tidy_iast.py` mended what the batches could not reach (a hyphen after a tag, glosses that became
+  repeats). The Reading Room glossary takes its Kannada from `site/data/kn/glossary.json` (the `.gloss`
+  panels are skipped by `kn_i18n.py`); the meter chips are bilingual in `build.py` (`kn_label`); the search
+  index carries each theme's Kannada name.
+- New or changed Kannada text: write Saṃskṛta in Kannada script from the start. To find roman words left
+  anywhere: `python3 -c "import sys,json; sys.path.insert(0,'tools/kn'); from kn_iast import roman_words; T=json.load(open('site/data/kn/ui.json')); print([k for k,v in T.items() if roman_words(v)])"`.
 
 **The meaning of each verse and of each word (ಅರ್ಥ, ಪದಶಃ ಅರ್ಥ)** in Kannada mode is a fresh Kannada
 rendering made directly from the Sanskrit, not a translation of Gambhīrānanda's English. It is kept in
